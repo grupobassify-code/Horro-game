@@ -666,7 +666,9 @@
         #menu-fx::after { content: ''; position: absolute; inset: 0; opacity: .06; background-image: repeating-linear-gradient(0deg, #fff 0 1px, transparent 1px 3px); animation: mgrain 5s steps(5) infinite; }
         @keyframes mgrain { 0% { transform: translateY(0); } 100% { transform: translateY(-3px); } }
         @keyframes mflick { 0%, 91%, 100% { opacity: 1; } 92% { opacity: .55; } 93% { opacity: 1; } 95% { opacity: .7; } }
-        #menu-root { position: relative; z-index: 2; display: flex; flex-direction: column; justify-content: center; gap: 20px; width: min(540px, 100%); height: 100%; padding: 5vh 3vw 3vh 5.5vw; transition: opacity .2s, filter .2s; }
+        #menu-root, #menu-root *, #menu-panel, #menu-panel * { touch-action: pan-y; }
+        #menu-panel input, #menu-panel textarea { user-select: text; -webkit-user-select: text; }
+        #menu-root { position: relative; z-index: 2; display: flex; flex-direction: column; justify-content: safe center; gap: 20px; width: min(540px, 100%); height: 100%; padding: 5vh 3vw 48px 5.5vw; overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; transition: opacity .2s, filter .2s; }
         #menu-root.dim { opacity: .35; filter: blur(1px); pointer-events: none; }
         #menu-brand { display: flex; flex-direction: column; gap: 6px; }
         #start-screen #menu-brand h1 { margin: 0; font-size: clamp(34px, 5.2vw, 66px); line-height: 1; letter-spacing: .04em; white-space: nowrap; color: #f4e9d2; text-shadow: 0 0 30px rgba(232,65,24,.55), 0 3px 0 #000; animation: mflick 8s infinite; }
@@ -689,15 +691,19 @@
         #start-screen .mbtn:disabled { opacity: .35; pointer-events: none; }
         .mbtn .mi { width: 1.5em; text-align: center; flex: 0 0 auto; }
         .mbtn .msub { margin-left: auto; font-size: 11px; font-weight: 400; letter-spacing: 0; color: #c9b99c; }
-        #menu-foot { position: absolute; left: 5.5vw; bottom: 3.5vh; max-width: 440px; font-size: 11px; color: #7d705c; }
-        #menu-panel { position: absolute; z-index: 3; top: 50%; right: 5vw; width: min(660px, 56vw); max-height: 86vh; display: flex; flex-direction: column; background: rgba(14,9,7,.94);
+        #menu-foot { position: static; margin-top: 4px; max-width: 440px; font-size: 11px; color: #7d705c; }
+        #menu-panel { position: absolute; z-index: 3; top: 50%; right: 5vw; width: min(660px, 56vw); max-height: 88vh; display: flex; flex-direction: column; overflow: hidden; background: rgba(14,9,7,.95);
             border: 1px solid rgba(232,65,24,.38); border-radius: 10px; box-shadow: 0 24px 70px rgba(0,0,0,.75); visibility: hidden; opacity: 0; pointer-events: none; transform: translateY(-50%) translateX(26px); transition: opacity .2s, transform .2s, visibility .2s; }
         #menu-panel.open { visibility: visible; opacity: 1; pointer-events: auto; transform: translateY(-50%); }
-        #menu-panel header { display: flex; align-items: center; justify-content: space-between; padding: 14px 18px; border-bottom: 1px solid rgba(255,255,255,.08); }
+        #menu-panel header { flex: 0 0 auto; display: flex; align-items: center; justify-content: space-between; padding: 14px 18px; border-bottom: 1px solid rgba(255,255,255,.08); }
         #menu-panel h2 { margin: 0; font-size: 17px; letter-spacing: .16em; text-transform: uppercase; color: #f1c40f; }
         #start-screen .mp-x { margin: 0; padding: 4px 10px; background: none; border: 1px solid rgba(255,255,255,.25); color: #d8ccb4; border-radius: 6px; font-size: 14px; box-shadow: none; }
         #start-screen .mp-x:hover { background: rgba(255,255,255,.1); }
-        #mp-body { padding: 16px 18px 18px; overflow-y: auto; min-height: 0; color: #cfc4ad; font-size: 14px; line-height: 1.55; }
+        #mp-body { flex: 1 1 auto; padding: 16px 18px 26px; overflow-y: auto; overflow-x: hidden; min-height: 0; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; scrollbar-width: thin; scrollbar-color: rgba(241,196,15,.5) rgba(255,255,255,.06); color: #cfc4ad; font-size: 14px; line-height: 1.55; }
+        #mp-body::-webkit-scrollbar, #menu-root::-webkit-scrollbar { width: 8px; }
+        #mp-body::-webkit-scrollbar-track, #menu-root::-webkit-scrollbar-track { background: rgba(255,255,255,.05); border-radius: 8px; }
+        #mp-body::-webkit-scrollbar-thumb, #menu-root::-webkit-scrollbar-thumb { background: rgba(241,196,15,.45); border-radius: 8px; }
+        #mp-body::-webkit-scrollbar-thumb:hover, #menu-root::-webkit-scrollbar-thumb:hover { background: rgba(241,196,15,.75); }
         #mp-body .controls-help { font-size: 13px; margin: 0 0 10px; gap: 6px 18px; }
         #mp-body p { max-width: none; font-size: 14px; color: #cfc4ad; }
         .slot-card { display: grid; grid-template-columns: 172px 1fr auto; gap: 14px; align-items: center; padding: 10px; margin-bottom: 10px; border: 1px solid rgba(255,255,255,.1); border-radius: 8px; background: rgba(255,255,255,.03); transition: border-color .15s, background .15s; }
@@ -729,8 +735,8 @@
         }
         @media (max-width: 640px) {
             #start-screen { background: linear-gradient(180deg, rgba(10,5,3,.9) 0%, rgba(10,5,3,.7) 55%, rgba(10,5,3,.55) 100%); }
-            #menu-root { width: 100%; padding: 4vh 6vw 2vh; gap: 16px; justify-content: flex-start; overflow-y: auto; }
-            #menu-panel { inset: 0; width: 100%; max-height: none; border-radius: 0; transform: translateY(20px); }
+            #menu-root { width: 100%; padding: 4vh 6vw 32px; gap: 16px; justify-content: flex-start; overflow-y: auto; }
+            #menu-panel { inset: 0; width: 100%; height: 100%; max-height: 100%; border-radius: 0; transform: translateY(20px); }
             #menu-panel.open { transform: none; }
             .opt-row { grid-template-columns: 1fr; gap: 6px; }
         }
@@ -742,7 +748,7 @@
             #start-screen .mbtn { padding: 8px 14px; font-size: 14px; }
             #menu-main { gap: 5px; }
             .mb-tag, #menu-foot { display: none; }
-            #menu-panel { top: 3vh; max-height: 94vh; transform: translateX(26px); }
+            #menu-panel { top: 3vh; height: 94vh; max-height: 94vh; transform: translateX(26px); }
             #menu-panel.open { transform: none; }
         }
         @media (prefers-reduced-motion: reduce) { #menu-fx::after, #start-screen #menu-brand h1 { animation: none; } #menu-panel, #menu-root { transition: none; } }
@@ -14410,7 +14416,10 @@
                 updateMpHud();
                 // Auto-prompt if user opened invite URL (?sala=...)
                 if (!prevRoom && snap.initialJoinCode && !netJoinCodeDraft) netJoinCodeDraft = snap.initialJoinCode;
-                if (mpMode === 'online' && mpEl.classList.contains('open')) renderOnlinePanel();
+                if (mpMode === 'online' && mpEl.classList.contains('open')) {
+                    const act = document.activeElement;
+                    if (!act || !mpBody.contains(act) || act.tagName !== 'INPUT') renderOnlinePanel(true);
+                }
             });
 
             netOnline.subscribeEvents((evt, data) => {
@@ -14553,9 +14562,10 @@
             });
         }
 
-        function renderOnlinePanel() {
+        function renderOnlinePanel(keepScroll) {
             const b = mpBody;
             if (!b) return;
+            const prevScroll = keepScroll ? b.scrollTop : 0;
             b.innerHTML = '';
 
             if (!netOnline) {
@@ -14607,7 +14617,7 @@
                 card.onclick = () => {
                     playSound('click', 0.5);
                     netOnline.setSkin(sk.id);
-                    renderOnlinePanel();
+                    renderOnlinePanel(true);
                 };
                 grid.append(card);
             });
@@ -14754,11 +14764,12 @@
                 roomBox.append(launchBtn);
             }
             b.append(roomBox);
+            if (keepScroll) b.scrollTop = prevScroll;
         }
 
         function openOnlineLobby() {
             netUiFeedback = '';
-            openPanel('online', 'Multijugador Online', () => renderOnlinePanel());
+            openPanel('online', 'Multijugador Online', () => renderOnlinePanel(false));
         }
         updateMpHud();
 
