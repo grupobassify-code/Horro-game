@@ -780,6 +780,60 @@
         #rotate-hint { position: fixed; top: calc(64px + var(--safe-area-inset-top, env(safe-area-inset-top, 0px))); left: 50%; transform: translateX(-50%); z-index: 140; display: none;
             max-width: 90vw; text-align: center; padding: 9px 16px; border-radius: 20px; background: rgba(10,10,10,.92); border: 1px solid #f39c12; color: #f1c40f; font-size: 12px; pointer-events: auto; }
         body.portrait.mobile:not(.hint-off) #rotate-hint { display: block; }
+        /* ===== Multijugador Online (Google Auth + Supabase Realtime + Skins) ===== */
+        #start-screen .mbtn.online { background: linear-gradient(90deg, rgba(24, 118, 84, .88), rgba(14, 72, 52, .88)); color: #fff; border-color: rgba(110, 240, 190, .45); }
+        #start-screen .mbtn.online:hover { background: linear-gradient(90deg, rgba(32, 150, 108, .95), rgba(18, 92, 66, .95)); border-left-color: #2ecc71; }
+        .mp-badge { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 999px; font-size: 10px; font-weight: 700; background: rgba(46, 204, 113, .18); border: 1px solid rgba(46, 204, 113, .6); color: #8ff5ba; }
+        .mp-badge.warn { background: rgba(241, 196, 15, .18); border-color: rgba(241, 196, 15, .6); color: #ffe27a; }
+        .mp-box { background: rgba(255, 255, 255, .04); border: 1px solid rgba(255, 255, 255, .12); border-radius: 10px; padding: 12px 14px; margin-bottom: 12px; display: grid; gap: 10px; }
+        .mp-box h3 { margin: 0; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: #f1c40f; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+        .mp-auth-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+        .mp-avatar { width: 42px; height: 42px; border-radius: 50%; object-fit: cover; border: 2px solid #f1c40f; background: #1e1612; display: grid; place-items: center; font-weight: bold; color: #f1c40f; flex: 0 0 auto; }
+        .mp-user-meta { flex: 1 1 160px; min-width: 0; }
+        .mp-user-meta b { display: block; color: #f4e9d2; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .mp-user-meta small { display: block; color: #a7997f; font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        #start-screen .gbtn { margin: 0; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 10px 16px; border-radius: 8px; border: 1px solid #ddd; background: #fff; color: #1b1b1b; font-size: 13px; font-weight: 700; box-shadow: 0 4px 14px rgba(0,0,0,.45); }
+        #start-screen .gbtn:hover { background: #f3f3f3; }
+        .mp-skin-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+        @media (max-width: 560px) { .mp-skin-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+        #start-screen .skin-card { margin: 0; padding: 9px 8px; display: grid; gap: 4px; text-align: left; border-radius: 8px; background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.12); color: #e8dcc4; box-shadow: none; font-size: 12px; cursor: pointer; transition: transform .12s, border-color .15s, background .15s; }
+        #start-screen .skin-card:hover { background: rgba(255,255,255,.09); transform: translateY(-1px); }
+        #start-screen .skin-card.on { border-color: #2ecc71; background: rgba(46, 204, 113, .16); box-shadow: 0 0 16px rgba(46, 204, 113, .22); }
+        .skin-top { display: flex; align-items: center; gap: 7px; font-weight: 700; font-size: 12.5px; color: #f6ebd4; }
+        .skin-swatch { width: 18px; height: 18px; border-radius: 4px; border: 1px solid rgba(255,255,255,.45); flex: 0 0 auto; position: relative; }
+        .skin-swatch i { position: absolute; inset: 3px; border-radius: 2px; display: block; }
+        .skin-card small { font-size: 10.5px; color: #a7997f; line-height: 1.25; }
+        .mp-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+        .mp-input { flex: 1 1 170px; min-width: 0; background: rgba(0,0,0,.45); border: 1px solid rgba(255,255,255,.22); border-radius: 6px; padding: 9px 11px; color: #f4e9d2; font-family: inherit; font-size: 13px; outline: none; }
+        .mp-input:focus { border-color: #f1c40f; }
+        .mp-code-pill { font-size: 16px; font-weight: 800; letter-spacing: .16em; padding: 6px 12px; border-radius: 6px; background: rgba(46,204,113,.15); border: 1px solid #2ecc71; color: #9cf5bf; }
+        .mp-list { display: grid; gap: 6px; }
+        .mp-peer { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 7px 10px; border-radius: 7px; background: rgba(0,0,0,.35); border: 1px solid rgba(255,255,255,.1); font-size: 12px; }
+        .mp-peer small { color: #9c8f78; font-size: 10.5px; display: block; }
+        .mp-inv { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 9px 11px; border-radius: 8px; background: rgba(241, 196, 15, .12); border: 1px solid rgba(241, 196, 15, .55); }
+        .mp-inv b { color: #ffe27a; font-size: 13px; display: block; }
+        .mp-inv small { color: #cfc3ab; font-size: 11px; display: block; }
+        .mp-err { color: #ff8e7a; background: rgba(232,65,24,.15); border: 1px solid rgba(232,65,24,.45); border-radius: 7px; padding: 8px 10px; font-size: 12px; }
+        #mp-hud { border-color: rgba(46, 204, 113, .65); color: #9cf5bf; pointer-events: auto; cursor: pointer; }
+        #mp-hud-room { font-weight: bold; letter-spacing: 1px; color: #f1c40f; }
+        #mp-chat { position: fixed; left: calc(12px + var(--safe-area-inset-left, env(safe-area-inset-left, 0px))); bottom: calc(96px + var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px)));
+            width: min(370px, 90vw); z-index: 58; display: flex; flex-direction: column; gap: 6px; pointer-events: none; }
+        #mp-chat.hidden { display: none; }
+        #mp-chat-log { display: flex; flex-direction: column; gap: 3px; max-height: 155px; overflow-y: auto; padding: 6px 8px; border-radius: 8px;
+            background: rgba(8, 10, 12, .68); border: 1px solid rgba(255,255,255,.12); font-size: 12px; color: #e8e2d5; text-shadow: 0 1px 2px #000; }
+        #mp-chat-log:empty { display: none; }
+        .mpc-msg b { color: #7be0a0; }
+        .mpc-msg.sys { color: #f1c40f; font-style: italic; }
+        #mp-chat-bar { display: none; flex-direction: column; gap: 5px; padding: 8px; border-radius: 9px; background: rgba(10, 12, 14, .94); border: 1px solid #2ecc71; pointer-events: auto; box-shadow: 0 8px 28px rgba(0,0,0,.75); }
+        #mp-chat.open #mp-chat-bar { display: flex; }
+        #mp-chat-emotes { display: flex; gap: 4px; flex-wrap: wrap; }
+        #mp-chat-emotes button { background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.22); color: #f4e9d2; border-radius: 6px; padding: 3px 7px; font-family: inherit; font-size: 11px; cursor: pointer; }
+        #mp-chat-emotes button:hover { background: rgba(46,204,113,.24); border-color: #2ecc71; }
+        #mp-chat-row { display: flex; gap: 6px; }
+        #mp-chat-input { flex: 1; min-width: 0; background: rgba(0,0,0,.5); border: 1px solid rgba(46,204,113,.55); border-radius: 6px; padding: 6px 9px; color: #fff; font-family: inherit; font-size: 13px; outline: none; }
+        #mp-chat-send, #mp-chat-x { background: rgba(46,204,113,.22); border: 1px solid #2ecc71; color: #9cf5bf; border-radius: 6px; padding: 5px 9px; font-family: inherit; font-size: 12px; cursor: pointer; }
+        #mp-chat-x { background: none; border-color: rgba(255,255,255,.28); color: #ccc; }
+        #btn-chat { top: calc(124px + (var(--m) + 10px) * 5 + var(--safe-area-inset-top, env(safe-area-inset-top, 0px))); }
     </style>
     <!-- Three.js (r128) -->
     <script src="/lib/three.min.js"></script>
@@ -826,6 +880,7 @@
         <div class="status-card">📜 <span id="pages-count">0/7</span> · 📸 <span id="camera-status" style="color:#f1c40f">LISTA</span></div>
         <div class="status-card" id="quest-card" style="display:none" title="Diario de misiones (M)">📓 MISIONES · 🪙 <span id="coins-count" style="color:#ffd859;font-weight:bold">0</span></div>
         <div class="status-card" id="coords-card"><span id="coord-txt">📍 X <b id="coord-x">0</b> · Z <b id="coord-z">0</b></span><span id="coord-tent" style="display:none">⛺ CASA DE ACAMPAR</span></div>
+        <div class="status-card" id="mp-hud" style="display:none" title="Sala multijugador en vivo (Pulsa T para chat)"><span id="mp-hud-dot">🟢</span><span id="mp-hud-room">SALA</span><span id="mp-hud-players">1 jugador</span></div>
         <div class="status-card" id="objective"></div>
     </div>
 
@@ -836,6 +891,23 @@
         <div id="hack-head"><span>▓ TERMINAL SEGURO · CANAL 0x7F</span><button id="hack-close" type="button" aria-label="Cerrar">✕</button></div>
         <div id="hack-log"></div>
         <div id="hack-row"><span>&gt;</span><input id="hack-input" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="40" placeholder="escribe un comando..."></div>
+    </div>
+    <div id="mp-chat" class="hidden">
+        <div id="mp-chat-log"></div>
+        <div id="mp-chat-bar">
+            <div id="mp-chat-emotes">
+                <button type="button" data-emote="👋 ¡Hola!">👋 Hola</button>
+                <button type="button" data-emote="🏃 ¡Corre!">🏃 Corre</button>
+                <button type="button" data-emote="🔦 ¡Ven aquí!">🔦 Ven</button>
+                <button type="button" data-emote="🪵 Necesito madera">🪵 Madera</button>
+                <button type="button" data-emote="⚠️ ¡Cuidado!">⚠️ Peligro</button>
+            </div>
+            <div id="mp-chat-row">
+                <input id="mp-chat-input" type="text" maxlength="120" autocomplete="off" placeholder="Escribe al equipo...">
+                <button id="mp-chat-send" type="button">Enviar</button>
+                <button id="mp-chat-x" type="button" aria-label="Cerrar chat">✕</button>
+            </div>
+        </div>
     </div>
 
     <div id="note-panel">
@@ -907,6 +979,7 @@
         <button id="btn-craft" class="mini-btn">🛠️</button>
         <button id="btn-quest" class="mini-btn">📓</button>
         <button id="btn-save" class="mini-btn">💾</button>
+        <button id="btn-chat" class="mini-btn" style="display:none">💬</button>
     </div>
 
     <div id="interact-prompt"></div>
@@ -931,6 +1004,7 @@
             <nav id="menu-main" aria-label="Menú principal">
                 <button class="mbtn primary" id="m-continue"><span class="mi">▶</span><span>Continuar</span><span class="msub" id="m-continue-sub"></span></button>
                 <button class="mbtn" id="m-new"><span class="mi">✦</span><span>Nueva partida</span></button>
+                <button class="mbtn online" id="m-online"><span class="mi">🌐</span><span>Multijugador Online</span><span class="msub" id="m-online-sub">Google · Salas · Skins</span></button>
                 <button class="mbtn" id="m-load"><span class="mi">📂</span><span>Cargar partida</span><span class="msub" id="m-load-sub"></span></button>
                 <button class="mbtn" id="m-options"><span class="mi">⚙</span><span>Opciones</span></button>
                 <button class="mbtn" id="m-help"><span class="mi">❓</span><span>Cómo jugar</span></button>
@@ -2077,13 +2151,16 @@
                 door.planks -= back;
                 updateInventoryHUD();
                 playSound('woodBarricade');
+                if (typeof netSendDoor === 'function') netSendDoor();
             } else if (door.state === 'closed') {
                 door.state = 'open';
                 playSound('creak');
+                if (typeof netSendDoor === 'function') netSendDoor();
             } else {
                 if (doorObstructed()) { toast('HAY ALGO EN EL UMBRAL'); return; }
                 door.state = 'closed';
                 playSound('creak');
+                if (typeof netSendDoor === 'function') netSendDoor();
             }
         }
 
@@ -2104,6 +2181,7 @@
             updateInventoryHUD();
             playSound('woodBarricade');
             toast(door.planks >= 3 ? 'PUERTA BLOQUEADA AL MÁXIMO' : 'PUERTA BLOQUEADA: LA CRIATURA NO PODRÁ ROMPERLA');
+            if (typeof netSendDoor === 'function') netSendDoor();
         }
 
         function doorPromptText() {
@@ -2123,6 +2201,7 @@
                 door.state = 'broken';
                 door.planks = 0;
                 playSound('woodBreak');
+                if (typeof netSendDoor === 'function') netSendDoor();
             }
         }
 
@@ -2201,7 +2280,7 @@
                 else { c.L.position.x = c.cx - ce; c.R.position.x = c.cx + ce; c.L.scale.x = c.R.scale.x = sc; }
             }
         }
-        function toggleCurtain(c) { c.target = c.target ? 0 : 1; playSound('curtain'); handKick = 0.6; toast(c.target ? 'CORTINAS CERRADAS' : 'CORTINAS ABIERTAS'); }
+        function toggleCurtain(c) { c.target = c.target ? 0 : 1; playSound('curtain'); handKick = 0.6; toast(c.target ? 'CORTINAS CERRADAS' : 'CORTINAS ABIERTAS'); if (typeof netSendCurtain === 'function') netSendCurtain(c); }
         const smoke = [];
 
         // Bloques de la cabaña: se escriben en cada chunk que la toque
@@ -3144,6 +3223,7 @@
             relightFire(f, true);
             handKick = 1;
             updateInventoryHUD();
+            if (typeof netSendIgnite === 'function') netSendIgnite(f);
         }
         function updateFires(delta) {
             _fireSort.length = 0;
@@ -6732,7 +6812,7 @@
                 wasLocked = true;
                 paused = false;
                 setDisplay(ui.pause, 'none');
-            } else if (wasLocked && started && !gameEnded && !craftOpen && !guideOpen && !chestOpen && !questOpen && !shopOpen && !pickerOpen && !chatOpen) {
+            } else if (wasLocked && started && !gameEnded && !craftOpen && !guideOpen && !chestOpen && !questOpen && !shopOpen && !pickerOpen && !chatOpen && !mpChatOpen) {
                 paused = true;
                 clearInputs();
                 setDisplay(ui.pause, 'flex');
@@ -6763,6 +6843,11 @@
         }
 
         document.addEventListener('keydown', (e) => {
+            if (mpChatOpen) {
+                if (e.code === 'Escape') { e.preventDefault(); toggleMpChat(false); }
+                else if (e.code === 'Enter' && e.target && e.target.id === 'mp-chat-input') { e.preventDefault(); sendMpChatFromInput(); }
+                return;
+            }
             if (chatOpen) { if (e.code === 'Escape') closeHack(); return; }   // con el chat abierto, las teclas son para escribir
             if (e.target && e.target.id === 'wp-input') { if (e.code === 'Escape') closeChest(); else if (e.code === 'Enter') saveWaypointName(); return; }   // escribiendo el nombre de un punto
             if (e.target && e.target.id === 'guide-q') { if (e.code === 'Escape') e.target.blur(); return; }   // escribiendo en el buscador del Utilitario
@@ -6785,6 +6870,7 @@
             if (e.code === 'Space' || e.code === 'Tab') e.preventDefault();
             keys[e.code] = true;
             if (e.repeat || !started || paused || gameEnded) return;
+            if (e.code === 'KeyT' && netInRoom()) { e.preventDefault(); toggleMpChat(true); return; }
             if (e.code === 'KeyF') toggleFlashlight();
             if (e.code === 'KeyC') triggerCameraFlash();
             if (e.code === 'KeyE') { if (shopOpen) closeShop(); else if (questOpen) toggleQuest(false); else if (guideOpen) toggleGuide(false); else if (stoveOpen) toggleCraft(false); else doAction(); }
@@ -6818,6 +6904,7 @@
         bindButton('btn-craft', () => toggleCraft());
         bindButton('btn-quest', () => toggleQuest());
         bindButton('btn-save', () => requestSave(true));
+        bindButton('btn-chat', () => { if (netInRoom()) toggleMpChat(); });
 
         // --- Interacción con la puerta (raycast) ---
         const raycaster = new THREE.Raycaster();
@@ -6963,6 +7050,7 @@
             setTimeout(() => { ui.flash.style.opacity = '0'; }, 150);
             flashBurst.position.copy(player.position);
             flashBurstTimer = 0.18;
+            if (typeof netSendFx === 'function') netSendFx('flash');
 
             // ¿Está el monstruo delante y cerca?
             _toMonster.copy(monster.position).y += 2.2;
@@ -8114,6 +8202,7 @@
             glitchPulse = Math.max(glitchPulse, chapter === 3 ? 0.75 : 0.35); setTimeout(() => playSound('whisper', chapter === 3 ? 0.8 : 0.5), 700);   // el bosque reacciona
             if (!(chapter === 4 && nextPage >= TOTAL_PAGES)) showNote(id);
             placePageObj();
+            if (typeof netSendPage === 'function') netSendPage(id, nextPage, chapter);
             if (chapter === 4) {
                 if (id === CH1_PAGES + CH2_PAGES + CH3_PAGES + 3) {
                     setTimeout(() => toast('🚪 ¡4/4 NOTAS RECOGIDAS! ABRE LA PUERTA DEL SECTOR CARMESÍ AL NIVEL 2'), 1200);
@@ -9687,6 +9776,7 @@
             let e = edits.get(key);
             if (!e) edits.set(key, e = new Map());
             e.set(idx, id);
+            if (typeof netQueueBlock === 'function') netQueueBlock(x, y, z, id);
             const c = chunks.get(key);
             if (!c) return;
             c.data[idx] = id;
@@ -10374,15 +10464,22 @@
             scene.add(mesh);
             const key = 'p' + (propId++);
             if (f) fires.set(key, f);
-            const prop = Object.assign({ type, mesh, key, x, y, z, ox, oy, oz, f, age: 0, ring: 0, ringT: 0 }, p || {});
+            const prop = Object.assign({ type, mesh, key, x, y, z, ox, oy, oz, f, age: 0, ring: 0, ringT: 0, nid: (opt && opt.nid) ? opt.nid : (typeof netMakeId === 'function' ? netMakeId() : key) }, p || {});
             props.push(prop);
-            if (prop.isBed && prop.big) { setBlock(prop.cx, prop.cy, prop.cz, B.INVIS); setBlock(prop.cx, prop.cy, prop.cz + 1, B.INVIS); }
-            if (prop.isWaypoint) { makeWpLabel(prop); estabList.push(prop); setEstabDeco(prop); }
-            if (prop.isTent) tentSolid(prop, B.INVIS);
-            if (prop.isFence) {   // colisión invisible de 2 casillas y unión con las vallas vecinas
-                setBlock(prop.cx, prop.cy, prop.cz, B.INVIS); setBlock(prop.cx, prop.cy + 1, prop.cz, B.INVIS);
-                refreshFenceAround(prop.cx, prop.cy, prop.cz);
+            const prevSuppressBlk = typeof netSuppressBlockSync !== 'undefined' ? netSuppressBlockSync : false;
+            if (typeof netSuppressBlockSync !== 'undefined') netSuppressBlockSync = true;
+            try {
+                if (prop.isBed && prop.big) { setBlock(prop.cx, prop.cy, prop.cz, B.INVIS); setBlock(prop.cx, prop.cy, prop.cz + 1, B.INVIS); }
+                if (prop.isWaypoint) { makeWpLabel(prop); estabList.push(prop); setEstabDeco(prop); }
+                if (prop.isTent) tentSolid(prop, B.INVIS);
+                if (prop.isFence) {   // colisión invisible de 2 casillas y unión con las vallas vecinas
+                    setBlock(prop.cx, prop.cy, prop.cz, B.INVIS); setBlock(prop.cx, prop.cy + 1, prop.cz, B.INVIS);
+                    refreshFenceAround(prop.cx, prop.cy, prop.cz);
+                }
+            } finally {
+                if (typeof netSuppressBlockSync !== 'undefined') netSuppressBlockSync = prevSuppressBlk;
             }
+            if (typeof netSendPropAdd === 'function') netSendPropAdd(prop);
             return prop;
         }
         function pickUpProp(p) {
@@ -10404,14 +10501,21 @@
             const got = addItem(k, n);
             if (got <= 0) { fullMsg(); return; }   // mochila llena: se queda donde está
             spawnBurst(p.x, p.y + 0.4, p.z, spent ? 0x555555 : 0xb98a55, 7, 1.6, 2);
-            removeProp(p);
-            if (p.isFence) { setBlock(p.cx, p.cy, p.cz, 0); setBlock(p.cx, p.cy + 1, p.cz, 0); refreshFenceAround(p.cx, p.cy, p.cz); }
-            if (p.isBed && p.big) { setBlock(p.cx, p.cy, p.cz, 0); setBlock(p.cx, p.cy, p.cz + 1, 0); }
-            if (p.isTent) tentSolid(p, 0);
+            const prevSuppressBlk = typeof netSuppressBlockSync !== 'undefined' ? netSuppressBlockSync : false;
+            if (typeof netSuppressBlockSync !== 'undefined') netSuppressBlockSync = true;
+            try {
+                removeProp(p);
+                if (p.isFence) { setBlock(p.cx, p.cy, p.cz, 0); setBlock(p.cx, p.cy + 1, p.cz, 0); refreshFenceAround(p.cx, p.cy, p.cz); }
+                if (p.isBed && p.big) { setBlock(p.cx, p.cy, p.cz, 0); setBlock(p.cx, p.cy, p.cz + 1, 0); }
+                if (p.isTent) tentSolid(p, 0);
+            } finally {
+                if (typeof netSuppressBlockSync !== 'undefined') netSuppressBlockSync = prevSuppressBlk;
+            }
             updateInventoryHUD(); popSlot(k); playSound('woodBarricade');
             if (spent) toast(`RESTOS: +${got} ${ITEMS[k][0]}`);
         }
         function removeProp(p) {
+            if (typeof netSendPropRemove === 'function') netSendPropRemove(p);
             scene.remove(p.mesh); fires.delete(p.key); if (p.labelEl) p.labelEl.remove();
             if (p.isWaypoint) { const ei = estabList.indexOf(p); if (ei >= 0) estabList.splice(ei, 1); if (p.tv) scene.remove(p.tv); clearFenceCells(p); if (p.fv) scene.remove(p.fv.group); }
             const i = props.indexOf(p); if (i >= 0) props.splice(i, 1);
@@ -11773,12 +11877,14 @@
         const decayQ = [];
         function fell(x, y, z) {   // tala: troncos conectados desde el corte hacia arriba
             const st = [[x, y, z]], seen = new Set(), cut = [];
+            if (typeof netBeginBlockBatch === 'function') netBeginBlockBatch();
             while (st.length && cut.length < 90) {
                 const [a, b, c] = st.pop(), k = a + ',' + b + ',' + c;
                 if (seen.has(k) || !LOGS.has(blockAt(a, b, c)) || !breakable({ x: a, y: b, z: c })) continue;
                 seen.add(k); cut.push([a, b, c]); setBlock(a, b, c, 0);
                 for (const d of NB) st.push([a + d[0], b + d[1], c + d[2]]);
             }
+            if (typeof netFlushBlockBatch === 'function') netFlushBlockBatch();
             // Las hojas que se quedan sin tronco cerca se marchitan poco a poco
             let x0 = 1e9, x1 = -1e9, z0 = 1e9, z1 = -1e9, y0 = 1e9, y1 = -1e9;
             for (const [a, b, c] of cut) { x0 = Math.min(x0, a); x1 = Math.max(x1, a); z0 = Math.min(z0, c); z1 = Math.max(z1, c); y0 = Math.min(y0, b); y1 = Math.max(y1, b); }
@@ -12797,6 +12903,7 @@
             if (handKick > 0) {   // alguien pidió un gesto: el estilo depende de lo que se está haciendo
                 swingStyle = handStyleNext || (crafting ? 'hammer' : (mining && focus && focus.type === 'block' ? 'chop' : 'place'));
                 handStyleNext = null; swingT = 0; handKick = 0;
+                if (typeof netSendFx === 'function') netSendFx('swing', swingStyle);
             }
             const dur = SWING_DUR[swingStyle] || 0.28;
             if (swingT < 1) swingT = Math.min(1, swingT + delta / dur);
@@ -13867,6 +13974,7 @@
         const menuClick = (id, fn) => $(id).addEventListener('click', () => { initAudio(); applyAudioOpt(); playSound('click', 0.6); fn(); });
         menuClick('m-continue', () => { const i = +$('m-continue').dataset.slot; if (i >= 0) loadSlot(i); });
         menuClick('m-new', () => openSlots('new'));
+        menuClick('m-online', () => openOnlineLobby());
         menuClick('m-load', () => openSlots('load'));
         menuClick('m-options', openOptions);
         menuClick('m-help', openHelp);
@@ -13875,6 +13983,784 @@
         document.addEventListener('keydown', (e) => { if (!started && e.code === 'Escape' && mpMode) { e.preventDefault(); closePanel(); } });
         refreshMain();
         $('m-continue').disabled ? $('m-new').focus({ preventScroll: true }) : $('m-continue').focus({ preventScroll: true });
+
+        // ============================================================
+        // 15. MULTIJUGADOR ONLINE (GOOGLE AUTH + SUPABASE REALTIME + SKINS)
+        // ============================================================
+        const PLAYER_SKINS = {
+            ranger:       { id: 'ranger',       name: 'Elías',  role: 'Guardabosques', badge: '🌲', coat: 0x3b5d36, accent: 0xd9c29c, pants: 0x3a3228, skin: 0xd9a882, hair: 0x2c1b12, acc: 'hat',     hex: '#578b4f', hex2: '#d9c29c' },
+            explorer:     { id: 'explorer',     name: 'Alba',   role: 'Exploradora',   badge: '🧭', coat: 0xc26824, accent: 0xf4e4c1, pants: 0x2f435a, skin: 0xe2b694, hair: 0x4a2511, acc: 'hood',    hex: '#d2732b', hex2: '#f4e4c1' },
+            medic:        { id: 'medic',        name: 'Nora',   role: 'Médica',        badge: '🩺', coat: 0xdce4ea, accent: 0xc92a2a, pants: 0x283644, skin: 0xd69f7e, hair: 0x1a1a22, acc: 'cap',     hex: '#dce4ea', hex2: '#c92a2a' },
+            lumberjack:   { id: 'lumberjack',   name: 'Soren',  role: 'Leñador',       badge: '🪓', coat: 0xa62626, accent: 0x1e1e1e, pants: 0x2c4260, skin: 0xc98f68, hair: 0x5c2e14, acc: 'beanie',  hex: '#b32d2d', hex2: '#2c4260' },
+            investigator: { id: 'investigator', name: 'Vera',   role: 'Investigadora', badge: '🔍', coat: 0x2b364d, accent: 0x36e2ff, pants: 0x1c212e, skin: 0xe6c0a4, hair: 0x6b2838, acc: 'glasses', hex: '#344463', hex2: '#36e2ff' },
+            shadow:       { id: 'shadow',       name: 'Cuervo', role: 'Nocturno',      badge: '🪶', coat: 0x1c1824, accent: 0x8b5cf6, pants: 0x110f17, skin: 0xc7b9c9, hair: 0x0d0c12, acc: 'mask',    hex: '#262033', hex2: '#8b5cf6' }
+        };
+
+        const netOnline = (() => {
+            try { return (window.parent && window.parent.__CABANA_ONLINE__) || window.__CABANA_ONLINE__ || null; }
+            catch (e) { return window.__CABANA_ONLINE__ || null; }
+        })();
+
+        let netSnap = netOnline ? netOnline.getSnapshot() : { authReady: false, user: null, skin: 'ranger', roomCode: '', isHost: false, hostUid: '', roomStatus: 'idle', lobbyStatus: 'idle', players: [], invitedEmails: [], invitedStatuses: [], receivedInvites: [], initialJoinCode: '', lastError: '' };
+        const netPeers = new Map();
+        let netRemoteSync = false;
+        let netSuppressBlockSync = false;
+        let netBatchBlocks = null;
+        let netSeq = 0;
+        let netMoveTimer = 0;
+        let netMobTimer = 0;
+        let netMetaTimer = 0;
+        let mpChatOpen = false;
+        let netJoinCodeDraft = netSnap.initialJoinCode || '';
+        let netInviteDraft = '';
+        let netUiFeedback = '';
+
+        const netInRoom = () => !!(netSnap && netSnap.roomCode && netSnap.roomStatus === 'connected');
+        const netIsHost = () => netInRoom() && !!netSnap.isHost;
+        function netMakeId() {
+            const uid = (netSnap && netSnap.user && netSnap.user.uid) ? netSnap.user.uid.slice(0, 8) : 'loc';
+            return `${uid}_${++netSeq}`;
+        }
+        function netBeginBlockBatch() { if (!netRemoteSync && netInRoom()) netBatchBlocks = []; }
+        function netFlushBlockBatch() {
+            if (!netBatchBlocks) return;
+            const cells = netBatchBlocks; netBatchBlocks = null;
+            if (cells.length && netOnline && !netRemoteSync) netOnline.sendGameEvent('blk', { cells });
+        }
+        function netQueueBlock(x, y, z, id) {
+            if (!started || netRemoteSync || netSuppressBlockSync || !netInRoom() || !netOnline) return;
+            if (netBatchBlocks) { netBatchBlocks.push([x, y, z, id]); return; }
+            netOnline.sendGameEvent('blk', { cells: [[x, y, z, id]] });
+        }
+        function netSendPropAdd(p) {
+            if (!started || netRemoteSync || !netInRoom() || !netOnline || !p) return;
+            netOnline.sendGameEvent('prop_add', { o: propState(p), nid: p.nid });
+        }
+        function netSendPropRemove(p) {
+            if (!started || netRemoteSync || !netInRoom() || !netOnline || !p || !p.nid) return;
+            netOnline.sendGameEvent('prop_rm', { nid: p.nid });
+        }
+        function netSendDoor() {
+            if (!started || netRemoteSync || !netInRoom() || !netOnline) return;
+            netOnline.sendGameEvent('door', { state: door.state, planks: door.planks, damage: door.damage });
+        }
+        function netSendCurtain(c) {
+            if (!started || netRemoteSync || !netInRoom() || !netOnline) return;
+            const idx = curtainSets.indexOf(c);
+            if (idx >= 0) netOnline.sendGameEvent('curtain', { idx, target: c.target });
+        }
+        function netSendIgnite(f) {
+            if (!started || netRemoteSync || !netInRoom() || !netOnline || !f) return;
+            netOnline.sendGameEvent('ignite', { x: f.x, z: f.z, lit: true });
+        }
+        function netSendPage(id, np, ch) {
+            if (!started || netRemoteSync || !netInRoom() || !netOnline) return;
+            netOnline.sendGameEvent('page', { id, nextPage: np, chapter: ch });
+        }
+        function netSendFx(kind, extra) {
+            if (!started || netRemoteSync || !netInRoom() || !netOnline) return;
+            netOnline.sendGameEvent('fx', { kind, extra: extra || '', x: player.position.x, y: player.position.y, z: player.position.z });
+        }
+
+        function createNameplateSprite(name, skinCfg) {
+            const c = document.createElement('canvas'); c.width = 320; c.height = 68;
+            const ctx = c.getContext('2d');
+            ctx.fillStyle = 'rgba(10, 12, 16, 0.78)';
+            ctx.strokeStyle = skinCfg.hex2 || '#f1c40f';
+            ctx.lineWidth = 4;
+            ctx.beginPath();
+            if (ctx.roundRect) ctx.roundRect(6, 8, 308, 52, 14); else ctx.rect(6, 8, 308, 52);
+            ctx.fill(); ctx.stroke();
+            ctx.font = 'bold 24px monospace';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillStyle = '#f8f2e4';
+            const label = `${skinCfg.badge} ${(name || 'Jugador').slice(0, 16)}`;
+            ctx.fillText(label, 160, 35);
+            const tex = new THREE.CanvasTexture(c);
+            tex.minFilter = THREE.LinearFilter;
+            const mat = new THREE.SpriteMaterial({ map: tex, transparent: true, depthTest: false, fog: false });
+            const sp = new THREE.Sprite(mat);
+            sp.scale.set(1.65, 0.35, 1);
+            sp.position.y = 2.28;
+            sp.renderOrder = 20;
+            return sp;
+        }
+
+        function createRemotePlayerRig(uid, name, skinId) {
+            const sk = PLAYER_SKINS[skinId] || PLAYER_SKINS.ranger;
+            const root = new THREE.Group();
+            const lam = (col, extra) => new THREE.MeshLambertMaterial(Object.assign({ color: col }, extra || {}));
+            const coatMat = lam(sk.coat), accentMat = lam(sk.accent), pantsMat = lam(sk.pants), skinMat = lam(sk.skin), hairMat = lam(sk.hair), bootMat = lam(0x1b1612);
+
+            // Legs pivoted at hip
+            const legL = new THREE.Group(); legL.position.set(-0.13, 0.74, 0);
+            const legR = new THREE.Group(); legR.position.set(0.13, 0.74, 0);
+            const legGeo = new THREE.BoxGeometry(0.18, 0.56, 0.18);
+            const bootGeo = new THREE.BoxGeometry(0.2, 0.18, 0.24);
+            for (const lg of [legL, legR]) {
+                const m = new THREE.Mesh(legGeo, pantsMat); m.position.y = -0.28; m.castShadow = true; lg.add(m);
+                const bt = new THREE.Mesh(bootGeo, bootMat); bt.position.set(0, -0.64, 0.02); bt.castShadow = true; lg.add(bt);
+                root.add(lg);
+            }
+
+            // Torso + chest detail + backpack
+            const torso = new THREE.Mesh(new THREE.BoxGeometry(0.48, 0.66, 0.26), coatMat);
+            torso.position.y = 1.08; torso.castShadow = true; root.add(torso);
+            const chest = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.28, 0.27), accentMat);
+            chest.position.set(0, 1.12, 0); root.add(chest);
+            if (sk.id === 'medic') {
+                const c1 = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.05, 0.28), accentMat); c1.position.set(0, 1.14, 0); root.add(c1);
+                const c2 = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.16, 0.28), accentMat); c2.position.set(0, 1.14, 0); root.add(c2);
+            }
+            const pack = new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.44, 0.14), lam(0x4a3828));
+            pack.position.set(0, 1.09, -0.19); pack.castShadow = true; root.add(pack);
+            const packStrap = new THREE.Mesh(new THREE.BoxGeometry(0.37, 0.08, 0.15), accentMat);
+            packStrap.position.set(0, 1.24, -0.19); root.add(packStrap);
+
+            // Head pivot (supports pitch)
+            const headPivot = new THREE.Group(); headPivot.position.set(0, 1.44, 0);
+            const head = new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.36, 0.36), skinMat);
+            head.position.y = 0.18; head.castShadow = true; headPivot.add(head);
+            const eyeMat = new THREE.MeshBasicMaterial({ color: sk.id === 'investigator' ? 0x36e2ff : (sk.id === 'shadow' ? 0xc084fc : 0x161616) });
+            for (const sx of [-0.08, 0.08]) {
+                const eye = new THREE.Mesh(new THREE.BoxGeometry(0.055, 0.055, 0.03), eyeMat);
+                eye.position.set(sx, 0.2, 0.18); headPivot.add(eye);
+            }
+            const hair = new THREE.Mesh(new THREE.BoxGeometry(0.38, 0.14, 0.38), hairMat);
+            hair.position.set(0, 0.33, -0.01); headPivot.add(hair);
+
+            // Distinct skin accessory
+            if (sk.acc === 'hat') {
+                const brim = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.32, 0.035, 10), lam(0x4c3723)); brim.position.y = 0.38; headPivot.add(brim);
+                const crown = new THREE.Mesh(new THREE.CylinderGeometry(0.17, 0.2, 0.16, 10), lam(0x3a2a1a)); crown.position.y = 0.47; headPivot.add(crown);
+            } else if (sk.acc === 'hood') {
+                const hood = new THREE.Mesh(new THREE.BoxGeometry(0.41, 0.39, 0.32), coatMat); hood.position.set(0, 0.2, -0.04); headPivot.add(hood);
+                const lamp = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.07, 0.06), new THREE.MeshBasicMaterial({ color: 0xffe484 })); lamp.position.set(0, 0.33, 0.17); headPivot.add(lamp);
+            } else if (sk.acc === 'cap') {
+                const cap = new THREE.Mesh(new THREE.BoxGeometry(0.39, 0.12, 0.4), accentMat); cap.position.set(0, 0.36, 0.01); headPivot.add(cap);
+                const visor = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.035, 0.16), accentMat); visor.position.set(0, 0.31, 0.24); headPivot.add(visor);
+            } else if (sk.acc === 'beanie') {
+                const bn = new THREE.Mesh(new THREE.BoxGeometry(0.39, 0.16, 0.39), lam(0x22262e)); bn.position.set(0, 0.36, 0); headPivot.add(bn);
+                const pom = new THREE.Mesh(new THREE.SphereGeometry(0.06, 6, 6), accentMat); pom.position.set(0, 0.46, 0); headPivot.add(pom);
+            } else if (sk.acc === 'glasses') {
+                const gbar = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.08, 0.06), new THREE.MeshBasicMaterial({ color: 0x36e2ff })); gbar.position.set(0, 0.2, 0.18); headPivot.add(gbar);
+            } else if (sk.acc === 'mask') {
+                const mask = new THREE.Mesh(new THREE.BoxGeometry(0.37, 0.16, 0.05), lam(0xded6e8)); mask.position.set(0, 0.11, 0.18); headPivot.add(mask);
+                const hood = new THREE.Mesh(new THREE.BoxGeometry(0.41, 0.4, 0.38), coatMat); hood.position.set(0, 0.21, -0.02); headPivot.add(hood);
+            }
+            root.add(headPivot);
+
+            // Arms
+            const armL = new THREE.Group(); armL.position.set(-0.32, 1.34, 0);
+            const armR = new THREE.Group(); armR.position.set(0.32, 1.34, 0);
+            const armGeo = new THREE.BoxGeometry(0.15, 0.56, 0.15);
+            const handGeo = new THREE.BoxGeometry(0.14, 0.14, 0.14);
+            for (const ar of [armL, armR]) {
+                const am = new THREE.Mesh(armGeo, coatMat); am.position.y = -0.25; am.castShadow = true; ar.add(am);
+                const hm = new THREE.Mesh(handGeo, skinMat); hm.position.y = -0.54; ar.add(hm);
+                root.add(ar);
+            }
+
+            // Flashlight / held prop attached to right arm
+            const flashMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.055, 0.24, 8), lam(0x222222));
+            flashMesh.rotation.x = Math.PI / 2; flashMesh.position.set(0, -0.52, 0.14); armR.add(flashMesh);
+            const beamGeo = new THREE.ConeGeometry(1.15, 5.4, 12, 1, true);
+            beamGeo.translate(0, -2.7, 0); beamGeo.rotateX(-Math.PI / 2);
+            const beamMat = new THREE.MeshBasicMaterial({ color: 0xffe49e, transparent: true, opacity: 0.13, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide });
+            const beamMesh = new THREE.Mesh(beamGeo, beamMat);
+            beamMesh.position.set(0, -0.52, 0.25);
+            armR.add(beamMesh);
+
+            const heldStick = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.08, 0.42), lam(0xc99a42));
+            heldStick.position.set(0, -0.54, 0.22); heldStick.visible = false; armR.add(heldStick);
+
+            const nameplate = createNameplateSprite(name, sk);
+            root.add(nameplate);
+
+            scene.add(root);
+            return {
+                uid, name, skinId: sk.id,
+                root, headPivot, armL, armR, legL, legR, beamMesh, flashMesh, heldStick, nameplate,
+                tx: 0, ty: 2.6, tz: 0, tyaw: 0, tpitch: 0,
+                x: 0, y: 2.6, z: 0, yaw: 0, pitch: 0,
+                walkPhase: 0, swingT: 1, fl: true, sel: '', inTent: false, brLevel: 0, lastSeen: performance.now()
+            };
+        }
+
+        function disposeRemotePlayerRig(rp) {
+            if (!rp || !rp.root) return;
+            scene.remove(rp.root);
+            if (rp.nameplate && rp.nameplate.material && rp.nameplate.material.map) rp.nameplate.material.map.dispose();
+        }
+
+        function syncNetPeersFromPlayers() {
+            const keep = new Set();
+            const myUid = netSnap && netSnap.user ? netSnap.user.uid : '';
+            if (netInRoom() && Array.isArray(netSnap.players)) {
+                for (const p of netSnap.players) {
+                    if (!p.uid || p.uid === myUid) continue;
+                    keep.add(p.uid);
+                    const cur = netPeers.get(p.uid);
+                    if (!cur) {
+                        netPeers.set(p.uid, createRemotePlayerRig(p.uid, p.name, p.skin));
+                    } else if (cur.skinId !== p.skin || cur.name !== p.name) {
+                        const pos = { tx: cur.tx, ty: cur.ty, tz: cur.tz, tyaw: cur.tyaw, tpitch: cur.tpitch, fl: cur.fl, sel: cur.sel, inTent: cur.inTent, brLevel: cur.brLevel };
+                        disposeRemotePlayerRig(cur);
+                        const rebuilt = createRemotePlayerRig(p.uid, p.name, p.skin);
+                        Object.assign(rebuilt, pos);
+                        rebuilt.x = pos.tx; rebuilt.y = pos.ty; rebuilt.z = pos.tz;
+                        netPeers.set(p.uid, rebuilt);
+                    }
+                }
+            }
+            for (const [uid, rp] of netPeers.entries()) {
+                if (!keep.has(uid)) { disposeRemotePlayerRig(rp); netPeers.delete(uid); }
+            }
+            updateMpHud();
+        }
+
+        function updateRemotePlayers(delta) {
+            if (!netPeers.size) return;
+            const myBr = inBackrooms() ? activeBrOrigin().level : 0;
+            const k = 1 - Math.exp(-delta * 14);
+            for (const rp of netPeers.values()) {
+                const sameSpace = (!!rp.inTent === !!inTent) && ((rp.brLevel | 0) === myBr);
+                rp.root.visible = started && sameSpace;
+                if (!rp.root.visible) continue;
+                const dx = rp.tx - rp.x, dz = rp.tz - rp.z;
+                const spd = Math.hypot(dx, dz) / Math.max(delta, 0.016);
+                rp.x += dx * k; rp.y += (rp.ty - rp.y) * k; rp.z += dz * k;
+                // Shortest-angle lerp on yaw
+                let dy = rp.tyaw - rp.yaw;
+                while (dy > Math.PI) dy -= Math.PI * 2;
+                while (dy < -Math.PI) dy += Math.PI * 2;
+                rp.yaw += dy * k;
+                rp.pitch += (rp.tpitch - rp.pitch) * k;
+
+                rp.root.position.set(rp.x, rp.y - 1.6, rp.z);
+                rp.root.rotation.y = rp.yaw + Math.PI;
+                rp.headPivot.rotation.x = -rp.pitch * 0.85;
+
+                const moving = Math.min(1, spd / 3.5);
+                rp.walkPhase += delta * (moving > 0.1 ? 10 : 1.5);
+                const stride = Math.sin(rp.walkPhase) * 0.55 * moving;
+                rp.legL.rotation.x = stride;
+                rp.legR.rotation.x = -stride;
+                rp.armL.rotation.x = -stride * 0.7;
+
+                if (rp.swingT < 1) {
+                    rp.swingT = Math.min(1, rp.swingT + delta * 3.4);
+                    const sw = Math.sin(rp.swingT * Math.PI);
+                    rp.armR.rotation.x = -0.35 - sw * 1.15;
+                } else {
+                    rp.armR.rotation.x = rp.fl ? (-0.28 - rp.pitch * 0.65) : (stride * 0.7);
+                }
+                rp.beamMesh.visible = !!rp.fl;
+                rp.flashMesh.visible = !!rp.fl;
+                rp.heldStick.visible = !rp.fl && !!(rp.sel && rp.sel !== 'planks');
+            }
+        }
+
+        // ---- In-Game Chat ----
+        const mpChatEl = $('mp-chat'), mpChatLog = $('mp-chat-log'), mpChatInput = $('mp-chat-input');
+        function appendMpChat(author, msg, isSys) {
+            if (!mpChatLog) return;
+            const d = document.createElement('div');
+            d.className = 'mpc-msg' + (isSys ? ' sys' : '');
+            if (isSys) d.textContent = msg;
+            else {
+                const b = document.createElement('b');
+                b.textContent = (author || 'Jugador') + ': ';
+                d.append(b, document.createTextNode(msg));
+            }
+            mpChatLog.appendChild(d);
+            while (mpChatLog.children.length > 18) mpChatLog.removeChild(mpChatLog.firstChild);
+            mpChatLog.scrollTop = mpChatLog.scrollHeight;
+        }
+        function toggleMpChat(force) {
+            if (!netInRoom()) return;
+            const open = typeof force === 'boolean' ? force : !mpChatOpen;
+            mpChatOpen = open;
+            mpChatEl.classList.toggle('open', open);
+            if (open) {
+                clearInputs();
+                if (document.pointerLockElement && document.exitPointerLock) document.exitPointerLock();
+                setTimeout(() => mpChatInput.focus(), 60);
+            } else {
+                mpChatInput.blur();
+                if (!IS_MOBILE && started && !paused && !gameEnded) tryLock();
+            }
+        }
+        function sendMpChatText(txt) {
+            const clean = String(txt || '').trim().slice(0, 120);
+            if (!clean || !netOnline || !netInRoom()) return;
+            const myName = (netSnap.user && netSnap.user.name) || 'Tú';
+            appendMpChat(myName, clean, false);
+            netOnline.sendGameEvent('chat', { text: clean });
+        }
+        function sendMpChatFromInput() {
+            const v = mpChatInput.value; mpChatInput.value = '';
+            sendMpChatText(v);
+            toggleMpChat(false);
+        }
+        if ($('mp-chat-send')) $('mp-chat-send').addEventListener('click', sendMpChatFromInput);
+        if ($('mp-chat-x')) $('mp-chat-x').addEventListener('click', () => toggleMpChat(false));
+        if ($('mp-chat-emotes')) $('mp-chat-emotes').addEventListener('click', (e) => {
+            const b = e.target.closest('button[data-emote]'); if (!b) return;
+            sendMpChatText(b.dataset.emote);
+            toggleMpChat(false);
+        });
+
+        function updateMpHud() {
+            const hud = $('mp-hud'), btnChat = $('btn-chat');
+            const inR = netInRoom();
+            if (hud) {
+                hud.style.display = (started && inR) ? 'flex' : 'none';
+                if (inR) {
+                    const count = Math.max(1, (netSnap.players || []).length);
+                    setText($('mp-hud-room'), netSnap.roomCode);
+                    setText($('mp-hud-players'), `${count} ${count === 1 ? 'jugador' : 'jugadores'} · ${netIsHost() ? 'Anfitrión' : 'Invitado'}`);
+                }
+            }
+            if (mpChatEl) mpChatEl.classList.toggle('hidden', !(started && inR));
+            if (btnChat) btnChat.style.display = (started && inR && IS_MOBILE) ? 'flex' : 'none';
+
+            // Main menu online button subtitle
+            const sub = $('m-online-sub');
+            if (sub) {
+                const invN = (netSnap.receivedInvites || []).length;
+                if (invN > 0) sub.textContent = `📩 ${invN} invitación${invN > 1 ? 'es' : ''}`;
+                else if (netInRoom()) sub.textContent = `🟢 ${netSnap.roomCode} (${(netSnap.players || []).length})`;
+                else if (netSnap.user) sub.textContent = `✔ ${netSnap.user.name.split(' ')[0]}`;
+                else sub.textContent = 'Google · Salas · Skins';
+            }
+        }
+        if ($('mp-hud')) $('mp-hud').addEventListener('click', () => { if (netInRoom()) toggleMpChat(); });
+
+        function startOnlineMatch(isHostLauncher) {
+            if (!netInRoom()) return;
+            if (mpMode === 'online') closePanel();
+            if (!started) {
+                resetGame();
+                startGame(false);
+            } else {
+                setDisplay(ui.start, 'none');
+            }
+            if (netOnline) netOnline.updateRoomMeta({ started: true, inTent, brLevel: inBackrooms() ? activeBrOrigin().level : 0 });
+            if (isHostLauncher && netOnline) {
+                netOnline.sendGameEvent('match_start', { diff: difficultyMode, dayTime, daysPlayed, chapter });
+            } else if (!isHostLauncher && netOnline) {
+                setTimeout(() => { if (netOnline && netInRoom()) netOnline.sendGameEvent('sync_req', {}); }, 250);
+            }
+            appendMpChat('', `🌐 Conectado a la sala ${netSnap.roomCode} (${netIsHost() ? 'Anfitrión' : 'Co-op'}). Pulsa T para hablar.`, true);
+        }
+
+        function buildWorldSnapshotForPeer() {
+            const ed = [];
+            for (const [key, m] of edits) { const a = []; for (const [idx, id] of m) a.push(idx, id); if (a.length) ed.push([key, a]); }
+            return {
+                dayTime, daysPlayed, chapter, TOTAL_PAGES, nextPage, weather, wx: [wxCloud, wxRain, wxFog],
+                diff: difficultyMode,
+                door: { state: door.state, planks: door.planks, damage: door.damage },
+                curtains: curtainSets.map((c) => c.target),
+                edits: ed,
+                props: props.map((p) => Object.assign(propState(p), { nid: p.nid }))
+            };
+        }
+
+        function applyWorldSnapshotFromHost(s) {
+            if (!s) return;
+            netRemoteSync = true;
+            try {
+                if (s.diff && DIFF_MODES[s.diff]) setDifficulty(s.diff, true);
+                chapter = s.chapter || 1;
+                TOTAL_PAGES = s.TOTAL_PAGES || CH1_PAGES;
+                nextPage = s.nextPage || 0;
+                inventory.pages = nextPage;
+                dayTime = typeof s.dayTime === 'number' ? s.dayTime : dayTime;
+                daysPlayed = s.daysPlayed || 1;
+                setText(ui.dayCount, `DÍA ${daysPlayed}`);
+                if (s.weather && WX[s.weather]) { weather = s.weather; if (Array.isArray(s.wx)) [wxCloud, wxRain, wxFog] = s.wx; }
+                if (s.door) { door.state = s.door.state; door.planks = s.door.planks; door.damage = s.door.damage; door.angle = door.state === 'closed' ? 0 : DOOR_OPEN_ANGLE; }
+                if (Array.isArray(s.curtains)) s.curtains.forEach((v, idx) => { if (curtainSets[idx]) curtainSets[idx].target = v ? 1 : 0; });
+                if (Array.isArray(s.edits)) {
+                    edits.clear(); dirty.clear();
+                    for (const [key, a] of s.edits) { const m = new Map(); for (let i = 0; i + 1 < a.length; i += 2) m.set(a[i], a[i + 1]); edits.set(key, m); }
+                    clearAllChunks(); streamChunks(player.position.x, player.position.z, 1e9);
+                }
+                if (Array.isArray(s.props)) {
+                    for (const p of props.slice()) removeProp(p);
+                    for (const o of s.props) {
+                        const restored = restoreProp(o);
+                        if (restored && o.nid) restored.nid = o.nid;
+                    }
+                }
+                placePageObj(); updateInventoryHUD(); updateDayNightCycle(0);
+            } finally {
+                netRemoteSync = false;
+            }
+        }
+
+        if (netOnline) {
+            netOnline.subscribeState((snap) => {
+                const prevRoom = netSnap ? netSnap.roomCode : '';
+                netSnap = snap;
+                syncNetPeersFromPlayers();
+                updateMpHud();
+                // Auto-prompt if user opened invite URL (?sala=...)
+                if (!prevRoom && snap.initialJoinCode && !netJoinCodeDraft) netJoinCodeDraft = snap.initialJoinCode;
+                if (mpMode === 'online' && mpEl.classList.contains('open')) renderOnlinePanel();
+            });
+
+            netOnline.subscribeEvents((evt, data) => {
+                const uid = String(data.uid || '');
+                if (evt === 'presence_join') {
+                    const nm = String(data.name || 'Jugador');
+                    appendMpChat('', `➕ ${nm} entró a la sala.`, true);
+                    if (started) toast(`🟢 ${nm.toUpperCase()} SE UNIÓ A LA SALA`);
+                    if (netIsHost() && started) {
+                        netOnline.sendGameEvent('sync_init', { to: uid, world: buildWorldSnapshotForPeer() });
+                    }
+                    return;
+                }
+                if (evt === 'presence_leave') {
+                    const nm = String(data.name || 'Jugador');
+                    appendMpChat('', `➖ ${nm} salió de la sala.`, true);
+                    return;
+                }
+                if (evt === 'p:move') {
+                    let rp = netPeers.get(uid);
+                    if (!rp && uid) { rp = createRemotePlayerRig(uid, String(data.name || 'Jugador'), String(data.skin || 'ranger')); netPeers.set(uid, rp); }
+                    if (rp) {
+                        rp.tx = Number(data.x || 0); rp.ty = Number(data.y || 2.6); rp.tz = Number(data.z || 0);
+                        rp.tyaw = Number(data.yaw || 0); rp.tpitch = Number(data.pitch || 0);
+                        rp.fl = !!data.fl; rp.sel = String(data.sel || ''); rp.inTent = !!data.inTent; rp.brLevel = Number(data.br || 0);
+                        rp.lastSeen = performance.now();
+                    }
+                    return;
+                }
+                if (evt === 'fx') {
+                    const rp = netPeers.get(uid);
+                    if (data.kind === 'swing' && rp) { rp.swingT = 0; }
+                    else if (data.kind === 'flash') {
+                        spawnBurst(Number(data.x || 0), Number(data.y || 2.2), Number(data.z || 0), 0xfff5c0, 12, 3.2, 2.5);
+                        if (Math.hypot((data.x || 0) - player.position.x, (data.z || 0) - player.position.z) < 28) playSound('cameraFlash', 0.45);
+                    }
+                    return;
+                }
+                if (evt === 'chat') {
+                    appendMpChat(String(data.name || 'Jugador'), String(data.text || ''), false);
+                    if (started && !mpChatOpen) toast(`💬 ${String(data.name || 'Equipo').split(' ')[0]}: ${String(data.text || '').slice(0, 38)}`);
+                    return;
+                }
+                if (evt === 'blk' && Array.isArray(data.cells)) {
+                    netRemoteSync = true;
+                    try {
+                        for (const c of data.cells) {
+                            if (Array.isArray(c) && c.length >= 4) setBlock(c[0] | 0, c[1] | 0, c[2] | 0, c[3] | 0);
+                        }
+                    } finally { netRemoteSync = false; }
+                    return;
+                }
+                if (evt === 'prop_add' && data.o) {
+                    netRemoteSync = true;
+                    try {
+                        const existing = data.nid ? props.find((q) => q.nid === data.nid) : null;
+                        if (!existing) {
+                            const o = data.o;
+                            const prevYaw = yaw; yaw = o.ry || 0;
+                            let p;
+                            try { p = addProp(o.t, o.x, o.y, o.z, Object.assign({}, o.opt || {}, { nid: data.nid })); }
+                            finally { yaw = prevYaw; }
+                            if (p && data.nid) p.nid = data.nid;
+                        }
+                    } finally { netRemoteSync = false; }
+                    return;
+                }
+                if (evt === 'prop_rm' && data.nid) {
+                    netRemoteSync = true;
+                    try {
+                        const p = props.find((q) => q.nid === data.nid);
+                        if (p) {
+                            if (p.isFence) { setBlock(p.cx, p.cy, p.cz, 0); setBlock(p.cx, p.cy + 1, p.cz, 0); refreshFenceAround(p.cx, p.cy, p.cz); }
+                            if (p.isBed && p.big) { setBlock(p.cx, p.cy, p.cz, 0); setBlock(p.cx, p.cy, p.cz + 1, 0); }
+                            if (p.isTent) tentSolid(p, 0);
+                            removeProp(p);
+                        }
+                    } finally { netRemoteSync = false; }
+                    return;
+                }
+                if (evt === 'door') {
+                    netRemoteSync = true;
+                    try {
+                        door.state = data.state || 'closed';
+                        door.planks = data.planks | 0;
+                        door.damage = Number(data.damage || 0);
+                        playSound(door.planks > 0 ? 'woodBarricade' : 'creak', 0.55);
+                    } finally { netRemoteSync = false; }
+                    return;
+                }
+                if (evt === 'curtain') {
+                    const c = curtainSets[data.idx | 0];
+                    if (c) { c.target = data.target ? 1 : 0; playSound('curtain', 0.45); }
+                    return;
+                }
+                if (evt === 'ignite') {
+                    const fx = Number(data.x || 0), fz = Number(data.z || 0);
+                    for (const f of fires.values()) {
+                        if (Math.hypot(f.x - fx, f.z - fz) < 0.8) { relightFire(f, true); break; }
+                    }
+                    return;
+                }
+                if (evt === 'page') {
+                    const np = data.nextPage | 0;
+                    if (np > nextPage) {
+                        nextPage = np; inventory.pages = nextPage;
+                        updateInventoryHUD(); placePageObj();
+                        toast(`📜 ${String(data.name || 'EQUIPO').split(' ')[0].toUpperCase()} RECOGIÓ UNA PÁGINA (${nextPage}/${TOTAL_PAGES})`);
+                    }
+                    return;
+                }
+                if (evt === 'match_start') {
+                    if (data.diff && DIFF_MODES[data.diff]) setDifficulty(data.diff, true);
+                    if (!started) startOnlineMatch(false);
+                    return;
+                }
+                if (evt === 'sync_req') {
+                    if (netIsHost() && started) netOnline.sendGameEvent('sync_init', { to: uid, world: buildWorldSnapshotForPeer() });
+                    return;
+                }
+                if (evt === 'sync_init') {
+                    const myUid = netSnap && netSnap.user ? netSnap.user.uid : '';
+                    if ((!data.to || data.to === myUid) && data.world) {
+                        applyWorldSnapshotFromHost(data.world);
+                    }
+                    return;
+                }
+                if (evt === 'mob' && !netIsHost() && started) {
+                    if (typeof data.dt === 'number') dayTime = data.dt;
+                    if (typeof data.dp === 'number' && data.dp !== daysPlayed) { daysPlayed = data.dp; setText(ui.dayCount, `DÍA ${daysPlayed}`); }
+                    if (data.wx && WX[data.wx]) weather = data.wx;
+                    monster.body.visible = !!data.mv;
+                    if (data.mv) {
+                        monster.position.set(Number(data.mx || 0), Number(data.my || 0.5), Number(data.mz || 0));
+                        monster.rotation.y = Number(data.mry || 0);
+                        monsterState = String(data.ms || 'roam');
+                        monsterStunned = !!data.mstun;
+                    }
+                }
+            });
+        }
+
+        function renderOnlinePanel() {
+            const b = mpBody;
+            if (!b) return;
+            b.innerHTML = '';
+
+            if (!netOnline) {
+                b.append(el('p', 'mp-err', 'El módulo multijugador no está disponible en este contexto.'));
+                return;
+            }
+            if (netUiFeedback) b.append(el('p', 'mp-note', netUiFeedback));
+            if (netSnap.lastError) b.append(el('p', 'mp-err', '⚠ ' + netSnap.lastError));
+
+            // 1. Google Sign-In Box
+            const authBox = el('div', 'mp-box');
+            const statusLbl = netSnap.user ? `<span class="mp-badge">🟢 Sesión Google</span>` : `<span class="mp-badge warn">Sin sesión</span>`;
+            authBox.innerHTML = `<h3><span>1 · Cuenta de Google</span>${statusLbl}</h3>`;
+            const authRow = el('div', 'mp-auth-row');
+            if (!netSnap.user) {
+                const info = el('div', 'mp-user-meta', '<b>Inicia sesión con Google</b><small>Necesario para crear salas, elegir tu skin e invitar amigos por correo.</small>');
+                const gBtn = el('button', 'gbtn', '🔵 Iniciar sesión con Google');
+                gBtn.onclick = async () => {
+                    netUiFeedback = '';
+                    gBtn.disabled = true; gBtn.textContent = 'Conectando...';
+                    const res = await netOnline.signInWithGoogle();
+                    if (!res.ok && res.error) netUiFeedback = res.error;
+                    renderOnlinePanel();
+                };
+                authRow.append(info, gBtn);
+            } else {
+                const av = netSnap.user.photoURL
+                    ? (() => { const img = document.createElement('img'); img.className = 'mp-avatar'; img.src = netSnap.user.photoURL; img.alt = ''; img.referrerPolicy = 'no-referrer'; return img; })()
+                    : el('div', 'mp-avatar', (netSnap.user.name || 'J')[0].toUpperCase());
+                const meta = el('div', 'mp-user-meta');
+                meta.innerHTML = `<b></b><small></small>`;
+                meta.querySelector('b').textContent = netSnap.user.name;
+                meta.querySelector('small').textContent = netSnap.user.email;
+                const outBtn = el('button', 'sbtn ghost', 'Cerrar sesión');
+                outBtn.onclick = async () => { netUiFeedback = ''; await netOnline.signOutGoogle(); renderOnlinePanel(); };
+                authRow.append(av, meta, outBtn);
+            }
+            authBox.append(authRow);
+            b.append(authBox);
+
+            // 2. Skin Selector (6 skins)
+            const skinBox = el('div', 'mp-box');
+            const curSkin = PLAYER_SKINS[netSnap.skin] || PLAYER_SKINS.ranger;
+            skinBox.innerHTML = `<h3><span>2 · Elige tu Skin (${curSkin.badge} ${curSkin.name})</span><span class="mp-badge">${curSkin.role}</span></h3>`;
+            const grid = el('div', 'mp-skin-grid');
+            Object.values(PLAYER_SKINS).forEach((sk) => {
+                const card = el('button', 'skin-card' + (sk.id === curSkin.id ? ' on' : ''));
+                card.innerHTML = `<div class="skin-top"><span class="skin-swatch" style="background:${sk.hex}"><i style="background:${sk.hex2}"></i></span><span>${sk.badge} ${sk.name}</span></div><small>${sk.role}</small>`;
+                card.onclick = () => {
+                    playSound('click', 0.5);
+                    netOnline.setSkin(sk.id);
+                    renderOnlinePanel();
+                };
+                grid.append(card);
+            });
+            skinBox.append(grid);
+            b.append(skinBox);
+
+            if (!netSnap.user) return;
+
+            // 3. Received Live Invitations (matching logged-in Google email via Supabase Lobby Presence + Broadcast)
+            const invList = netSnap.receivedInvites || [];
+            if (invList.length && !netInRoom()) {
+                const recBox = el('div', 'mp-box');
+                recBox.innerHTML = `<h3><span>📩 Invitaciones en tiempo real</span><span class="mp-badge">${invList.length} nueva(s)</span></h3>`;
+                for (const inv of invList) {
+                    const sk = PLAYER_SKINS[inv.hostSkin] || PLAYER_SKINS.ranger;
+                    const card = el('div', 'mp-inv');
+                    const meta = el('div', '');
+                    meta.innerHTML = `<b></b><small></small>`;
+                    meta.querySelector('b').textContent = `${sk.badge} ${inv.fromName} te invita a jugar`;
+                    meta.querySelector('small').textContent = `${inv.fromEmail} · Sala ${inv.roomCode}`;
+                    const joinB = el('button', 'sbtn', '▶ Unirme ahora');
+                    joinB.onclick = async () => {
+                        joinB.disabled = true; joinB.textContent = 'Entrando...';
+                        const res = await netOnline.joinRoom(inv.roomCode, netSnap.skin);
+                        if (!res.ok && res.error) netUiFeedback = res.error;
+                        else {
+                            const hostStarted = (netSnap.players || []).some((p) => p.started);
+                            if (hostStarted) startOnlineMatch(false);
+                        }
+                        renderOnlinePanel();
+                    };
+                    card.append(meta, joinB);
+                    recBox.append(card);
+                }
+                b.append(recBox);
+            }
+
+            // 4. Create Room & Invite Players OR Active Room Lobby
+            const roomBox = el('div', 'mp-box');
+            if (!netSnap.roomCode) {
+                roomBox.innerHTML = `<h3><span>3 · Crear partida o Unirse</span><span class="mp-badge">${netSnap.lobbyStatus === 'connected' ? '🟢 Supabase En Línea' : 'Conectando...'}</span></h3>`;
+                const createRow = el('div', 'mp-row');
+                const createBtn = el('button', 'sbtn big', '🌐 Crear partida online e invitar');
+                createBtn.style.marginTop = '0';
+                createBtn.onclick = async () => {
+                    netUiFeedback = '';
+                    createBtn.disabled = true; createBtn.textContent = 'Creando sala...';
+                    const res = await netOnline.createRoom(netSnap.skin);
+                    if (!res.ok && res.error) netUiFeedback = res.error;
+                    renderOnlinePanel();
+                };
+                createRow.append(createBtn);
+
+                const joinRow = el('div', 'mp-row');
+                const codeIn = el('input', 'mp-input');
+                codeIn.placeholder = 'Código de sala (ej.: PINAR-7K2M)';
+                codeIn.value = netJoinCodeDraft;
+                codeIn.maxLength = 16;
+                codeIn.oninput = () => { netJoinCodeDraft = codeIn.value.toUpperCase(); };
+                const joinBtn = el('button', 'sbtn', 'Entrar a sala');
+                joinBtn.onclick = async () => {
+                    netUiFeedback = '';
+                    joinBtn.disabled = true; joinBtn.textContent = 'Conectando...';
+                    const res = await netOnline.joinRoom(codeIn.value, netSnap.skin);
+                    if (!res.ok && res.error) netUiFeedback = res.error;
+                    else if ((netSnap.players || []).some((p) => p.started)) startOnlineMatch(false);
+                    renderOnlinePanel();
+                };
+                joinRow.append(codeIn, joinBtn);
+                roomBox.append(createRow, el('small', '', 'O únete con el código que te compartió tu amigo:'), joinRow);
+            } else {
+                const connBadge = netSnap.roomStatus === 'connected' ? '🟢 Conectado en vivo' : '⏳ Conectando...';
+                roomBox.innerHTML = `<h3><span>3 · Sala en tiempo real</span><span class="mp-badge">${connBadge}</span></h3>`;
+
+                const codeRow = el('div', 'mp-row');
+                const codePill = el('span', 'mp-code-pill', netSnap.roomCode);
+                const copyBtn = el('button', 'sbtn ghost', '📋 Copiar enlace');
+                copyBtn.onclick = () => {
+                    const url = netOnline.getInviteUrl();
+                    if (navigator.clipboard && navigator.clipboard.writeText) {
+                        navigator.clipboard.writeText(url).then(() => { copyBtn.textContent = '✔ ¡Enlace copiado!'; setTimeout(() => { copyBtn.textContent = '📋 Copiar enlace'; }, 2000); }).catch(() => {});
+                    }
+                };
+                const leaveBtn = el('button', 'sbtn ghost', 'Salir de sala');
+                leaveBtn.onclick = () => { netOnline.leaveRoom(); renderOnlinePanel(); };
+                codeRow.append(codePill, copyBtn, leaveBtn);
+                roomBox.append(codeRow);
+
+                // Invite by Google Email section
+                const invTitle = el('div', '', '<small style="color:#f1c40f;font-weight:bold;letter-spacing:.08em">INVITAR JUGADORES POR CORREO DE GOOGLE</small>');
+                const invRow = el('div', 'mp-row');
+                const mailIn = el('input', 'mp-input');
+                mailIn.type = 'email';
+                mailIn.placeholder = 'correo.amigo@gmail.com';
+                mailIn.value = netInviteDraft;
+                mailIn.oninput = () => { netInviteDraft = mailIn.value; };
+                const sendInvBtn = el('button', 'sbtn', '📩 Invitar');
+                const doInvite = async () => {
+                    netUiFeedback = '';
+                    const res = await netOnline.inviteByEmail(mailIn.value);
+                    if (!res.ok) { netUiFeedback = res.error || 'Error al invitar.'; }
+                    else { netInviteDraft = ''; mailIn.value = ''; netUiFeedback = `✔ Invitación enviada en tiempo real a ${res.email}`; }
+                    renderOnlinePanel();
+                };
+                sendInvBtn.onclick = doInvite;
+                mailIn.onkeydown = (ev) => { if (ev.key === 'Enter') { ev.preventDefault(); doInvite(); } };
+                invRow.append(mailIn, sendInvBtn);
+                roomBox.append(invTitle, invRow);
+
+                if (netSnap.invitedStatuses && netSnap.invitedStatuses.length) {
+                    const invStatusList = el('div', 'mp-list');
+                    for (const st of netSnap.invitedStatuses) {
+                        const row = el('div', 'mp-peer');
+                        const left = el('div', '');
+                        left.innerHTML = `<b></b><small></small>`;
+                        left.querySelector('b').textContent = st.email;
+                        left.querySelector('small').textContent = st.inRoom ? '🟣 Ya está dentro de la sala' : (st.online ? '🟢 En línea · viendo la invitación' : '⏳ Esperando a que inicie sesión con Google');
+                        const rm = el('button', 'sbtn ghost', '✕');
+                        rm.onclick = () => netOnline.removeInvite(st.email);
+                        row.append(left, rm);
+                        invStatusList.append(row);
+                    }
+                    roomBox.append(invStatusList);
+                }
+
+                // Connected Players List with Skins
+                const plHead = el('div', '', `<small style="color:#8fd0a0;font-weight:bold;letter-spacing:.08em">JUGADORES EN LA SALA (${(netSnap.players || []).length})</small>`);
+                const plList = el('div', 'mp-list');
+                for (const pl of netSnap.players || []) {
+                    const sk = PLAYER_SKINS[pl.skin] || PLAYER_SKINS.ranger;
+                    const row = el('div', 'mp-peer');
+                    const left = el('div', '');
+                    left.innerHTML = `<b></b><small></small>`;
+                    left.querySelector('b').textContent = `${sk.badge} ${pl.name}${pl.isHost ? ' · 👑 Anfitrión' : ''}`;
+                    left.querySelector('small').textContent = `Skin: ${sk.name} (${sk.role}) · ${pl.email}`;
+                    row.append(left, el('span', 'mp-badge', 'Listo'));
+                    plList.append(row);
+                }
+                roomBox.append(plHead, plList);
+
+                const hostStarted = (netSnap.players || []).some((p) => p.started);
+                const launchBtn = el('button', 'sbtn big', netIsHost() ? '▶ EMPEZAR PARTIDA JUNTOS' : (hostStarted ? '▶ ENTRAR AL BOSQUE CON EL EQUIPO' : '▶ ENTRAR A EXPLORAR YA'));
+                launchBtn.onclick = () => startOnlineMatch(netIsHost());
+                roomBox.append(launchBtn);
+            }
+            b.append(roomBox);
+        }
+
+        function openOnlineLobby() {
+            netUiFeedback = '';
+            openPanel('online', 'Multijugador Online', () => renderOnlinePanel());
+        }
+        updateMpHud();
 
         // ---- Pausa (escritorio) ----
         $('pz-save').addEventListener('click', (e) => { e.stopPropagation(); requestSave(true); });
@@ -13927,12 +14813,61 @@
                 if (!gameEnded) {
                     if (scare.active) updateScare(delta);   // jumpscare: la cámara y la criatura son lo único que se mueve
                     else if (sleepCine.active) updateSleep(delta);   // durmiendo: el mundo se detiene salvo el reloj y la cámara
-                    else { updateChapter3FX(delta); updatePhysics(delta); if (!inTent) { updateMonster(delta); updateAnimals(delta); updateVigia(delta); updateMerchants(delta); } else vigia.visible = false; updateVerity(delta); }
+                    else {
+                        updateChapter3FX(delta); updatePhysics(delta);
+                        if (!inTent) {
+                            if (!netInRoom() || netIsHost()) updateMonster(delta);
+                            updateAnimals(delta); updateVigia(delta); updateMerchants(delta);
+                        } else vigia.visible = false;
+                        updateVerity(delta);
+                    }
                 } else clearCh3FX();
                 updateFollowers();
                 animatePickups(); updateDrops(delta); updateWake(delta); updateGuitar(delta); updateLife(delta); updateWet(delta); updateFallingLeaves(delta);
                 streamChunks(player.position.x, player.position.z, STREAM_BUDGET);
                 updateFires(delta);
+            }
+            if (started && netInRoom() && netOnline) {
+                updateRemotePlayers(delta);
+                netMoveTimer += delta;
+                if (netMoveTimer >= 0.055) {
+                    netMoveTimer = 0;
+                    netOnline.sendGameEvent('p:move', {
+                        x: Math.round(player.position.x * 100) / 100,
+                        y: Math.round(player.position.y * 100) / 100,
+                        z: Math.round(player.position.z * 100) / 100,
+                        yaw: Math.round(yaw * 1000) / 1000,
+                        pitch: Math.round(pitch * 1000) / 1000,
+                        fl: flashlightOn,
+                        sel: selected || '',
+                        inTent: !!inTent,
+                        br: inBackrooms() ? activeBrOrigin().level : 0
+                    });
+                }
+                netMetaTimer += delta;
+                if (netMetaTimer >= 0.6) {
+                    netMetaTimer = 0;
+                    netOnline.updateRoomMeta({ started: true, inTent: !!inTent, brLevel: inBackrooms() ? activeBrOrigin().level : 0 });
+                }
+                if (netIsHost()) {
+                    netMobTimer += delta;
+                    if (netMobTimer >= 0.12) {
+                        netMobTimer = 0;
+                        netOnline.sendGameEvent('mob', {
+                            dt: Math.round(dayTime * 10) / 10,
+                            dp: daysPlayed,
+                            ch: chapter,
+                            wx: weather,
+                            mv: !!monster.body.visible,
+                            mx: Math.round(monster.position.x * 100) / 100,
+                            my: Math.round(monster.position.y * 100) / 100,
+                            mz: Math.round(monster.position.z * 100) / 100,
+                            mry: Math.round(monster.rotation.y * 100) / 100,
+                            ms: monsterState,
+                            mstun: !!monsterStunned
+                        });
+                    }
+                }
             }
             renderer.render(scene, camera);
             if (pendingSave) flushSave();   // la miniatura de la partida se toma justo tras dibujar el fotograma

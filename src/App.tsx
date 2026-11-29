@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Maximize2, Minimize2, RefreshCw } from 'lucide-react';
+import { initOnlineBridge } from './lib/onlineService';
 
 export default function App() {
   const iframeRef = useRef<HTMLIFrameElement>(null);
@@ -7,6 +8,7 @@ export default function App() {
   const [loaded, setLoaded] = useState(false);
 
   useEffect(() => {
+    initOnlineBridge();
     const frame = iframeRef.current;
     if (!frame) return;
 
