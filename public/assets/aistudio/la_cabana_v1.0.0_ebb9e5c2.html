@@ -826,7 +826,9 @@
             width: min(370px, 90vw); z-index: 58; display: flex; flex-direction: column; gap: 6px; pointer-events: none; }
         #mp-chat.hidden { display: none; }
         #mp-chat-log { display: flex; flex-direction: column; gap: 3px; max-height: 155px; overflow-y: auto; padding: 6px 8px; border-radius: 8px;
-            background: rgba(8, 10, 12, .68); border: 1px solid rgba(255,255,255,.12); font-size: 12px; color: #e8e2d5; text-shadow: 0 1px 2px #000; }
+            background: rgba(8, 10, 12, .68); border: 1px solid rgba(255,255,255,.12); font-size: 12px; color: #e8e2d5; text-shadow: 0 1px 2px #000;
+            opacity: 1; transform: translateY(0); transition: opacity .6s ease, transform .6s ease; }
+        #mp-chat-log.faded { opacity: 0; transform: translateY(6px); pointer-events: none; }
         #mp-chat-log:empty { display: none; }
         .mpc-msg b { color: #7be0a0; }
         .mpc-msg.sys { color: #f1c40f; font-style: italic; }
@@ -1139,8 +1141,20 @@
         camera.rotation.order = 'YXZ';
         scene.add(camera);   // en la escena: el objeto en mano cuelga de la cámara
 
-        const renderer = new THREE.WebGLRenderer({ antialias: !IS_MOBILE, powerPreference: 'high-performance' });
-        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, IS_MOBILE ? 1.5 : 1.75));
+        const POWER_MODES = {
+            eco:      { label: '🔋 Ahorro de batería (Recomendado)', mobPR: 1.0, deskPR: 1.2, aa: false, softShadow: false, flashShadow: false, fpsMs: 26, menuMs: 64, pauseMs: 240, shadowEvery: 3, streamBudget: 1 },
+            balanced: { label: '⚖ Equilibrado', mobPR: 1.15, deskPR: 1.4, aa: false, softShadow: false, flashShadow: false, fpsMs: 18, menuMs: 48, pauseMs: 160, shadowEvery: 2, streamBudget: 2 },
+            high:     { label: '✨ Máxima calidad', mobPR: 1.5, deskPR: 1.75, aa: !IS_MOBILE, softShadow: !IS_MOBILE, flashShadow: !IS_MOBILE, fpsMs: 0, menuMs: 40, pauseMs: 100, shadowEvery: 1, streamBudget: IS_MOBILE ? 2 : 4 }
+        };
+        let INITIAL_POWER = 'eco';
+        try {
+            const _savedOpts = JSON.parse(localStorage.getItem('cabana_opts') || '{}');
+            if (_savedOpts.power && POWER_MODES[_savedOpts.power]) INITIAL_POWER = _savedOpts.power;
+        } catch (e) { /* modo eco por defecto */ }
+        const _initP = POWER_MODES[INITIAL_POWER];
+
+        const renderer = new THREE.WebGLRenderer({ antialias: _initP.aa, powerPreference: INITIAL_POWER === 'high' ? 'high-performance' : 'default' });
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, IS_MOBILE ? _initP.mobPR : _initP.deskPR));
         renderer.setSize(window.innerWidth, window.innerHeight, false);
         // Campo de visión adaptable: el valor "v" está pensado para una pantalla apaisada normal (16:9).
         // En pantallas estrechas o verticales sube el campo vertical (si no, todo se ve "con zoom"); en pantallas muy anchas lo baja (si no, se deforma).
@@ -1157,7 +1171,9 @@
         renderer.toneMapping = THREE.ACESFilmicToneMapping;
         renderer.toneMappingExposure = 1.0;
         renderer.shadowMap.enabled = true;
-        renderer.shadowMap.type = IS_MOBILE ? THREE.PCFShadowMap : THREE.PCFSoftShadowMap;
+        renderer.shadowMap.autoUpdate = false;
+        renderer.shadowMap.needsUpdate = true;
+        renderer.shadowMap.type = _initP.softShadow ? THREE.PCFSoftShadowMap : THREE.PCFShadowMap;
         document.body.appendChild(renderer.domElement);
 
         // ============================================================
@@ -1607,7 +1623,7 @@
 
         // Linterna del jugador (potente: largo alcance, cono amplio y luz de relleno cercana)
         const flashlight = new THREE.SpotLight(0xfffcf2, 10.5, 74, Math.PI / 3.3, 0.42, 0.82);
-        flashlight.castShadow = !IS_MOBILE; // las sombras de la linterna son lo más caro en móvil
+        flashlight.castShadow = _initP.flashShadow; // desactivada en ahorro/móvil para reducir GPU y batería
         flashlight.shadow.mapSize.set(IS_MOBILE ? 256 : 512, IS_MOBILE ? 256 : 512);
         flashlight.shadow.camera.near = 0.3;
         flashlight.shadow.camera.far = 72;
@@ -6809,6 +6825,7 @@
 
         renderer.domElement.addEventListener('click', () => {
             initAudio();
+            if (started && fsKeepLocked && !isAnyFullscreen()) enterGameFullscreen();
             if (started && !gameEnded && !IS_MOBILE && !document.pointerLockElement) tryLock();
         });
 
@@ -6825,7 +6842,11 @@
             }
         });
 
-        ui.pause.addEventListener('click', () => { initAudio(); tryLock(); });
+        ui.pause.addEventListener('click', () => {
+            initAudio();
+            if (fsKeepLocked && !isAnyFullscreen()) enterGameFullscreen();
+            tryLock();
+        });
 
         document.addEventListener('mousemove', (e) => {
             if (document.pointerLockElement !== document.body || paused) return;
@@ -7633,8 +7654,8 @@
                 scene.background.setHex(isL2 ? (crimson ? 0x260609 : 0x24160d) : (crimson ? 0x220709 : 0x2b2511));
                 scene.fog.color.copy(scene.background);
                 scene.fog.density = (isL2 ? 0.072 : 0.064) * FOG_SCALE;
-                sunLight.shadow.autoUpdate = false;
-                moonLight.shadow.autoUpdate = false;
+                sunLight.castShadow = false;
+                moonLight.castShadow = false;
                 sunLight.intensity = 0;
                 moonLight.intensity = 0;
                 ambientLight.intensity = isL2 ? 0.30 : (crimson ? 0.32 : 0.44);
@@ -7753,10 +7774,10 @@
                     ? (breachActive ? 0.064 * FOG_SCALE : THREE.MathUtils.lerp(0.072, 0.036 * FOG_SCALE, sunFactor))
                     : THREE.MathUtils.lerp(0.07, 0.026 * FOG_SCALE, sunFactor);
 
-                sunLight.shadow.autoUpdate = true;
-                moonLight.shadow.autoUpdate = false;
                 sunLight.intensity = sunFactor * (ch3 ? (breachActive ? 0.24 : 0.62) : 1.2);
                 moonLight.intensity = 0;
+                sunLight.castShadow = sunLight.intensity > 0.03;
+                moonLight.castShadow = false;
                 ambientLight.intensity = ch3 ? THREE.MathUtils.lerp(0.18, breachActive ? 0.22 : 0.38, sunFactor) : THREE.MathUtils.lerp(0.2, 0.72, sunFactor);
                 hemisphereLight.intensity = ch3 ? THREE.MathUtils.lerp(0.12, breachActive ? 0.16 : 0.26, sunFactor) : THREE.MathUtils.lerp(0.12, 0.42, sunFactor);
                 moonGroup.visible = breachActive;
@@ -7802,10 +7823,10 @@
                 scene.fog.color.copy(nSky);
                 scene.fog.density = (ch3 ? 0.056 : 0.05) * FOG_SCALE;
 
-                sunLight.shadow.autoUpdate = false;
-                moonLight.shadow.autoUpdate = true;
                 sunLight.intensity = 0;
                 moonLight.intensity = ch3 ? 0.72 : 0.92;
+                sunLight.castShadow = false;
+                moonLight.castShadow = moonLight.intensity > 0.03;
                 ambientLight.intensity = ch3 ? 0.22 : 0.3;
                 hemisphereLight.intensity = ch3 ? 0.24 : 0.32;
                 moonGroup.visible = true;
@@ -13614,9 +13635,56 @@
             if (!IS_MOBILE) tryLock(); // el botón de reinicio cuenta como gesto del usuario
         }
 
+        let fsKeepLocked = false, fsManualOff = false, parentFsActive = false;
+        function isAnyFullscreen() {
+            return !!(document.fullscreenElement || document.webkitFullscreenElement || parentFsActive);
+        }
+        function lockEscapeKey() {
+            try {
+                if (isAnyFullscreen() && navigator.keyboard && typeof navigator.keyboard.lock === 'function') {
+                    navigator.keyboard.lock(['Escape']).catch(() => {});
+                }
+            } catch (e) { /* opcional */ }
+        }
+        function enterGameFullscreen() {
+            fsKeepLocked = true;
+            fsManualOff = false;
+            if (isAnyFullscreen()) { lockEscapeKey(); return; }
+            const el = document.documentElement;
+            try {
+                if (typeof el.requestFullscreen === 'function') {
+                    el.requestFullscreen({ navigationUI: 'hide' })
+                        .then(() => lockEscapeKey())
+                        .catch(() => el.requestFullscreen().then(() => lockEscapeKey()).catch(() => {}));
+                } else if (typeof el.webkitRequestFullscreen === 'function') {
+                    el.webkitRequestFullscreen();
+                } else if (window.parent && window.parent !== window) {
+                    window.parent.postMessage({ type: 'enter-fullscreen' }, window.location.origin);
+                }
+            } catch (e) {
+                if (window.parent && window.parent !== window) {
+                    try { window.parent.postMessage({ type: 'enter-fullscreen' }, window.location.origin); } catch (err) {}
+                }
+            }
+        }
+        function exitGameFullscreen() {
+            fsKeepLocked = false;
+            try {
+                if (navigator.keyboard && typeof navigator.keyboard.unlock === 'function') navigator.keyboard.unlock();
+            } catch (e) { /* opcional */ }
+            try {
+                if (document.fullscreenElement && typeof document.exitFullscreen === 'function') document.exitFullscreen().catch(() => {});
+                else if (document.webkitFullscreenElement && typeof document.webkitExitFullscreen === 'function') document.webkitExitFullscreen();
+            } catch (e) { /* opcional */ }
+            if (window.parent && window.parent !== window) {
+                try { window.parent.postMessage({ type: 'exit-fullscreen' }, window.location.origin); } catch (e) {}
+            }
+        }
+
         function startGame(fromSave) {
             initAudio();
             started = true; document.body.classList.remove('in-menu');
+            enterGameFullscreen();
             if (fromSave !== true) dayTime = 0;   // una partida nueva empieza al amanecer; una cargada conserva su hora
             if (verityUnlocked) { verity.state = 'follow'; verity.pos.set(player.position.x + 0.8, player.position.y - 0.3, player.position.z); verity.t = 0; }
             setDisplay(ui.start, 'none');
@@ -13633,13 +13701,21 @@
         const lsSet = (k, v) => { try { localStorage.setItem(k, v); return true; } catch (e) { return false; } };
         const lsDel = (k) => { try { localStorage.removeItem(k); } catch (e) { /* sin almacenamiento */ } };
         const storageOK = lsSet('cabana_test', '1'); lsDel('cabana_test');
-        const OPT = { vol: 0.7, sens: 1, voice: true, cont: 'cabin', autoFs: false, diff: 'medium' };   // cont: dónde apareces al continuar (cabin · respawn · saved) · diff: dificultad del Errante
+        const OPT = { vol: 0.7, sens: 1, voice: true, cont: 'cabin', autoFs: false, diff: 'medium', power: INITIAL_POWER };   // cont: dónde apareces al continuar · diff: dificultad · power: ahorro de batería
         try { Object.assign(OPT, JSON.parse(lsGet('cabana_opts') || '{}')); } catch (e) { /* opciones por defecto */ }
         OPT.cont = ['cabin', 'respawn', 'saved'].includes(OPT.cont) ? OPT.cont : 'cabin';
         OPT.diff = DIFF_MODES[OPT.diff] ? OPT.diff : 'medium';
+        OPT.power = POWER_MODES[OPT.power] ? OPT.power : 'eco';
         OPT.vol = Math.min(1, Math.max(0, +OPT.vol || 0)); OPT.sens = Math.min(2.5, Math.max(0.3, +OPT.sens || 1)); OPT.voice = OPT.voice !== false; OPT.autoFs = OPT.autoFs === true;
         const saveOpts = () => lsSet('cabana_opts', JSON.stringify(OPT));
         const applyAudioOpt = () => { if (masterGain) masterGain.gain.value = OPT.vol; };
+        const powerCfg = () => POWER_MODES[OPT.power] || POWER_MODES.eco;
+        function syncAudioPower() {
+            if (!audioCtx) return;
+            const shouldPause = document.hidden || (started && paused);
+            if (shouldPause) { if (audioCtx.state === 'running') audioCtx.suspend().catch(() => {}); }
+            else { if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {}); }
+        }
         function setDifficulty(val, silent) {
             const key = DIFF_MODES[val] ? val : 'medium';
             OPT.diff = difficultyMode = key;
@@ -13696,14 +13772,52 @@
             sv.coins = coins; sv.qj = questJournal; sv.qs = questState;
             return sv;
         }
+        function buildMetaFromSave(sv, thumb) {
+            const night = sv.dayTime >= DAY_DURATION, hour = String(Math.floor(6 + Math.min(1, sv.dayTime / DAY_DURATION) * 12)).padStart(2, '0') + ':00';
+            return { ts: sv.ts, play: sv.play, day: sv.days, chapter: sv.chapter, pages: (sv.inv && sv.inv.pages) | 0, total: TOTAL_PAGES, night, hour, thumb: thumb || null };
+        }
         function writeSlot(i, thumb) {
             const sv = collectSave();
-            const night = dayTime >= DAY_DURATION, hour = String(Math.floor(6 + Math.min(1, dayTime / DAY_DURATION) * 12)).padStart(2, '0') + ':00';
-            const meta = { ts: sv.ts, play: sv.play, day: sv.days, chapter: sv.chapter, pages: inventory.pages | 0, total: TOTAL_PAGES, night, hour, thumb: thumb || null };
+            const meta = buildMetaFromSave(sv, thumb);
             if (!lsSet(slotKey(i), JSON.stringify(sv))) return false;
             if (!lsSet(metaKey(i), JSON.stringify(meta))) return false;
             lsSet('cabana_last', String(i)); lastSlotUsed = i;
             return true;
+        }
+        const onlineHostKey = (code) => 'cabana_online_host_' + String(code || '').toUpperCase().replace(/[^A-Z0-9-]/g, '');
+        const onlineHostMetaKey = (code) => onlineHostKey(code) + '_meta';
+        const onlineGuestKey = (code) => 'cabana_online_guest_' + String(code || '').toUpperCase().replace(/[^A-Z0-9-]/g, '');
+        function readOnlineHostMeta(code) { try { return JSON.parse(lsGet(onlineHostMetaKey(code)) || 'null'); } catch (e) { return null; } }
+        function collectGuestOnlineSave() {
+            let pos = [player.position.x, player.position.y, player.position.z];
+            if (inTent && tentFrom) pos = [tentFrom.x, 2.6, tentFrom.z];
+            return {
+                ver: SAVE_VER, ts: Date.now(), room: netSnap.roomCode, play: Math.round(playSeconds),
+                pos: pos.map((v) => Math.round(v * 100) / 100), yaw, pitch,
+                sanity: player.sanity, hunger: player.hunger, flash: flashlightOn,
+                inv: Object.assign({}, inventory), slots: slots.slice(), selSlot,
+                owned: [...ownedSeen], disc: [...discovered], durab: Object.assign({}, durab),
+                coins, qj: questJournal, qs: questState,
+                respawn: { x: respawn.x, y: respawn.y, z: respawn.z, name: respawn.name },
+                brLevel, backroomsEscaped
+            };
+        }
+        function saveOnlineProgress(thumb, isGuestOnly) {
+            if (!storageOK || !netInRoom()) return false;
+            const code = netSnap.roomCode;
+            if (!code) return false;
+            if (!netIsHost() || isGuestOnly) {
+                return lsSet(onlineGuestKey(code), JSON.stringify(collectGuestOnlineSave()));
+            }
+            const sv = collectSave();
+            const meta = buildMetaFromSave(sv, thumb);
+            const okOnline = lsSet(onlineHostKey(code), JSON.stringify(sv)) && lsSet(onlineHostMetaKey(code), JSON.stringify(meta));
+            if (activeSlot >= 0) {
+                lsSet(slotKey(activeSlot), JSON.stringify(sv));
+                lsSet(metaKey(activeSlot), JSON.stringify(meta));
+                lsSet('cabana_last', String(activeSlot)); lastSlotUsed = activeSlot;
+            }
+            return okOnline;
         }
         function makeThumb() {   // miniatura del fotograma recién dibujado
             const src = renderer.domElement, w = 224, h = Math.max(1, Math.round(w * (src.height || 9) / (src.width || 16)));
@@ -13716,25 +13830,37 @@
         function canSaveNow() { return started && !gameEnded && !scare.active && !sleepCine.active && tentFx.state === 'idle' && storageOK; }
         function requestSave(manual) {   // se guarda tras dibujar el siguiente fotograma (para la miniatura)
             if (!storageOK) { if (manual) toast('⚠ ESTE NAVEGADOR NO PERMITE GUARDAR PARTIDAS'); return false; }
-            if (activeSlot < 0) {   // partida nueva tras reintentar: busca una ranura libre
-                for (let i = 0; i < SLOTS_N; i++) if (!readMeta(i)) { activeSlot = i; break; }
-                if (activeSlot < 0) { if (manual) toast('NO HAY RANURAS LIBRES · BORRA UNA DESDE EL MENÚ PRINCIPAL'); return false; }
-            }
             if (!canSaveNow()) { if (manual) toast('AHORA NO SE PUEDE GUARDAR'); return false; }
-            pendingSave = { slot: activeSlot, manual: !!manual };
+            const online = netInRoom();
+            if (activeSlot < 0 && (!online || netIsHost())) {
+                for (let i = 0; i < SLOTS_N; i++) if (!readMeta(i)) { activeSlot = i; break; }
+                if (activeSlot < 0 && !online) { if (manual) toast('NO HAY RANURAS LIBRES · BORRA UNA DESDE EL MENÚ PRINCIPAL'); return false; }
+            }
+            pendingSave = { slot: activeSlot, online, host: netIsHost(), manual: !!manual };
             return true;
         }
         function flushSave() {
             const ps = pendingSave; pendingSave = null;
             if (!ps || !canSaveNow()) return;
             let thumb = null; try { thumb = makeThumb(); lastThumb = thumb; } catch (e) { thumb = lastThumb; }
-            let ok = false; try { ok = writeSlot(ps.slot, thumb); } catch (e) { ok = false; }
+            let ok = false;
+            try {
+                if (ps.online) {
+                    ok = saveOnlineProgress(thumb, !ps.host);
+                } else if (ps.slot >= 0) {
+                    ok = writeSlot(ps.slot, thumb);
+                }
+            } catch (e) { ok = false; }
             if (!ok) toast('⚠ NO SE PUDO GUARDAR (ALMACENAMIENTO LLENO O BLOQUEADO)');
-            else if (ps.manual) toast(`💾 PARTIDA ${ps.slot + 1} GUARDADA`);
+            else if (ps.manual) toast(ps.online ? `💾 PROGRESO EN LÍNEA GUARDADO (${netSnap.roomCode})` : `💾 PARTIDA ${ps.slot + 1} GUARDADA`);
             else { saveInd.classList.add('on'); saveIndT = 1.6; setTimeout(() => saveInd.classList.remove('on'), 1600); }
         }
         function saveOnLeave() {   // al ocultar o cerrar la pestaña: guardado inmediato (sin miniatura nueva)
-            try { if (activeSlot >= 0 && canSaveNow()) writeSlot(activeSlot, lastThumb); } catch (e) { /* nada */ }
+            try {
+                if (!canSaveNow()) return;
+                if (netInRoom()) saveOnlineProgress(lastThumb, !netIsHost());
+                else if (activeSlot >= 0) writeSlot(activeSlot, lastThumb);
+            } catch (e) { /* nada */ }
         }
         window.addEventListener('pagehide', saveOnLeave);
 
@@ -13931,6 +14057,11 @@
                 diffSel.value = OPT.diff;
                 diffSel.onchange = () => { initAudio(); applyAudioOpt(); playSound('click', 0.6); setDifficulty(diffSel.value); };
                 row('Dificultad del Errante', 'Ajusta dinámicamente la velocidad del Errante.', diffSel);
+                const powSel = el('select', 'diff-select'); powSel.id = 'opt-power';
+                Object.entries(POWER_MODES).forEach(([k, p]) => { const o = document.createElement('option'); o.value = k; o.textContent = p.label; powSel.append(o); });
+                powSel.value = OPT.power;
+                powSel.onchange = () => { initAudio(); applyAudioOpt(); playSound('click', 0.6); OPT.power = powSel.value; saveOpts(); applyPowerProfile(); };
+                row('⚡ Ahorro de energía (Batería)', 'Reduce el consumo de batería sin perder jugabilidad ni fluidez de controles.', powSel);
                 const vol = el('input'); vol.type = 'range'; vol.min = 0; vol.max = 100; vol.value = Math.round(OPT.vol * 100);
                 vol.oninput = () => { OPT.vol = vol.value / 100; applyAudioOpt(); saveOpts(); }; vol.onchange = () => { initAudio(); applyAudioOpt(); playSound('click', 0.8); };
                 row('Volumen general', 'Música, ambiente y efectos.', vol);
@@ -13944,16 +14075,20 @@
                 row('Al continuar, aparecer', 'Dónde despiertas al cargar una partida (con animación).', seg);
                 const voice = el('input'); voice.type = 'checkbox'; voice.checked = OPT.voice; voice.onchange = () => { OPT.voice = voice.checked; saveOpts(); };
                 row('Voz de las criaturas', 'El Vigía susurra con voz del navegador (el subtítulo se mantiene).', voice);
-                if (document.fullscreenEnabled) {
-                    const fs = el('button', 'sbtn ghost', '⛶ Pantalla completa');
+                if (document.fullscreenEnabled || document.documentElement.webkitRequestFullscreen || (window.parent && window.parent !== window)) {
+                    const fs = el('button', 'sbtn ghost', isAnyFullscreen() ? '⛶ Salir de pantalla completa' : '⛶ Pantalla completa');
+                    fs.id = 'opt-fs-btn';
                     fs.onclick = () => {
-                        if (window.parent && window.parent !== window) {
-                            try { window.parent.postMessage({ type: 'toggle-fullscreen' }, window.location.origin); return; } catch (e) { /* respaldo local */ }
+                        if (isAnyFullscreen()) {
+                            fsManualOff = true;
+                            exitGameFullscreen();
+                            fs.textContent = '⛶ Pantalla completa';
+                        } else {
+                            enterGameFullscreen();
+                            fs.textContent = '⛶ Salir de pantalla completa';
                         }
-                        if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
-                        else document.documentElement.requestFullscreen({ navigationUI: 'hide' }).catch(() => document.documentElement.requestFullscreen().catch(() => {}));
                     };
-                    row('Pantalla', 'Se mantiene fija sin cerrarse al abrir menús o pulsar Esc.', fs);
+                    row('Pantalla', 'Se activa al iniciar el juego y vuelve con un clic.', fs);
                 }
                 const wipe = el('button', 'sbtn ghost', '🗑 Borrar todo'); armConfirm(wipe, '¿Borrar partidas?', () => { for (let i = 0; i < SLOTS_N; i++) deleteSlot(i); refreshMain(); openOptions(); });
                 row('Datos guardados', 'Borra las 3 partidas de este navegador.', wipe);
@@ -14017,6 +14152,8 @@
         let netMobTimer = 0;
         let netMetaTimer = 0;
         let mpChatOpen = false;
+        let mpChatHideTimer = 0;
+        let netWorldSource = 'new';
         let netJoinCodeDraft = netSnap.initialJoinCode || '';
         let netInviteDraft = '';
         let netUiFeedback = '';
@@ -14270,6 +14407,16 @@
 
         // ---- In-Game Chat ----
         const mpChatEl = $('mp-chat'), mpChatLog = $('mp-chat-log'), mpChatInput = $('mp-chat-input');
+        function pokeMpChatLog(delayMs) {
+            if (!mpChatLog) return;
+            clearTimeout(mpChatHideTimer);
+            mpChatLog.classList.remove('faded');
+            if (!mpChatOpen) {
+                mpChatHideTimer = setTimeout(() => {
+                    if (!mpChatOpen && mpChatLog) mpChatLog.classList.add('faded');
+                }, delayMs || 6500);
+            }
+        }
         function appendMpChat(author, msg, isSys) {
             if (!mpChatLog) return;
             const d = document.createElement('div');
@@ -14283,6 +14430,7 @@
             mpChatLog.appendChild(d);
             while (mpChatLog.children.length > 18) mpChatLog.removeChild(mpChatLog.firstChild);
             mpChatLog.scrollTop = mpChatLog.scrollHeight;
+            pokeMpChatLog(6500);
         }
         function toggleMpChat(force) {
             if (!netInRoom()) return;
@@ -14290,11 +14438,14 @@
             mpChatOpen = open;
             mpChatEl.classList.toggle('open', open);
             if (open) {
+                clearTimeout(mpChatHideTimer);
+                if (mpChatLog) mpChatLog.classList.remove('faded');
                 clearInputs();
                 if (document.pointerLockElement && document.exitPointerLock) document.exitPointerLock();
                 setTimeout(() => mpChatInput.focus(), 60);
             } else {
                 mpChatInput.blur();
+                pokeMpChatLog(4000);
                 if (!IS_MOBILE && started && !paused && !gameEnded) tryLock();
             }
         }
@@ -14344,22 +14495,96 @@
         }
         if ($('mp-hud')) $('mp-hud').addEventListener('click', () => { if (netInRoom()) toggleMpChat(); });
 
+        function applyGuestPersonalSave(code) {
+            if (!code || netIsHost()) return false;
+            let gs = null;
+            try { gs = JSON.parse(lsGet(onlineGuestKey(code)) || 'null'); } catch (e) { gs = null; }
+            if (!gs || !gs.inv) return false;
+            if (typeof gs.play === 'number') playSeconds = Math.max(playSeconds, gs.play);
+            if (typeof gs.sanity === 'number') player.sanity = gs.sanity;
+            if (typeof gs.hunger === 'number') player.hunger = gs.hunger;
+            if (typeof gs.flash === 'boolean') flashlightOn = gs.flash;
+            for (const k in inventory) {
+                if (k === 'pages') continue; // las páginas se comparten por la sala
+                inventory[k] = (gs.inv && gs.inv[k]) || 0;
+            }
+            slots.fill(null);
+            (gs.slots || []).forEach((k, i) => { if (i < slots.length && k && ITEMS[k]) slots[i] = k; });
+            selSlot = Math.min(Math.max(0, gs.selSlot | 0), slots.length - 1);
+            ownedSeen.clear(); (gs.owned || []).forEach((k) => ownedSeen.add(k));
+            discovered.clear(); (gs.disc || []).forEach((k) => discovered.add(k));
+            for (const k in durab) durab[k] = (gs.durab && gs.durab[k]) || 0;
+            coins = Math.max(0, gs.coins | 0);
+            questJournal = !!gs.qj;
+            questState = (gs.qs && typeof gs.qs === 'object')
+                ? { prog: gs.qs.prog || {}, done: gs.qs.done || {}, repCount: gs.qs.repCount || {} }
+                : { prog: {}, done: {}, repCount: {} };
+            if (gs.respawn) Object.assign(respawn, gs.respawn);
+            if (Array.isArray(gs.pos) && gs.pos.length >= 3) {
+                const sameBr = !!(chapter >= 4 && !backroomsEscaped) === (Math.abs(gs.pos[0] - BKX) < 340 || Math.abs(gs.pos[0] - BKX2) < 340);
+                if (sameBr) {
+                    player.position.set(gs.pos[0], gs.pos[1], gs.pos[2]);
+                    player.velocity.set(0, 0, 0);
+                    yaw = gs.yaw || 0; pitch = gs.pitch || 0;
+                    streamChunks(gs.pos[0], gs.pos[2], 1e9);
+                }
+            }
+            updateQuestHUD();
+            updateInventoryHUD();
+            return true;
+        }
+
         function startOnlineMatch(isHostLauncher) {
             if (!netInRoom()) return;
             if (mpMode === 'online') closePanel();
+            let loadedExisting = false;
             if (!started) {
-                resetGame();
-                startGame(false);
+                initAudio(); applyAudioOpt();
+                if (isHostLauncher && netWorldSource && netWorldSource !== 'new') {
+                    let sv = null;
+                    try {
+                        if (netWorldSource === 'room') sv = JSON.parse(lsGet(onlineHostKey(netSnap.roomCode)) || 'null');
+                        else if (netWorldSource.startsWith('slot')) {
+                            const idx = parseInt(netWorldSource.slice(4), 10);
+                            sv = JSON.parse(lsGet(slotKey(idx)) || 'null');
+                            if (sv && applySave(sv)) { activeSlot = lastSlotUsed = idx; lsSet('cabana_last', String(idx)); loadedExisting = true; }
+                        }
+                        if (!loadedExisting && sv && sv.pos && applySave(sv)) {
+                            activeSlot = -1;
+                            for (let i = 0; i < SLOTS_N; i++) if (!readMeta(i)) { activeSlot = i; break; }
+                            loadedExisting = true;
+                        }
+                    } catch (e) { loadedExisting = false; }
+                }
+                if (loadedExisting) {
+                    afterLoadSpawn();
+                    startGame(true);
+                } else {
+                    resetGame();
+                    if (isHostLauncher) {
+                        activeSlot = -1;
+                        for (let i = 0; i < SLOTS_N; i++) if (!readMeta(i)) { activeSlot = i; break; }
+                    } else {
+                        activeSlot = -1;
+                    }
+                    playSeconds = 0; autoT = 15;
+                    startGame(false);
+                }
             } else {
                 setDisplay(ui.start, 'none');
             }
             if (netOnline) netOnline.updateRoomMeta({ started: true, inTent, brLevel: inBackrooms() ? activeBrOrigin().level : 0 });
             if (isHostLauncher && netOnline) {
                 netOnline.sendGameEvent('match_start', { diff: difficultyMode, dayTime, daysPlayed, chapter });
+                if (loadedExisting) {
+                    const snapWorld = buildWorldSnapshotForPeer();
+                    setTimeout(() => { if (netOnline && netInRoom()) netOnline.sendGameEvent('sync_init', { world: snapWorld }); }, 180);
+                }
             } else if (!isHostLauncher && netOnline) {
                 setTimeout(() => { if (netOnline && netInRoom()) netOnline.sendGameEvent('sync_req', {}); }, 250);
             }
-            appendMpChat('', `🌐 Conectado a la sala ${netSnap.roomCode} (${netIsHost() ? 'Anfitrión' : 'Co-op'}). Pulsa T para hablar.`, true);
+            const tag = loadedExisting ? ' · Mundo guardado cargado' : '';
+            appendMpChat('', `🌐 Conectado a la sala ${netSnap.roomCode} (${netIsHost() ? 'Anfitrión' : 'Co-op'}${tag}). Pulsa T para hablar.`, true);
         }
 
         function buildWorldSnapshotForPeer() {
@@ -14368,6 +14593,10 @@
             return {
                 dayTime, daysPlayed, chapter, TOTAL_PAGES, nextPage, weather, wx: [wxCloud, wxRain, wxFog],
                 diff: difficultyMode,
+                finalNight, finalChase, brLevel, backroomsEscaped,
+                planks: [...collectedPlanks],
+                chests: [...lootedChests],
+                tentUpg: { level: tentUpg.level, dep: tentUpg.dep }, pocketInit,
                 door: { state: door.state, planks: door.planks, damage: door.damage },
                 curtains: curtainSets.map((c) => c.target),
                 edits: ed,
@@ -14384,10 +14613,18 @@
                 TOTAL_PAGES = s.TOTAL_PAGES || CH1_PAGES;
                 nextPage = s.nextPage || 0;
                 inventory.pages = nextPage;
+                finalNight = !!s.finalNight; finalChase = !!s.finalChase;
+                brLevel = s.brLevel || 1; backroomsEscaped = !!s.backroomsEscaped;
+                brDoor1.open = brLevel >= 2; brDoor1.angle = brDoor1.open ? -1.75 : 0; brDoor1.pivot.rotation.y = brDoor1.angle;
+                brDoor2.open = backroomsEscaped; brDoor2.angle = brDoor2.open ? -1.75 : 0; brDoor2.pivot.rotation.y = brDoor2.angle;
                 dayTime = typeof s.dayTime === 'number' ? s.dayTime : dayTime;
                 daysPlayed = s.daysPlayed || 1;
                 setText(ui.dayCount, `DÍA ${daysPlayed}`);
                 if (s.weather && WX[s.weather]) { weather = s.weather; if (Array.isArray(s.wx)) [wxCloud, wxRain, wxFog] = s.wx; }
+                if (Array.isArray(s.planks)) { collectedPlanks.clear(); s.planks.forEach((k) => collectedPlanks.add(k)); }
+                if (Array.isArray(s.chests)) { lootedChests.clear(); s.chests.forEach((k) => lootedChests.add(k)); }
+                if (s.tentUpg) { tentUpg.level = s.tentUpg.level || 0; tentUpg.dep = s.tentUpg.dep || {}; buildPocketDecor(); }
+                if (s.pocketInit !== undefined) pocketInit = !!s.pocketInit;
                 if (s.door) { door.state = s.door.state; door.planks = s.door.planks; door.damage = s.door.damage; door.angle = door.state === 'closed' ? 0 : DOOR_OPEN_ANGLE; }
                 if (Array.isArray(s.curtains)) s.curtains.forEach((v, idx) => { if (curtainSets[idx]) curtainSets[idx].target = v ? 1 : 0; });
                 if (Array.isArray(s.edits)) {
@@ -14402,7 +14639,9 @@
                         if (restored && o.nid) restored.nid = o.nid;
                     }
                 }
+                const restoredPersonal = applyGuestPersonalSave(netSnap.roomCode);
                 placePageObj(); updateInventoryHUD(); updateDayNightCycle(0);
+                if (restoredPersonal) toast(`💾 PROGRESO EN LÍNEA RESTAURADO (${netSnap.roomCode})`);
             } finally {
                 netRemoteSync = false;
             }
@@ -14758,6 +14997,43 @@
                 }
                 roomBox.append(plHead, plList);
 
+                // World source selector for Host (new world OR existing saved world OR resume this room)
+                if (netIsHost() && !started) {
+                    const worldOptions = [{ id: 'new', title: '✦ Mundo nuevo (Día 1)', sub: 'Comienza desde cero con guardado automático en línea.' }];
+                    const rMeta = readOnlineHostMeta(netSnap.roomCode);
+                    if (rMeta) {
+                        worldOptions.push({
+                            id: 'room',
+                            title: `🌐 Continuar sala ${netSnap.roomCode}`,
+                            sub: `Día ${rMeta.day} · Cap. ${rMeta.chapter} · 📜 ${rMeta.pages}/${rMeta.total} · ${fmtDate(rMeta.ts)}`
+                        });
+                    }
+                    for (let i = 0; i < SLOTS_N; i++) {
+                        const m = readMeta(i);
+                        if (!m) continue;
+                        worldOptions.push({
+                            id: 'slot' + i,
+                            title: `🏚 Tu Partida ${i + 1} (poner en línea)`,
+                            sub: `Día ${m.day} · Cap. ${m.chapter} · 📜 ${m.pages}/${m.total} · ⏱ ${fmtPlay(m.play)}`
+                        });
+                    }
+                    if (!worldOptions.some((w) => w.id === netWorldSource)) netWorldSource = 'new';
+                    const wHead = el('div', '', '<small style="color:#f1c40f;font-weight:bold;letter-spacing:.08em">4 · MUNDO A PONER EN LÍNEA</small>');
+                    const wList = el('div', 'mp-list');
+                    for (const w of worldOptions) {
+                        const row = el('button', 'skin-card' + (netWorldSource === w.id ? ' on' : ''));
+                        row.style.width = '100%';
+                        row.innerHTML = `<div class="skin-top"><span>${w.title}</span></div><small>${w.sub}</small>`;
+                        row.onclick = () => {
+                            playSound('click', 0.4);
+                            netWorldSource = w.id;
+                            renderOnlinePanel(true);
+                        };
+                        wList.append(row);
+                    }
+                    roomBox.append(wHead, wList);
+                }
+
                 const hostStarted = (netSnap.players || []).some((p) => p.started);
                 const launchBtn = el('button', 'sbtn big', netIsHost() ? '▶ EMPEZAR PARTIDA JUNTOS' : (hostStarted ? '▶ ENTRAR AL BOSQUE CON EL EQUIPO' : '▶ ENTRAR A EXPLORAR YA'));
                 launchBtn.onclick = () => startOnlineMatch(netIsHost());
@@ -14775,34 +15051,64 @@
 
         // ---- Pausa (escritorio) ----
         $('pz-save').addEventListener('click', (e) => { e.stopPropagation(); requestSave(true); });
-        $('pz-menu').addEventListener('click', (e) => { e.stopPropagation(); if (requestSave(true)) setTimeout(() => location.reload(), 500); else if (activeSlot < 0 || !storageOK) location.reload(); });
+        $('pz-menu').addEventListener('click', (e) => {
+            e.stopPropagation();
+            exitGameFullscreen();
+            if (requestSave(true)) setTimeout(() => location.reload(), 500);
+            else if ((activeSlot < 0 && !netInRoom()) || !storageOK) location.reload();
+        });
         const pzInfo = $('pz-info');
-        new MutationObserver(() => { if (ui.pause.style.display !== 'none') pzInfo.textContent = activeSlot >= 0 ? `Partida activa: ${activeSlot + 1} · se guarda sola cada pocos minutos.` : 'Esta partida aún no tiene ranura: pulsa Guardar para asignarle una libre.'; }).observe(ui.pause, { attributes: true, attributeFilter: ['style'] });
+        new MutationObserver(() => {
+            if (ui.pause.style.display !== 'none') {
+                syncAudioPower();
+                pzInfo.textContent = netInRoom()
+                    ? `En línea (Sala ${netSnap.roomCode}) · progreso guardado automáticamente.`
+                    : (activeSlot >= 0 ? `Partida activa: ${activeSlot + 1} · se guarda sola cada pocos minutos.` : 'Esta partida aún no tiene ranura: pulsa Guardar para asignarle una libre.');
+            } else {
+                syncAudioPower();
+            }
+        }).observe(ui.pause, { attributes: true, attributeFilter: ['style'] });
         
-        $('btn-restart').addEventListener('click', () => { resetGame(); startWakeUp({ pose: 'bed', big: 'DÍA 1', small: 'Despiertas en la cabaña...', msg: 'OTRO INTENTO · BUSCA LAS PÁGINAS DEL DIARIO' }); });
-        $('btn-again').addEventListener('click', resetGame);
+        $('btn-restart').addEventListener('click', () => { enterGameFullscreen(); resetGame(); startWakeUp({ pose: 'bed', big: 'DÍA 1', small: 'Despiertas en la cabaña...', msg: 'OTRO INTENTO · BUSCA LAS PÁGINAS DEL DIARIO' }); });
+        $('btn-again').addEventListener('click', () => { enterGameFullscreen(); resetGame(); });
 
         const clock = new THREE.Clock();
 
-        // En móvil, como mucho una operación pesada de chunks por fotograma (generar o mallar): evita los tirones al cruzar fronteras
-        const STREAM_BUDGET = IS_MOBILE ? 2 : 4;
-        // Resolución dinámica solo en móvil: baja la escala si la media de fotogramas pasa de ~33 fps y la recupera si sobra margen
-        const MAX_PR = Math.min(window.devicePixelRatio || 1, IS_MOBILE ? 1.5 : 1.75);
-        let curPR = MAX_PR, frameAcc = 0, frameN = 0, prCool = 5;
+        // Resolución dinámica y perfil de energía: menos píxeles, menos sombras y limitación de FPS inteligente = mucha más batería
+        let curPR = Math.min(window.devicePixelRatio || 1, IS_MOBILE ? powerCfg().mobPR : powerCfg().deskPR);
+        let frameAcc = 0, frameN = 0, prCool = 5, lastFrameMs = 0, shadowFrameN = 0;
+        function applyPowerProfile() {
+            const p = powerCfg();
+            const maxPR = Math.min(window.devicePixelRatio || 1, IS_MOBILE ? p.mobPR : p.deskPR);
+            curPR = maxPR;
+            fitPR = 0; // fuerza actualización en fitScreen()
+            renderer.shadowMap.type = p.softShadow ? THREE.PCFSoftShadowMap : THREE.PCFShadowMap;
+            flashlight.castShadow = p.flashShadow;
+            renderer.shadowMap.needsUpdate = true;
+            fitScreen();
+        }
         function adaptResolution(delta) {
             if (!IS_MOBILE || !started || paused) return;
+            const maxPR = Math.min(window.devicePixelRatio || 1, powerCfg().mobPR);
             frameAcc += delta; frameN++; prCool -= delta;
-            if (frameN < 60) return;
+            if (frameN < 45) return;
             const avg = frameAcc / frameN; frameAcc = 0; frameN = 0;
             if (prCool > 0) return;
             let next = curPR;
-            if (avg > 0.031) next = Math.max(0.75, curPR - 0.25);
-            else if (avg < 0.019 && curPR < MAX_PR) next = Math.min(MAX_PR, curPR + 0.25);
-            if (next !== curPR) { curPR = next; renderer.setPixelRatio(curPR); prCool = 5; }
+            if (avg > 0.036) next = Math.max(0.75, curPR - 0.15);
+            else if (avg < 0.022 && curPR < maxPR) next = Math.min(maxPR, curPR + 0.15);
+            if (next !== curPR) { curPR = Math.min(maxPR, next); renderer.setPixelRatio(curPR); prCool = 5; }
         }
 
-        function animate() {
+        function animate(now) {
             requestAnimationFrame(animate);
+            if (document.hidden) return;
+            const pCfg = powerCfg();
+            const targetMs = !started ? pCfg.menuMs : (paused ? pCfg.pauseMs : pCfg.fpsMs);
+            const tsNow = now || performance.now();
+            if (targetMs > 0 && lastFrameMs && (tsNow - lastFrameMs) < targetMs) return;
+            lastFrameMs = tsNow;
+
             const delta = Math.min(clock.getDelta(), 0.1);
             adaptResolution(delta);
             inputWatchdog();
@@ -14820,7 +15126,11 @@
                 stepLife(FIREFLIES, delta, true); stepLife(BUTTERFLIES, delta, false);
             } else if (!paused) {
                 time += delta;
-                if (!gameEnded) { playSeconds += delta; autoT += delta; if (autoT >= 90 && activeSlot >= 0) { autoT = 0; requestSave(false); } }
+                if (!gameEnded) {
+                    playSeconds += delta; autoT += delta;
+                    const autoEvery = netInRoom() ? 35 : 90;
+                    if (autoT >= autoEvery && (activeSlot >= 0 || netInRoom())) { autoT = 0; requestSave(false); }
+                }
                 if (!gameEnded) {
                     if (scare.active) updateScare(delta);   // jumpscare: la cámara y la criatura son lo único que se mueve
                     else if (sleepCine.active) updateSleep(delta);   // durmiendo: el mundo se detiene salvo el reloj y la cámara
@@ -14835,13 +15145,13 @@
                 } else clearCh3FX();
                 updateFollowers();
                 animatePickups(); updateDrops(delta); updateWake(delta); updateGuitar(delta); updateLife(delta); updateWet(delta); updateFallingLeaves(delta);
-                streamChunks(player.position.x, player.position.z, STREAM_BUDGET);
+                streamChunks(player.position.x, player.position.z, pCfg.streamBudget);
                 updateFires(delta);
             }
             if (started && netInRoom() && netOnline) {
                 updateRemotePlayers(delta);
                 netMoveTimer += delta;
-                if (netMoveTimer >= 0.055) {
+                if (netMoveTimer >= 0.065) {
                     netMoveTimer = 0;
                     netOnline.sendGameEvent('p:move', {
                         x: Math.round(player.position.x * 100) / 100,
@@ -14856,7 +15166,7 @@
                     });
                 }
                 netMetaTimer += delta;
-                if (netMetaTimer >= 0.6) {
+                if (netMetaTimer >= 0.8) {
                     netMetaTimer = 0;
                     netOnline.updateRoomMeta({ started: true, inTent: !!inTent, brLevel: inBackrooms() ? activeBrOrigin().level : 0 });
                 }
@@ -14879,6 +15189,14 @@
                         });
                     }
                 }
+            }
+            shadowFrameN++;
+            if (paused) {
+                // en pausa no recalcula sombras
+            } else if (!started) {
+                if (shadowFrameN % 4 === 0) renderer.shadowMap.needsUpdate = true;
+            } else if (shadowFrameN % pCfg.shadowEvery === 0) {
+                renderer.shadowMap.needsUpdate = true;
             }
             renderer.render(scene, camera);
             if (pendingSave) flushSave();   // la miniatura de la partida se toma justo tras dibujar el fotograma
@@ -14905,13 +15223,40 @@
         }
         window.addEventListener('resize', fitScreen);
         window.addEventListener('orientationchange', () => { fitScreen(); setTimeout(fitScreen, 120); setTimeout(fitScreen, 500); });   // algunos navegadores tardan en actualizar el tamaño
-        document.addEventListener('fullscreenchange', () => {
+        function onGameFullscreenChange() {
             fitScreen(); setTimeout(fitScreen, 200);
-            try {
-                if (document.fullscreenElement && navigator.keyboard && navigator.keyboard.lock) navigator.keyboard.lock(['Escape']).catch(() => {});
-                else if (!document.fullscreenElement && navigator.keyboard && navigator.keyboard.unlock) navigator.keyboard.unlock();
-            } catch (e) { /* opcional */ }
+            if (isAnyFullscreen()) {
+                lockEscapeKey();
+            } else {
+                try { if (navigator.keyboard && navigator.keyboard.unlock) navigator.keyboard.unlock(); } catch (e) {}
+                if (started && fsKeepLocked && !paused) {
+                    toast('⛶ HAZ CLIC PARA VOLVER A PANTALLA COMPLETA');
+                }
+            }
+            const optFs = $('opt-fs-btn');
+            if (optFs) optFs.textContent = isAnyFullscreen() ? '⛶ Salir de pantalla completa' : '⛶ Pantalla completa';
+        }
+        document.addEventListener('fullscreenchange', onGameFullscreenChange);
+        document.addEventListener('webkitfullscreenchange', onGameFullscreenChange);
+        window.addEventListener('message', (e) => {
+            if (e.origin !== window.location.origin || !e.data) return;
+            if (e.data.type === 'parent-fs-change') {
+                parentFsActive = !!e.data.active;
+                onGameFullscreenChange();
+            }
         });
+        function handleOneClickFullscreen(e) {
+            const t = e && e.target;
+            if (t && t.closest && t.closest('#pz-menu, #opt-fs-btn, .gbtn, input, select, textarea')) return;
+            if (isAnyFullscreen()) return;
+            if (started && fsKeepLocked) {
+                enterGameFullscreen();
+            } else if (!started && !fsManualOff) {
+                enterGameFullscreen();
+            }
+        }
+        document.addEventListener('click', handleOneClickFullscreen, true);
+        document.addEventListener('touchend', handleOneClickFullscreen, true);
         if (window.visualViewport) window.visualViewport.addEventListener('resize', fitScreen);
         const rotHint = document.createElement('div'); rotHint.id = 'rotate-hint'; rotHint.textContent = '📱 Gira el teléfono en horizontal para jugar mejor';
         rotHint.addEventListener('pointerdown', () => document.body.classList.add('hint-off')); document.body.appendChild(rotHint);
@@ -14937,6 +15282,7 @@
         document.addEventListener('visibilitychange', () => { if (!document.hidden) keepAwake(); });
 
         document.addEventListener('visibilitychange', () => {
+            syncAudioPower();
             if (!document.hidden) clock.getDelta();
             else { clearInputs(); saveOnLeave(); }
         });

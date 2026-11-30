@@ -41,9 +41,18 @@ export default function App() {
       }
     };
 
+    const notifyParentFs = (fs: boolean) => {
+      try {
+        frame.contentWindow?.postMessage({ type: 'parent-fs-change', active: fs }, window.location.origin);
+      } catch {
+        // ignore
+      }
+    };
+
     const onFullscreenChange = () => {
       const fs = Boolean(document.fullscreenElement);
       setIsFullscreen(fs);
+      notifyParentFs(fs);
       if (fs) {
         lockEsc();
         try {
@@ -58,9 +67,21 @@ export default function App() {
     document.addEventListener('fullscreenchange', onFullscreenChange);
 
     const onMessage = (e: MessageEvent) => {
-      if (e.origin !== window.location.origin) return;
-      if (e.data && e.data.type === 'toggle-fullscreen') {
+      if (e.origin !== window.location.origin || !e.data) return;
+      if (e.data.type === 'toggle-fullscreen') {
         toggleFullscreen();
+      } else if (e.data.type === 'enter-fullscreen') {
+        const el = document.documentElement;
+        if (!document.fullscreenElement) {
+          const req = el as HTMLElement & { requestFullscreen: (opts?: { navigationUI?: string }) => Promise<void> };
+          req.requestFullscreen({ navigationUI: 'hide' }).catch(() => {
+            el.requestFullscreen().catch(() => {});
+          });
+        }
+      } else if (e.data.type === 'exit-fullscreen') {
+        if (document.fullscreenElement) {
+          document.exitFullscreen().catch(() => {});
+        }
       }
     };
     window.addEventListener('message', onMessage);
