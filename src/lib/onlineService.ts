@@ -161,7 +161,7 @@ class CabanaOnlineService {
     this.supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
       realtime: {
         params: {
-          eventsPerSecond: 30,
+          eventsPerSecond: 15,
         },
       },
     });
@@ -348,6 +348,7 @@ class CabanaOnlineService {
     });
 
     ch.on('presence', { event: 'sync' }, () => {
+      if (this.started && this.roomStatus === 'connected') return;
       const state = ch.presenceState();
       const nextPeers = new Map<
         string,
@@ -523,6 +524,7 @@ class CabanaOnlineService {
         'prop_add',
         'prop_rm',
         'door',
+        'prop_door',
         'curtain',
         'ignite',
         'page',

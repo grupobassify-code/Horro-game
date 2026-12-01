@@ -533,7 +533,7 @@
         .shop-buy:disabled { opacity: .4; cursor: default; border-color: #666; color: #999; background: none; }
         .qs-foot { margin-top: 8px; color: #8d7f66; font-size: 10.5px; flex: 0 0 auto; }
         #btn-quest { top: calc(124px + (var(--m) + 10px) * 3 + var(--safe-area-inset-top, env(safe-area-inset-top, 0px))); display: none; }
-        #btn-save { top: calc(124px + (var(--m) + 10px) * 4 + var(--safe-area-inset-top, env(safe-area-inset-top, 0px))); }
+        #btn-settings { top: calc(124px + (var(--m) + 10px) * 4 + var(--safe-area-inset-top, env(safe-area-inset-top, 0px))); }
 
         #craft-banner { position: fixed; top: 20%; left: 50%; transform: translate(-50%, -30px) scale(.7); opacity: 0; z-index: 70; pointer-events: none; text-align: center;
             background: linear-gradient(180deg, rgba(40,28,14,.95), rgba(20,14,8,.95)); border: 1px solid #e0b66a; border-radius: 12px; padding: 12px 28px;
@@ -762,7 +762,7 @@
         .seg { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
         #start-screen .seg .sbtn { padding: 6px 10px; font-size: 11px; }
         #start-screen .seg .sbtn:not(.on) { background: transparent; border-color: rgba(255,255,255,.28); color: #d8ccb4; }
-        #btn-save { top: calc(124px + var(--safe-area-inset-top, env(safe-area-inset-top, 0px))); right: calc(12px + var(--sr, 0px) + var(--m, 44px) + 10px); }
+        #btn-settings { top: calc(124px + var(--safe-area-inset-top, env(safe-area-inset-top, 0px))); right: calc(12px + var(--sr, 0px) + var(--m, 44px) + 10px); }
 
         /* ===== Pantalla adaptable (v66) ===== */
         html, body { overscroll-behavior: none; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
@@ -842,6 +842,29 @@
         #mp-chat-send, #mp-chat-x { background: rgba(46,204,113,.22); border: 1px solid #2ecc71; color: #9cf5bf; border-radius: 6px; padding: 5px 9px; font-family: inherit; font-size: 12px; cursor: pointer; }
         #mp-chat-x { background: none; border-color: rgba(255,255,255,.28); color: #ccc; }
         #btn-chat { top: calc(124px + (var(--m) + 10px) * 5 + var(--safe-area-inset-top, env(safe-area-inset-top, 0px))); }
+        #hud-settings-btn { pointer-events: auto; cursor: pointer; font-size: 16px; line-height: 1; padding: 6px 10px; border-color: rgba(241, 196, 15, 0.55); color: #f1c40f; transition: transform .12s, background .15s; }
+        #hud-settings-btn:hover { background: rgba(241, 196, 15, 0.22); transform: rotate(24deg); }
+        body.in-menu #hud-settings-btn, body:not(.no-touch) #hud-settings-btn { display: none; }
+        #ingame-settings-modal { position: fixed; inset: 0; z-index: 105; display: none; align-items: center; justify-content: center; background: rgba(5, 5, 6, 0.8); backdrop-filter: blur(4px); padding: 16px; }
+        #ingame-settings-modal, #ingame-settings-modal * { touch-action: pan-y; }
+        .igs-box { width: min(520px, 95vw); max-height: 86vh; overflow-y: auto; background: linear-gradient(180deg, rgba(22, 17, 13, 0.98), rgba(11, 8, 6, 0.98)); border: 1px solid rgba(241, 196, 15, 0.45); border-radius: 12px; padding: 18px; color: #eadfc8; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.92); display: grid; gap: 14px; font-family: inherit; }
+        .igs-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; border-bottom: 1px solid rgba(255, 255, 255, 0.12); padding-bottom: 10px; }
+        .igs-head b { color: #f1c40f; font-size: 16px; letter-spacing: 1px; text-transform: uppercase; }
+        .igs-x { background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.22); color: #eadfc8; border-radius: 7px; padding: 5px 10px; font-family: inherit; font-size: 13px; cursor: pointer; }
+        .igs-x:hover { border-color: #f1c40f; color: #f1c40f; }
+        .igs-body { display: grid; gap: 10px; }
+        .igs-body .opt-row { padding: 8px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.07); }
+        .igs-body .opt-row:last-child { border-bottom: 0; }
+        .igs-body .sbtn { padding: 7px 12px; font-size: 12px; border-radius: 7px; border: 1px solid rgba(241, 196, 15, 0.45); background: rgba(255, 255, 255, 0.06); color: #f1c40f; font-family: inherit; cursor: pointer; }
+        .igs-body .sbtn:hover { background: rgba(241, 196, 15, 0.16); }
+        .igs-status { font-size: 12px; color: #b7aa90; background: rgba(0, 0, 0, 0.35); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 8px; padding: 8px 10px; }
+        .igs-actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: flex-end; padding-top: 6px; border-top: 1px solid rgba(255, 255, 255, 0.12); }
+        .igs-btn { padding: 10px 16px; border-radius: 8px; font-family: inherit; font-size: 13px; font-weight: 700; cursor: pointer; border: 1px solid rgba(255, 255, 255, 0.25); background: rgba(255, 255, 255, 0.08); color: #f4e9d2; }
+        .igs-btn:hover { background: rgba(255, 255, 255, 0.15); }
+        .igs-btn.primary { background: rgba(46, 204, 113, 0.2); border-color: #2ecc71; color: #9cf5bf; }
+        .igs-btn.primary:hover { background: rgba(46, 204, 113, 0.32); }
+        .igs-btn.exit { background: rgba(241, 196, 15, 0.2); border-color: #f1c40f; color: #ffe066; }
+        .igs-btn.exit:hover { background: rgba(241, 196, 15, 0.32); }
     </style>
     <!-- Three.js (r128) -->
     <script src="/lib/three.min.js"></script>
@@ -890,6 +913,7 @@
         <div class="status-card" id="coords-card"><span id="coord-txt">📍 X <b id="coord-x">0</b> · Z <b id="coord-z">0</b></span><span id="coord-tent" style="display:none">⛺ CASA DE ACAMPAR</span></div>
         <div class="status-card" id="mp-hud" style="display:none" title="Sala multijugador en vivo (Pulsa T para chat)"><span id="mp-hud-dot">🟢</span><span id="mp-hud-room">SALA</span><span id="mp-hud-players">1 jugador</span></div>
         <div class="status-card" id="objective"></div>
+        <button id="hud-settings-btn" class="status-card" type="button" title="Configuración y guardar (Esc)" aria-label="Configuración">⚙️</button>
     </div>
 
     <div id="tent-fade" style="position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;z-index:118;"></div>
@@ -986,7 +1010,7 @@
         <button id="btn-camera" class="mini-btn">📸</button>
         <button id="btn-craft" class="mini-btn">🛠️</button>
         <button id="btn-quest" class="mini-btn">📓</button>
-        <button id="btn-save" class="mini-btn">💾</button>
+        <button id="btn-settings" class="mini-btn" title="Configuración" aria-label="Configuración">⚙️</button>
         <button id="btn-chat" class="mini-btn" style="display:none">💬</button>
     </div>
 
@@ -1064,10 +1088,26 @@
         <h1>PAUSA</h1>
         <p>Haz clic para continuar.</p>
         <div class="pause-actions">
-            <button id="pz-save">💾 Guardar partida</button>
-            <button id="pz-menu">🏠 Guardar y salir al menú</button>
+            <button id="pz-resume" type="button">▶ Continuar</button>
+            <button id="pz-opt" type="button">⚙️ Configuración</button>
+            <button id="pz-menu" type="button">💾 Salir y guardar</button>
         </div>
         <p id="pz-info"></p>
+    </div>
+
+    <div id="ingame-settings-modal" aria-hidden="true">
+        <div class="igs-box" role="dialog" aria-modal="true" aria-label="Configuración del juego">
+            <div class="igs-head">
+                <b>⚙️ CONFIGURACIÓN</b>
+                <button id="igs-close" class="igs-x" type="button" aria-label="Cerrar">✕</button>
+            </div>
+            <div id="igs-body" class="igs-body"></div>
+            <div id="igs-status" class="igs-status"></div>
+            <div class="igs-actions">
+                <button id="igs-resume" class="igs-btn primary" type="button">▶ Seguir jugando</button>
+                <button id="igs-exit" class="igs-btn exit" type="button">💾 Salir y guardar</button>
+            </div>
+        </div>
     </div>
 
     <div id="jumpscare-screen" class="screen fill">
@@ -1142,9 +1182,9 @@
         scene.add(camera);   // en la escena: el objeto en mano cuelga de la cámara
 
         const POWER_MODES = {
-            eco:      { label: '🔋 Ahorro de batería (Recomendado)', mobPR: 1.0, deskPR: 1.2, aa: false, softShadow: false, flashShadow: false, fpsMs: 26, menuMs: 64, pauseMs: 240, shadowEvery: 3, streamBudget: 1 },
-            balanced: { label: '⚖ Equilibrado', mobPR: 1.15, deskPR: 1.4, aa: false, softShadow: false, flashShadow: false, fpsMs: 18, menuMs: 48, pauseMs: 160, shadowEvery: 2, streamBudget: 2 },
-            high:     { label: '✨ Máxima calidad', mobPR: 1.5, deskPR: 1.75, aa: !IS_MOBILE, softShadow: !IS_MOBILE, flashShadow: !IS_MOBILE, fpsMs: 0, menuMs: 40, pauseMs: 100, shadowEvery: 1, streamBudget: IS_MOBILE ? 2 : 4 }
+            eco:      { label: '🔋 Ahorro inteligente (Recomendado)', mobPR: 1.5, deskPR: 1.75, aa: !IS_MOBILE, softShadow: !IS_MOBILE, flashShadow: !IS_MOBILE, fpsMs: 16, idleMs: 48, menuMs: 56, pauseMs: 250, shadowEvery: 3, streamBudget: 1 },
+            balanced: { label: '⚖ Equilibrado', mobPR: 1.5, deskPR: 1.75, aa: !IS_MOBILE, softShadow: !IS_MOBILE, flashShadow: !IS_MOBILE, fpsMs: 16, idleMs: 34, menuMs: 46, pauseMs: 180, shadowEvery: 2, streamBudget: 2 },
+            high:     { label: '✨ Máximo rendimiento', mobPR: 1.5, deskPR: 1.75, aa: !IS_MOBILE, softShadow: !IS_MOBILE, flashShadow: !IS_MOBILE, fpsMs: 0, idleMs: 0, menuMs: 38, pauseMs: 100, shadowEvery: 1, streamBudget: IS_MOBILE ? 2 : 4 }
         };
         let INITIAL_POWER = 'eco';
         try {
@@ -2119,7 +2159,11 @@
         // 5. VENTANAS Y PUERTA
         // ============================================================
         // Ventanas fijas (decorativas): ya no se abren ni se tapian; la puerta es el único acceso.
-        function createWindow(x, y, z, rotY) {
+        let mpCabin = false;
+        const cabinW = () => mpCabin ? 4 : 3;
+        const cabinOff = () => cabinW() - 3;
+
+        function createWindow(x, y, z, rotY, parent) {
             const group = new THREE.Group();
             group.position.set(x, y, z);
             group.rotation.y = rotY;
@@ -2140,13 +2184,14 @@
                 emissive: 0xff9a3c, emissiveIntensity: 0.55, depthWrite: false
             });
             group.add(new THREE.Mesh(new THREE.BoxGeometry(0.8, 0.8, 0.03), glassMat));
-            scene.add(group);
+            (parent || scene).add(group);
         }
 
         // --- PUERTA: se abre/cierra con E, se refuerza con tablas (B) y el monstruo puede romperla ---
         const door = { state: 'closed', planks: 0, damage: 0, angle: 0, shake: 0 };
         const DOOR_OPEN_ANGLE = -1.9;
-        let doorPivot = null, doorHit = null, bedMesh = null;
+        let doorPivot = null, doorHit = null, bedMesh = null, bedMesh2 = null;
+        let cabinFixGroup = null, cabinExtGroup = null;
         const doorPlankMeshes = [];
         let activeDoor = false;
         const DOOR_REACH = 3.8;   // radio de acción de la puerta (antes solo funcionaba con el rayo a ~3.5 m de una caja pequeña)
@@ -2158,9 +2203,9 @@
         function doorBlocked() { return door.state === 'closed' && door.planks > 0; }   // bloqueada: la criatura no puede romperla
 
         function doorObstructed() {
-            const p = player.position;
-            if (Math.abs(p.x) < 0.95 && Math.abs(p.z - 3) < 1.15) return true;
-            if (monster.body.visible && Math.abs(monster.position.x) < 1.0 && Math.abs(monster.position.z - 3) < 1.3) return true;
+            const p = player.position, w = cabinW();
+            if (Math.abs(p.x) < 0.95 && Math.abs(p.z - w) < 1.15) return true;
+            if (monster.body.visible && Math.abs(monster.position.x) < 1.0 && Math.abs(monster.position.z - w) < 1.3) return true;
             return false;
         }
 
@@ -2243,8 +2288,12 @@
         }
 
         function buildDoor() {
+            if (doorPivot) scene.remove(doorPivot);
+            if (doorHit) scene.remove(doorHit);
+            doorPlankMeshes.length = 0;
+            const w = cabinW();
             doorPivot = new THREE.Group();
-            doorPivot.position.set(-0.44, 1.55, 3.56); // bisagra en el borde izquierdo
+            doorPivot.position.set(-0.44, 1.55, w + 0.56); // bisagra en el borde izquierdo
             const doorWood = new THREE.MeshStandardMaterial({ color: 0x392316, roughness: 0.92 });
             const slatWood = new THREE.MeshStandardMaterial({ color: 0x6d4529, roughness: 0.96 });
             const darkPlank = lambert(createBlockTexture('#2e1a0e', '#190d06', 'planks'));
@@ -2280,7 +2329,7 @@
                 new THREE.BoxGeometry(2.2, 1.9, 2.6),   // la base queda a y=1: apuntar al suelo del porche sigue dando el bloque
                 new THREE.MeshBasicMaterial({ side: THREE.FrontSide })   // de cara frontal: si estás dentro de la caja (en el umbral) no tapa lo demás
             );
-            doorHit.position.set(0, 1.95, 3.3);
+            doorHit.position.set(0, 1.95, w + 0.3);
             doorHit.visible = false;
             scene.add(doorHit);
         }
@@ -2305,9 +2354,9 @@
         function toggleCurtain(c) { c.target = c.target ? 0 : 1; playSound('curtain'); handKick = 0.6; toast(c.target ? 'CORTINAS CERRADAS' : 'CORTINAS ABIERTAS'); if (typeof netSendCurtain === 'function') netSendCurtain(c); }
         const smoke = [];
 
-        // Bloques de la cabaña: se escriben en cada chunk que la toque
+        // Bloques de la cabaña: se escriben en cada chunk que la toque (w=3 en solitario, w=4 en multijugador para 2 camas)
         function placeCabin(set) {
-            const w = 3, h = 3;
+            const w = cabinW(), h = 3, big = w > 3;
             for (let x = -w; x <= w; x++) for (let z = -w; z <= w; z++) {
                 const edge = x === -w || x === w || z === -w || z === w;
                 set(x, 0, z, edge ? B.COBBLE : B.PLANKS);   // cimientos de piedra, suelo de tablas
@@ -2327,19 +2376,24 @@
             for (const sx of [-1, 1]) for (let y = 1; y <= 2; y++) set(sx, y, w, B.OAK_LOG);   // marco de la puerta
             set(-w, 1, 0, B.OAK_LOG); set(w, 1, 0, B.OAK_LOG); set(0, 1, -w, B.OAK_LOG);       // alféizares
             // Tejado a dos aguas, oscuro, con alero que sobresale
-            const rows = [[4, 4], [5, 4], [6, 2], [7, 1], [8, 0]];
-            for (const [y, hz] of rows) for (let rx = -4; rx <= 4; rx++) for (let rz = -hz; rz <= hz; rz++) {
-                set(rx, y, rz, y === 8 ? B.OAK_LOG : B.CHARRED);
+            const rows = big ? [[4, 5], [5, 4], [6, 3], [7, 2], [8, 1], [9, 0]] : [[4, 4], [5, 4], [6, 2], [7, 1], [8, 0]];
+            const rxMax = w + 1;
+            for (const [y, hz] of rows) for (let rx = -rxMax; rx <= rxMax; rx++) for (let rz = -hz; rz <= hz; rz++) {
+                set(rx, y, rz, y === rows[rows.length - 1][0] ? B.OAK_LOG : B.CHARRED);
             }
             // Porche con postes, alero y camino de grava hasta la puerta
-            for (let x = -2; x <= 2; x++) for (let z = 4; z <= 5; z++) set(x, 0, z, B.PLANKS);
-            for (let x = -3; x <= 3; x++) for (let z = 5; z <= 5; z++) set(x, 4, z, B.CHARRED);
-            for (const px of [-2, 2]) for (let y = 1; y <= 3; y++) set(px, y, 5, B.OAK_LOG);
-            for (let z = 6; z <= 13; z++) for (let x = -1; x <= 1; x++) if (x === 0 || ((z + x) & 1)) set(x, 0, z, B.GRAVEL);
-            for (let z = 7; z <= 13; z += 2) for (const sx of [-2, 2]) set(sx, 0, z, B.COBBLE);   // bordillo de piedras a los lados del camino
-            for (let cy = 1; cy <= 8; cy++) set(-2, cy, -2, B.COBBLE);   // chimenea, sobresale del tejado
-            // Colisiones invisibles de los muebles (mesa y taburetes, cama, cómoda, hogar): antes se podían atravesar
-            for (const [fx, fz] of [[1, 1], [2, 1], [1, 2], [2, 2], [1, -1], [2, -1], [1, -2], [2, -2], [-2, 1], [-2, 2], [-1, -1], [-2, 0]]) {
+            for (let x = -2; x <= 2; x++) for (let z = w + 1; z <= w + 2; z++) set(x, 0, z, B.PLANKS);
+            for (let x = -3; x <= 3; x++) set(x, 4, w + 2, B.CHARRED);
+            for (const px of [-2, 2]) for (let y = 1; y <= 3; y++) set(px, y, w + 2, B.OAK_LOG);
+            for (let z = w + 3; z <= 13; z++) for (let x = -1; x <= 1; x++) if (x === 0 || ((z + x) & 1)) set(x, 0, z, B.GRAVEL);
+            for (let z = w + 4; z <= 13; z += 2) for (const sx of [-2, 2]) set(sx, 0, z, B.COBBLE);   // bordillo de piedras a los lados del camino
+            const chX = -(w - 1), chZ = -(w - 1), chH = big ? 9 : 8;
+            for (let cy = 1; cy <= chH; cy++) set(chX, cy, chZ, B.COBBLE);   // chimenea, sobresale del tejado
+            // Colisiones invisibles de los muebles (mesa y taburetes, cama(s), cómoda, hogar)
+            const furn = big
+                ? [[2, 2], [3, 2], [2, 3], [3, 3], [1, -2], [2, -2], [3, -2], [1, -3], [2, -3], [3, -3], [-3, 2], [-3, 3], [-2, -2], [-3, 0]]
+                : [[1, 1], [2, 1], [1, 2], [2, 2], [1, -1], [2, -1], [1, -2], [2, -2], [-2, 1], [-2, 2], [-1, -1], [-2, 0]];
+            for (const [fx, fz] of furn) {
                 set(fx, 1, fz, B.INVIS); set(fx, 2, fz, B.INVIS);
             }
         }
@@ -2347,7 +2401,12 @@
         let cabinTableHit = null, cabinGuideHit = null;   // cajas invisibles sobre la mesa (E = craftear) y el escritorio del Utilitario (E = abrir)
         // Elementos de la cabaña que no son voxels: ventanas, luces, fuego, muebles
         function buildCabinFixtures() {
-            const w = 3, baseY = 0;
+            if (cabinFixGroup) scene.remove(cabinFixGroup);
+            cabinFixGroup = new THREE.Group(); scene.add(cabinFixGroup);
+            const FGRP = cabinFixGroup;
+            hearthFlames.length = 0; curtainSets.length = 0; smoke.length = 0;
+            bedMesh = null; bedMesh2 = null; cabinTableHit = null; cabinGuideHit = null;
+            const w = cabinW(), off = w - 3, big = w > 3, baseY = 0;
             // Texturas de lienzo (pixeladas, como el resto del juego) para telas, madera y cuadros
             const ctex = (cw, ch, draw, rx, ry) => {
                 const c = document.createElement('canvas'); c.width = cw; c.height = ch;
@@ -2399,266 +2458,278 @@
                 g.fillStyle = '#ffc44d'; g.fillRect(46, 46, 4, 4);
             });
             const tBook = (c) => c;
-            createWindow(-w, baseY + 2, 0, Math.PI / 2);
-            createWindow(w, baseY + 2, 0, -Math.PI / 2);
-            createWindow(0, baseY + 2, -w, 0);
+            createWindow(-w, baseY + 2, 0, Math.PI / 2, FGRP);
+            createWindow(w, baseY + 2, 0, -Math.PI / 2, FGRP);
+            createWindow(0, baseY + 2, -w, 0, FGRP);
 
             fireplaceLight = new THREE.PointLight(0xff7722, 2.5, 12);
-            fireplaceLight.position.set(-1.1, baseY + 1.5, -1.1);
-            scene.add(fireplaceLight);
+            fireplaceLight.position.set(-1.1 - off, baseY + 1.5, -1.1 - off);
+            FGRP.add(fireplaceLight);
 
-            const cabinLight = new THREE.PointLight(0xffaa44, 1.8, 10);
+            const cabinLight = new THREE.PointLight(0xffaa44, 1.8, big ? 13 : 10);
             cabinLight.position.set(0, baseY + 2.6, 0);
-            scene.add(cabinLight);
+            FGRP.add(cabinLight);
 
             fireGlow = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.34, 0.34), new THREE.MeshBasicMaterial({ color: 0xff8a2a }));
-            fireGlow.position.set(-1.25, baseY + 0.72, -1.25);
-            scene.add(fireGlow);
+            fireGlow.position.set(-1.25 - off, baseY + 0.72, -1.25 - off);
+            FGRP.add(fireGlow);
             const embers = new THREE.Mesh(new THREE.BoxGeometry(0.7, 0.1, 0.7), new THREE.MeshBasicMaterial({ color: 0x7a1d08 }));
-            embers.position.set(-1.25, baseY + 0.55, -1.25);
-            scene.add(embers);
-
-
-            const bed = new THREE.Mesh(new THREE.BoxGeometry(1.2, 0.4, 2.0), new THREE.MeshLambertMaterial({ map: tPlaid }));
-            bed.position.set(1.8, baseY + 0.7, -1.5);
-            bed.castShadow = true; bed.receiveShadow = true;
-            scene.add(bed); bedMesh = bed;
+            embers.position.set(-1.25 - off, baseY + 0.55, -1.25 - off);
+            FGRP.add(embers);
 
             const wood = BLOCK_TYPES[4].mat;
             const add = (geo, mat, x, y, z) => {
                 const m = new THREE.Mesh(geo, mat);
                 m.position.set(x, y, z); m.castShadow = m.receiveShadow = true;
-                scene.add(m); return m;
+                FGRP.add(m); return m;
             };
             const mat = (c) => new THREE.MeshLambertMaterial({ color: c });
             const noShadow = (m) => { m.castShadow = false; return m; };
             const darkWood = new THREE.MeshLambertMaterial({ color: 0x4a2e18 }), lightWood = new THREE.MeshLambertMaterial({ map: tWood });
             const brass = new THREE.MeshStandardMaterial({ color: 0xc9a24a, metalness: 0.6, roughness: 0.4 });
+            const tPlaidBlue = ctex(64, 64, (g) => {   // manta de cuadros azulada para la 2.ª cama en multijugador
+                g.fillStyle = '#254a6b'; g.fillRect(0, 0, 64, 64);
+                g.globalAlpha = 0.4; g.fillStyle = '#0e2236';
+                for (let i = 0; i < 64; i += 16) { g.fillRect(i, 0, 6, 64); g.fillRect(0, i, 64, 6); }
+                g.globalAlpha = 0.35; g.fillStyle = '#d2e4f0';
+                for (let i = 8; i < 64; i += 16) { g.fillRect(i + 2, 0, 1, 64); g.fillRect(0, i + 2, 64, 1); }
+            }, 1);
 
-            // Alfombra con greca (más grande, bajo la mesa) y otra pequeña junto a la cama
-            const rug = add(new THREE.PlaneGeometry(2.8, 1.9), new THREE.MeshLambertMaterial({ map: tRug }), 0.2, baseY + 0.512, 0.7);
+            const placeBedFurniture = (bx, bz, blanketTex, trimCol) => {
+                const bed = new THREE.Mesh(new THREE.BoxGeometry(1.2, 0.4, 2.0), new THREE.MeshLambertMaterial({ map: blanketTex }));
+                bed.position.set(bx, baseY + 0.7, bz);
+                bed.castShadow = true; bed.receiveShadow = true;
+                FGRP.add(bed);
+                add(new THREE.BoxGeometry(1.34, 1.05, 0.1), darkWood, bx, baseY + 1.02, bz - 0.95);                    // cabecero
+                add(new THREE.BoxGeometry(1.4, 0.08, 0.14), darkWood, bx, baseY + 1.57, bz - 0.95);                    // remate
+                add(new THREE.BoxGeometry(1.34, 0.5, 0.09), darkWood, bx, baseY + 0.76, bz + 0.97);                    // pie
+                for (const sx of [-0.65, 0.65]) add(new THREE.BoxGeometry(0.08, 0.34, 2.0), darkWood, bx + sx, baseY + 0.67, bz);   // largueros
+                for (const [px, pz, ph] of [[-0.65, bz - 0.95, 1.4], [0.65, bz - 0.95, 1.4], [-0.65, bz + 0.97, 0.66], [0.65, bz + 0.97, 0.66]]) {
+                    add(new THREE.BoxGeometry(0.11, ph, 0.11), darkWood, bx + px, baseY + 0.5 + ph / 2, pz);
+                    add(new THREE.BoxGeometry(0.14, 0.06, 0.14), brass, bx + px, baseY + 0.5 + ph + 0.02, pz);   // remates de latón
+                }
+                add(new THREE.BoxGeometry(1.24, 0.03, 2.04), mat(0xe9dfcf), bx, baseY + 0.905, bz);               // sábana asomando
+                const pillow = add(new THREE.BoxGeometry(0.82, 0.13, 0.42), mat(0xf3efe6), bx, baseY + 0.99, bz - 0.7); pillow.rotation.y = 0.03;
+                add(new THREE.BoxGeometry(1.26, 0.07, 1.15), new THREE.MeshLambertMaterial({ map: blanketTex }), bx, baseY + 0.935, bz + 0.4);   // manta que cubre los pies
+                add(new THREE.BoxGeometry(1.28, 0.09, 0.22), mat(trimCol), bx, baseY + 0.945, bz - 0.12);               // pliegue de la manta
+                return bed;
+            };
+
+            const b1X = big ? 2.75 : 1.8, b1Z = big ? -2.45 : -1.5;
+            bedMesh = placeBedFurniture(b1X, b1Z, tPlaid, 0x6e1c1c);
+            if (big) {
+                bedMesh2 = placeBedFurniture(1.2, -2.45, tPlaidBlue, 0x1a3854);
+            }
+
+            // Alfombra con greca (más grande, bajo la mesa) y otra junto a la(s) cama(s)
+            const rug = add(new THREE.PlaneGeometry(big ? 3.2 : 2.8, big ? 2.2 : 1.9), new THREE.MeshLambertMaterial({ map: tRug }), 0.2 + off * 0.2, baseY + 0.512, 0.7 + off * 0.3);
             rug.rotation.x = -Math.PI / 2; rug.castShadow = false;
-            const rug2 = add(new THREE.PlaneGeometry(0.9, 1.4), mat(0x2f4a3a), 0.85, baseY + 0.511, -1.5);
+            const rug2 = add(new THREE.PlaneGeometry(big ? 2.2 : 0.9, big ? 0.9 : 1.4), mat(0x2f4a3a), big ? 1.95 : 0.85, baseY + 0.511, big ? -1.0 : -1.5);
             rug2.rotation.x = -Math.PI / 2; rug2.castShadow = false;
 
-            // CAMA: marco de madera con cabecero alto, pie bajo, postes, sábana, almohada y manta doblada
-            add(new THREE.BoxGeometry(1.34, 1.05, 0.1), darkWood, 1.8, baseY + 1.02, -2.45);                    // cabecero
-            add(new THREE.BoxGeometry(1.4, 0.08, 0.14), darkWood, 1.8, baseY + 1.57, -2.45);                    // remate
-            add(new THREE.BoxGeometry(1.34, 0.5, 0.09), darkWood, 1.8, baseY + 0.76, -0.53);                    // pie
-            for (const sx of [-0.65, 0.65]) add(new THREE.BoxGeometry(0.08, 0.34, 2.0), darkWood, 1.8 + sx, baseY + 0.67, -1.5);   // largueros
-            for (const [px, pz, ph] of [[-0.65, -2.45, 1.4], [0.65, -2.45, 1.4], [-0.65, -0.53, 0.66], [0.65, -0.53, 0.66]]) {
-                add(new THREE.BoxGeometry(0.11, ph, 0.11), darkWood, 1.8 + px, baseY + 0.5 + ph / 2, pz);
-                add(new THREE.BoxGeometry(0.14, 0.06, 0.14), brass, 1.8 + px, baseY + 0.5 + ph + 0.02, pz);   // remates de latón
-            }
-            add(new THREE.BoxGeometry(1.24, 0.03, 2.04), mat(0xe9dfcf), 1.8, baseY + 0.905, -1.5);               // sábana asomando
-            const pillow = add(new THREE.BoxGeometry(0.82, 0.13, 0.42), mat(0xf3efe6), 1.8, baseY + 0.99, -2.2); pillow.rotation.y = 0.03;
-            const blanket = add(new THREE.BoxGeometry(1.26, 0.07, 1.15), new THREE.MeshLambertMaterial({ map: tPlaid }), 1.8, baseY + 0.935, -1.1);   // manta que cubre los pies
-            blanket.material.map = tPlaid;
-            add(new THREE.BoxGeometry(1.28, 0.09, 0.22), mat(0x6e1c1c), 1.8, baseY + 0.945, -1.62);               // pliegue de la manta
-
             // MESA: tablero grueso con vetas, patas, travesaño y objetos encima (vela, diario, nota, taza)
-            add(new THREE.BoxGeometry(1.32, 0.1, 0.92), lightWood, 1.8, baseY + 1.15, 1.5);
-            add(new THREE.BoxGeometry(1.24, 0.05, 0.84), darkWood, 1.8, baseY + 1.08, 1.5);                      // faldón
-            for (const [lx, lz] of [[-0.57, -0.37], [0.57, -0.37], [-0.57, 0.37], [0.57, 0.37]]) add(new THREE.BoxGeometry(0.1, 0.62, 0.1), darkWood, 1.8 + lx, baseY + 0.81, 1.5 + lz);
-            add(new THREE.BoxGeometry(1.0, 0.05, 0.06), darkWood, 1.8, baseY + 0.72, 1.5 - 0.37);
-            add(new THREE.BoxGeometry(1.0, 0.05, 0.06), darkWood, 1.8, baseY + 0.72, 1.5 + 0.37);
-            noShadow(add(new THREE.CylinderGeometry(0.06, 0.07, 0.03, 8), brass, 1.45, baseY + 1.215, 1.32));   // candelero
-            noShadow(add(new THREE.CylinderGeometry(0.03, 0.03, 0.15, 8), mat(0xf2e8cf), 1.45, baseY + 1.31, 1.32));
-            noShadow(add(new THREE.SphereGeometry(0.03, 6, 5), new THREE.MeshBasicMaterial({ color: 0xffb347 }), 1.45, baseY + 1.41, 1.32));
-            const candleGlow = new THREE.Sprite(DM.fireGlow); candleGlow.scale.set(0.9, 0.9, 1); candleGlow.position.set(1.45, baseY + 1.42, 1.32); scene.add(candleGlow);
-            const diary = add(new THREE.BoxGeometry(0.3, 0.035, 0.22), mat(0x3b2412), 1.95, baseY + 1.215, 1.5); diary.rotation.y = 0.25;   // diario de Elías
-            const pages = add(new THREE.BoxGeometry(0.27, 0.025, 0.19), mat(0xe8dcc0), 1.95, baseY + 1.222, 1.5); pages.rotation.y = 0.25;
-            const note = add(new THREE.PlaneGeometry(0.2, 0.27), mat(0xf0e4c4), 2.25, baseY + 1.206, 1.72); note.rotation.set(-Math.PI / 2, 0, -0.45); note.castShadow = false;   // la nota
-            add(new THREE.CylinderGeometry(0.05, 0.045, 0.1, 8), mat(0x9a9fa6), 2.28, baseY + 1.26, 1.25);       // taza
-            add(new THREE.TorusGeometry(0.032, 0.01, 5, 8), mat(0x9a9fa6), 2.34, baseY + 1.26, 1.25).castShadow = false;
+            const tx = 1.8 + off, tz = 1.5 + off;
+            add(new THREE.BoxGeometry(1.32, 0.1, 0.92), lightWood, tx, baseY + 1.15, tz);
+            add(new THREE.BoxGeometry(1.24, 0.05, 0.84), darkWood, tx, baseY + 1.08, tz);                      // faldón
+            for (const [lx, lz] of [[-0.57, -0.37], [0.57, -0.37], [-0.57, 0.37], [0.57, 0.37]]) add(new THREE.BoxGeometry(0.1, 0.62, 0.1), darkWood, tx + lx, baseY + 0.81, tz + lz);
+            add(new THREE.BoxGeometry(1.0, 0.05, 0.06), darkWood, tx, baseY + 0.72, tz - 0.37);
+            add(new THREE.BoxGeometry(1.0, 0.05, 0.06), darkWood, tx, baseY + 0.72, tz + 0.37);
+            noShadow(add(new THREE.CylinderGeometry(0.06, 0.07, 0.03, 8), brass, tx - 0.35, baseY + 1.215, tz - 0.18));   // candelero
+            noShadow(add(new THREE.CylinderGeometry(0.03, 0.03, 0.15, 8), mat(0xf2e8cf), tx - 0.35, baseY + 1.31, tz - 0.18));
+            noShadow(add(new THREE.SphereGeometry(0.03, 6, 5), new THREE.MeshBasicMaterial({ color: 0xffb347 }), tx - 0.35, baseY + 1.41, tz - 0.18));
+            const candleGlow = new THREE.Sprite(DM.fireGlow); candleGlow.scale.set(0.9, 0.9, 1); candleGlow.position.set(tx - 0.35, baseY + 1.42, tz - 0.18); FGRP.add(candleGlow);
+            const diary = add(new THREE.BoxGeometry(0.3, 0.035, 0.22), mat(0x3b2412), tx + 0.15, baseY + 1.215, tz); diary.rotation.y = 0.25;   // diario de Elías
+            const pages = add(new THREE.BoxGeometry(0.27, 0.025, 0.19), mat(0xe8dcc0), tx + 0.15, baseY + 1.222, tz); pages.rotation.y = 0.25;
+            const note = add(new THREE.PlaneGeometry(0.2, 0.27), mat(0xf0e4c4), tx + 0.45, baseY + 1.206, tz + 0.22); note.rotation.set(-Math.PI / 2, 0, -0.45); note.castShadow = false;   // la nota
+            add(new THREE.CylinderGeometry(0.05, 0.045, 0.1, 8), mat(0x9a9fa6), tx + 0.48, baseY + 1.26, tz - 0.25);       // taza
+            add(new THREE.TorusGeometry(0.032, 0.01, 5, 8), mat(0x9a9fa6), tx + 0.54, baseY + 1.26, tz - 0.25).castShadow = false;
 
             // TALLER: la mesa de la cabaña es también la mesa de trabajo. Fieltro verde, tornillo de banco, herramientas, panel azul pizarra con cartel y cuerda en la pared
             {
                 const slate = new THREE.MeshLambertMaterial({ color: 0x36505e }), steelM = new THREE.MeshLambertMaterial({ color: 0x9aa3ab }), feltM = new THREE.MeshLambertMaterial({ color: 0x2f7a5a }), redM = mat(0xb23a2a);
-                noShadow(add(new THREE.BoxGeometry(0.9, 0.012, 0.7), feltM, 1.55, baseY + 1.206, 1.55));                         // fieltro verde
-                const saw = noShadow(add(new THREE.BoxGeometry(0.46, 0.015, 0.08), steelM, 1.4, baseY + 1.222, 1.8)); saw.rotation.y = 0.12;   // serrucho sobre el fieltro
-                const sawH = noShadow(add(new THREE.BoxGeometry(0.1, 0.03, 0.045), redM, 1.67, baseY + 1.225, 1.78)); sawH.rotation.y = 0.12;
-                const hamH = noShadow(add(new THREE.BoxGeometry(0.26, 0.025, 0.025), darkWood, 1.62, baseY + 1.227, 1.68)); hamH.rotation.y = 0.5;
-                const hamT = noShadow(add(new THREE.BoxGeometry(0.045, 0.055, 0.075), steelM, 1.73, baseY + 1.24, 1.63)); hamT.rotation.y = 0.5;
-                add(new THREE.BoxGeometry(0.18, 0.1, 0.14), steelM, 2.38, baseY + 1.27, 1.9);                                    // tornillo de banco
-                add(new THREE.BoxGeometry(0.04, 0.14, 0.14), slate, 2.28, baseY + 1.29, 1.9);
+                noShadow(add(new THREE.BoxGeometry(0.9, 0.012, 0.7), feltM, tx - 0.25, baseY + 1.206, tz + 0.05));                         // fieltro verde
+                const saw = noShadow(add(new THREE.BoxGeometry(0.46, 0.015, 0.08), steelM, tx - 0.4, baseY + 1.222, tz + 0.3)); saw.rotation.y = 0.12;   // serrucho sobre el fieltro
+                const sawH = noShadow(add(new THREE.BoxGeometry(0.1, 0.03, 0.045), redM, tx - 0.13, baseY + 1.225, tz + 0.28)); sawH.rotation.y = 0.12;
+                const hamH = noShadow(add(new THREE.BoxGeometry(0.26, 0.025, 0.025), darkWood, tx - 0.18, baseY + 1.227, tz + 0.18)); hamH.rotation.y = 0.5;
+                const hamT = noShadow(add(new THREE.BoxGeometry(0.045, 0.055, 0.075), steelM, tx - 0.07, baseY + 1.24, tz + 0.13)); hamT.rotation.y = 0.5;
+                add(new THREE.BoxGeometry(0.18, 0.1, 0.14), steelM, tx + 0.58, baseY + 1.27, tz + 0.4);                                    // tornillo de banco
+                add(new THREE.BoxGeometry(0.04, 0.14, 0.14), slate, tx + 0.48, baseY + 1.29, tz + 0.4);
                 // panel de herramientas en la pared este, sobre la mesa
-                add(new THREE.BoxGeometry(0.05, 0.85, 1.15), slate, 2.475, baseY + 1.9, 1.5).castShadow = false;
-                add(new THREE.BoxGeometry(0.02, 0.1, 0.46), steelM, 2.44, baseY + 2.1, 1.25).castShadow = false;                    // sierra
-                add(new THREE.BoxGeometry(0.03, 0.13, 0.14), redM, 2.44, baseY + 2.1, 1.58).castShadow = false;
-                add(new THREE.BoxGeometry(0.025, 0.34, 0.025), darkWood, 2.44, baseY + 1.78, 1.82).castShadow = false;               // martillo
-                add(new THREE.BoxGeometry(0.05, 0.07, 0.16), steelM, 2.44, baseY + 1.97, 1.82).castShadow = false;
-                add(new THREE.BoxGeometry(0.02, 0.3, 0.03), steelM, 2.44, baseY + 1.75, 1.05).castShadow = false;                    // cincel
-                const rope = add(new THREE.TorusGeometry(0.1, 0.025, 6, 10), mat(0xb08a4a), 2.43, baseY + 1.7, 1.5); rope.rotation.y = Math.PI / 2; rope.castShadow = false;   // cuerda
-                const tSign = ctex(64, 24, (g, w, h) => {
-                    g.fillStyle = '#2a3a44'; g.fillRect(0, 0, w, h);
-                    g.fillStyle = '#d9b26a'; g.fillRect(1, 1, w - 2, 1); g.fillRect(1, h - 2, w - 2, 1);
+                const wx = 2.475 + off;
+                add(new THREE.BoxGeometry(0.05, 0.85, 1.15), slate, wx, baseY + 1.9, tz).castShadow = false;
+                add(new THREE.BoxGeometry(0.02, 0.1, 0.46), steelM, wx - 0.035, baseY + 2.1, tz - 0.25).castShadow = false;                    // sierra
+                add(new THREE.BoxGeometry(0.03, 0.13, 0.14), redM, wx - 0.035, baseY + 2.1, tz + 0.08).castShadow = false;
+                add(new THREE.BoxGeometry(0.025, 0.34, 0.025), darkWood, wx - 0.035, baseY + 1.78, tz + 0.32).castShadow = false;               // martillo
+                add(new THREE.BoxGeometry(0.05, 0.07, 0.16), steelM, wx - 0.035, baseY + 1.97, tz + 0.32).castShadow = false;
+                add(new THREE.BoxGeometry(0.02, 0.3, 0.03), steelM, wx - 0.035, baseY + 1.75, tz - 0.45).castShadow = false;                    // cincel
+                const rope = add(new THREE.TorusGeometry(0.1, 0.025, 6, 10), mat(0xb08a4a), wx - 0.045, baseY + 1.7, tz); rope.rotation.y = Math.PI / 2; rope.castShadow = false;   // cuerda
+                const tSign = ctex(64, 24, (g, cw, ch) => {
+                    g.fillStyle = '#2a3a44'; g.fillRect(0, 0, cw, ch);
+                    g.fillStyle = '#d9b26a'; g.fillRect(1, 1, cw - 2, 1); g.fillRect(1, ch - 2, cw - 2, 1);
                     g.font = 'bold 13px monospace'; g.textAlign = 'center'; g.textBaseline = 'middle';
-                    g.fillStyle = '#f1d58a'; g.fillText('TALLER', w / 2, h / 2 + 1);
+                    g.fillStyle = '#f1d58a'; g.fillText('TALLER', cw / 2, ch / 2 + 1);
                 });
-                const sign = add(new THREE.PlaneGeometry(0.95, 0.36), new THREE.MeshLambertMaterial({ map: tSign, emissive: 0x2a2418, emissiveMap: tSign, emissiveIntensity: 0.5 }), 2.47, baseY + 2.62, 1.5);
+                const sign = add(new THREE.PlaneGeometry(0.95, 0.36), new THREE.MeshLambertMaterial({ map: tSign, emissive: 0x2a2418, emissiveMap: tSign, emissiveIntensity: 0.5 }), wx - 0.005, baseY + 2.62, tz);
                 sign.rotation.y = -Math.PI / 2; sign.castShadow = false;
                 cabinTableHit = new THREE.Mesh(new THREE.BoxGeometry(1.8, 0.9, 1.3), new THREE.MeshBasicMaterial());
-                cabinTableHit.position.set(1.8, baseY + 1.0, 1.5); cabinTableHit.visible = false; scene.add(cabinTableHit);
+                cabinTableHit.position.set(tx, baseY + 1.0, tz); cabinTableHit.visible = false; FGRP.add(cabinTableHit);
             }
 
             // UTILITARIO DE RECETAS: escritorio-atril junto a la ventana oeste, con un libro abierto y un cartel (E para abrirlo)
             {
-                const burg = mat(0x6a2430), goldM = new THREE.MeshLambertMaterial({ color: 0xc9a24a }), slate2 = new THREE.MeshLambertMaterial({ color: 0x36505e });
-                const bookTex = ctex(32, 24, (g, w, h) => {
-                    g.fillStyle = '#e9dcbb'; g.fillRect(0, 0, w, h);
+                const gx = -2.0 - off;
+                const burg = mat(0x6a2430), goldM = new THREE.MeshLambertMaterial({ color: 0xc9a24a });
+                const bookTex = ctex(32, 24, (g, cw, ch) => {
+                    g.fillStyle = '#e9dcbb'; g.fillRect(0, 0, cw, ch);
                     g.fillStyle = '#8a7048';
-                    for (let y = 4; y < h - 2; y += 3) g.fillRect(3, y, w - 6 - ((y * 7) % 9), 1);
+                    for (let y = 4; y < ch - 2; y += 3) g.fillRect(3, y, cw - 6 - ((y * 7) % 9), 1);
                     g.fillStyle = '#a03a3a'; g.fillRect(3, 1, 10, 2);
                 });
                 const pageM = new THREE.MeshLambertMaterial({ map: bookTex, emissive: 0x2a2010, emissiveIntensity: 0.35 });
-                add(new THREE.BoxGeometry(0.8, 0.07, 1.0), lightWood, -2.0, baseY + 1.1, 0);                                    // tablero
-                for (const dx of [-0.34, 0.34]) for (const dz of [-0.42, 0.42]) add(new THREE.BoxGeometry(0.07, 0.6, 0.07), darkWood, -2.0 + dx, baseY + 0.8, dz);
-                add(new THREE.BoxGeometry(0.72, 0.04, 0.9), darkWood, -2.0, baseY + 0.55, 0);                                  // balda inferior
-                const stand = add(new THREE.BoxGeometry(0.5, 0.03, 0.8), burg, -2.05, baseY + 1.2, 0); stand.rotation.z = -0.35;   // atril inclinado con tela burdeos
-                const cover = add(new THREE.BoxGeometry(0.4, 0.02, 0.62), burg, -2.04, baseY + 1.225, 0); cover.rotation.z = -0.35;
-                for (const dz of [-0.14, 0.14]) { const pg = add(new THREE.BoxGeometry(0.34, 0.022, 0.26), pageM, -2.035, baseY + 1.24, dz); pg.rotation.z = -0.35; pg.castShadow = false; }   // libro abierto
-                const spine = add(new THREE.BoxGeometry(0.36, 0.03, 0.015), goldM, -2.035, baseY + 1.245, 0); spine.rotation.z = -0.35; spine.castShadow = false;
-                const lip = add(new THREE.BoxGeometry(0.04, 0.05, 0.8), goldM, -1.86, baseY + 1.16, 0); lip.rotation.z = -0.35;   // tope dorado del atril
+                add(new THREE.BoxGeometry(0.8, 0.07, 1.0), lightWood, gx, baseY + 1.1, 0);                                    // tablero
+                for (const dx of [-0.34, 0.34]) for (const dz of [-0.42, 0.42]) add(new THREE.BoxGeometry(0.07, 0.6, 0.07), darkWood, gx + dx, baseY + 0.8, dz);
+                add(new THREE.BoxGeometry(0.72, 0.04, 0.9), darkWood, gx, baseY + 0.55, 0);                                  // balda inferior
+                const stand = add(new THREE.BoxGeometry(0.5, 0.03, 0.8), burg, gx - 0.05, baseY + 1.2, 0); stand.rotation.z = -0.35;   // atril inclinado con tela burdeos
+                const cover = add(new THREE.BoxGeometry(0.4, 0.02, 0.62), burg, gx - 0.04, baseY + 1.225, 0); cover.rotation.z = -0.35;
+                for (const dz of [-0.14, 0.14]) { const pg = add(new THREE.BoxGeometry(0.34, 0.022, 0.26), pageM, gx - 0.035, baseY + 1.24, dz); pg.rotation.z = -0.35; pg.castShadow = false; }   // libro abierto
+                const spine = add(new THREE.BoxGeometry(0.36, 0.03, 0.015), goldM, gx - 0.035, baseY + 1.245, 0); spine.rotation.z = -0.35; spine.castShadow = false;
+                const lip = add(new THREE.BoxGeometry(0.04, 0.05, 0.8), goldM, gx + 0.14, baseY + 1.16, 0); lip.rotation.z = -0.35;   // tope dorado del atril
                 // cartel sobre la ventana
-                const tPlate = ctex(96, 28, (g, w, h) => {
-                    g.fillStyle = '#4a1c26'; g.fillRect(0, 0, w, h);
-                    g.fillStyle = '#d9b26a'; g.fillRect(1, 1, w - 2, 1); g.fillRect(1, h - 2, w - 2, 1);
+                const tPlate = ctex(96, 28, (g, cw, ch) => {
+                    g.fillStyle = '#4a1c26'; g.fillRect(0, 0, cw, ch);
+                    g.fillStyle = '#d9b26a'; g.fillRect(1, 1, cw - 2, 1); g.fillRect(1, ch - 2, cw - 2, 1);
                     g.font = 'bold 11px monospace'; g.textAlign = 'center'; g.textBaseline = 'middle';
-                    g.fillStyle = '#f1d58a'; g.fillText('UTILITARIO', w / 2, 9); g.fillText('DE RECETAS', w / 2, 20);
+                    g.fillStyle = '#f1d58a'; g.fillText('UTILITARIO', cw / 2, 9); g.fillText('DE RECETAS', cw / 2, 20);
                 });
-                const plate = add(new THREE.PlaneGeometry(1.0, 0.3), new THREE.MeshLambertMaterial({ map: tPlate, emissive: 0x2a1c18, emissiveMap: tPlate, emissiveIntensity: 0.5 }), -2.47, baseY + 3.05, 0);
+                const plate = add(new THREE.PlaneGeometry(1.0, 0.3), new THREE.MeshLambertMaterial({ map: tPlate, emissive: 0x2a1c18, emissiveMap: tPlate, emissiveIntensity: 0.5 }), -2.47 - off, baseY + 3.05, 0);
                 plate.rotation.y = Math.PI / 2; plate.castShadow = false;
-                const gl2 = new THREE.Sprite(DM.fireGlow); gl2.scale.set(0.9, 0.9, 1); gl2.position.set(-2.0, baseY + 1.45, 0); scene.add(gl2);   // resplandor cálido sobre el libro
+                const gl2 = new THREE.Sprite(DM.fireGlow); gl2.scale.set(0.9, 0.9, 1); gl2.position.set(gx, baseY + 1.45, 0); FGRP.add(gl2);   // resplandor cálido sobre el libro
                 cabinGuideHit = new THREE.Mesh(new THREE.BoxGeometry(1.0, 1.0, 1.3), new THREE.MeshBasicMaterial());
-                cabinGuideHit.position.set(-2.0, baseY + 1.0, 0); cabinGuideHit.visible = false; scene.add(cabinGuideHit);
+                cabinGuideHit.position.set(gx, baseY + 1.0, 0); cabinGuideHit.visible = false; FGRP.add(cabinGuideHit);
             }
 
             // Taburetes con cojín
-            add(new THREE.CylinderGeometry(0.2, 0.2, 0.4, 8), wood, 0.75, baseY + 0.7, 1.5);
-            add(new THREE.CylinderGeometry(0.2, 0.2, 0.4, 8), wood, 1.8, baseY + 0.7, 2.2);
-            add(new THREE.CylinderGeometry(0.21, 0.21, 0.06, 8), mat(0x7a2a2a), 0.75, baseY + 0.93, 1.5);
-            add(new THREE.CylinderGeometry(0.21, 0.21, 0.06, 8), mat(0x2f4a6a), 1.8, baseY + 0.93, 2.2);
+            add(new THREE.CylinderGeometry(0.2, 0.2, 0.4, 8), wood, tx - 1.05, baseY + 0.7, tz);
+            add(new THREE.CylinderGeometry(0.2, 0.2, 0.4, 8), wood, tx, baseY + 0.7, tz + 0.7);
+            add(new THREE.CylinderGeometry(0.21, 0.21, 0.06, 8), mat(0x7a2a2a), tx - 1.05, baseY + 0.93, tz);
+            add(new THREE.CylinderGeometry(0.21, 0.21, 0.06, 8), mat(0x2f4a6a), tx, baseY + 0.93, tz + 0.7);
 
             // CÓMODA con cajones y tiradores, estantito de libros, farolillo y un cuadro del bosque encima
-            add(new THREE.BoxGeometry(0.55, 1.0, 1.3), wood, -2.2, baseY + 1.0, 1.4);
-            add(new THREE.BoxGeometry(0.62, 0.07, 1.4), darkWood, -2.2, baseY + 1.53, 1.4);                      // tapa
+            const drX = -2.2 - off, drZ = 1.4 + off;
+            add(new THREE.BoxGeometry(0.55, 1.0, 1.3), wood, drX, baseY + 1.0, drZ);
+            add(new THREE.BoxGeometry(0.62, 0.07, 1.4), darkWood, drX, baseY + 1.53, drZ);                      // tapa
             for (const dy of [0.82, 1.2]) for (const dz of [-0.32, 0.32]) {
-                add(new THREE.BoxGeometry(0.03, 0.3, 0.56), lightWood, -1.92, baseY + dy, 1.4 + dz);                // frentes de los cajones
-                add(new THREE.BoxGeometry(0.04, 0.04, 0.14), brass, -1.89, baseY + dy, 1.4 + dz).castShadow = false;
+                add(new THREE.BoxGeometry(0.03, 0.3, 0.56), lightWood, drX + 0.28, baseY + dy, drZ + dz);                // frentes de los cajones
+                add(new THREE.BoxGeometry(0.04, 0.04, 0.14), brass, drX + 0.31, baseY + dy, drZ + dz).castShadow = false;
             }
             [0x7a2a2a, 0x2a4a6a, 0x3a5a2a, 0x8a6a2a].forEach((c, i) =>
-                add(new THREE.BoxGeometry(0.2, 0.28 + (i % 2) * 0.04, 0.12), new THREE.MeshLambertMaterial({ color: c }), -2.2, baseY + 1.7, 0.95 + i * 0.17));
-            const dLamp = add(DG.lantern, DM.lantern, -2.2, baseY + 1.72, 1.95); dLamp.castShadow = false;
-            const dGlow = new THREE.Sprite(DM.fireGlow); dGlow.scale.set(1.1, 1.1, 1); dGlow.position.set(-2.2, baseY + 1.74, 1.95); scene.add(dGlow);
-            add(new THREE.BoxGeometry(0.06, 0.74, 1.04), darkWood, -2.46, baseY + 2.35, 1.4);                    // marco
-            const painting = add(new THREE.PlaneGeometry(0.9, 0.6), new THREE.MeshLambertMaterial({ map: tPaint, emissive: 0x222a44, emissiveIntensity: 0.35, emissiveMap: tPaint }), -2.425, baseY + 2.35, 1.4);
+                add(new THREE.BoxGeometry(0.2, 0.28 + (i % 2) * 0.04, 0.12), new THREE.MeshLambertMaterial({ color: c }), drX, baseY + 1.7, drZ - 0.45 + i * 0.17));
+            const dLamp = add(DG.lantern, DM.lantern, drX, baseY + 1.72, drZ + 0.55); dLamp.castShadow = false;
+            const dGlow = new THREE.Sprite(DM.fireGlow); dGlow.scale.set(1.1, 1.1, 1); dGlow.position.set(drX, baseY + 1.74, drZ + 0.55); FGRP.add(dGlow);
+            add(new THREE.BoxGeometry(0.06, 0.74, 1.04), darkWood, drX - 0.26, baseY + 2.35, drZ);                    // marco
+            const painting = add(new THREE.PlaneGeometry(0.9, 0.6), new THREE.MeshLambertMaterial({ map: tPaint, emissive: 0x222a44, emissiveIntensity: 0.35, emissiveMap: tPaint }), drX - 0.225, baseY + 2.35, drZ);
             painting.rotation.y = Math.PI / 2; painting.castShadow = false;
 
             // Cortinas en las tres ventanas: barra + dos paños que se cierran y abren con E
             const cloth = new THREE.MeshLambertMaterial({ color: 0x7a2f2f });
-            for (const [cx, cz, alongZ] of [[-2.45, 0, true], [2.45, 0, true], [0, -2.45, false]]) {
+            const cwPos = w - 0.55;
+            for (const [cx, cz, alongZ] of [[-cwPos, 0, true], [cwPos, 0, true], [0, -cwPos, false]]) {
                 add(alongZ ? new THREE.BoxGeometry(0.05, 0.05, 1.7) : new THREE.BoxGeometry(1.7, 0.05, 0.05), darkWood, cx, baseY + 2.6, cz).castShadow = false;
                 const mkPanel = () => { const m = add(alongZ ? new THREE.BoxGeometry(0.05, 1.05, 0.3) : new THREE.BoxGeometry(0.3, 1.05, 0.05), cloth, cx, baseY + 2.04, cz); m.castShadow = false; return m; };
                 const hit = new THREE.Mesh(new THREE.BoxGeometry(alongZ ? 0.4 : 1.8, 1.5, alongZ ? 1.8 : 0.4), new THREE.MeshBasicMaterial());   // caja invisible para apuntar a la ventana
-                hit.position.set(cx === 0 ? 0 : cx - Math.sign(cx) * 0.15, baseY + 2.04, cz === 0 ? 0 : cz + 0.15); hit.visible = false; scene.add(hit);
+                hit.position.set(cx === 0 ? 0 : cx - Math.sign(cx) * 0.15, baseY + 2.04, cz === 0 ? 0 : cz + 0.15); hit.visible = false; FGRP.add(hit);
                 curtainSets.push({ L: mkPanel(), R: mkPanel(), alongZ, cx, cz, cur: 0, target: 0, hit });
             }
             updateCurtains(0, true);
 
             // Vigas vistas en el techo
-            for (const bz of [-1.6, 0, 1.6]) add(new THREE.BoxGeometry(5.0, 0.2, 0.22), darkWood, 0, baseY + 3.4, bz).castShadow = false;
-            for (const bx2 of [-2.3, 2.3]) add(new THREE.BoxGeometry(0.22, 0.2, 5.0), darkWood, bx2, baseY + 3.4, 0).castShadow = false;
+            const span = w * 2 - 1;
+            for (const bz of [-1.6 - off * 0.4, 0, 1.6 + off * 0.4]) add(new THREE.BoxGeometry(span, 0.2, 0.22), darkWood, 0, baseY + 3.4, bz).castShadow = false;
+            for (const bx2 of [-(w - 0.7), w - 0.7]) add(new THREE.BoxGeometry(0.22, 0.2, span), darkWood, bx2, baseY + 3.4, 0).castShadow = false;
 
             // Hogar: losa de piedra, anillo de piedras, troncos y llamas que bailan
-            const hearth = add(new THREE.BoxGeometry(1.3, 0.08, 1.3), DM.stone, -1.2, baseY + 0.54, -1.2); hearth.castShadow = false;
+            const hx = -1.25 - off, hz = -1.25 - off;
+            const hearth = add(new THREE.BoxGeometry(1.3, 0.08, 1.3), DM.stone, hx + 0.05, baseY + 0.54, hz + 0.05); hearth.castShadow = false;
             for (let i = 0; i < 9; i++) {
                 const a = i / 9 * Math.PI * 2;
-                add(new THREE.BoxGeometry(0.2, 0.18, 0.2), i % 2 ? DM.stone : DM.char, -1.25 + Math.cos(a) * 0.5, baseY + 0.63, -1.25 + Math.sin(a) * 0.5).rotation.y = a;
+                add(new THREE.BoxGeometry(0.2, 0.18, 0.2), i % 2 ? DM.stone : DM.char, hx + Math.cos(a) * 0.5, baseY + 0.63, hz + Math.sin(a) * 0.5).rotation.y = a;
             }
-            const lg1 = add(DG.log, DM.log, -1.25, baseY + 0.64, -1.25); lg1.rotation.y = 0.5; lg1.scale.set(0.7, 1, 1);
-            const lg2 = add(DG.log, DM.log, -1.25, baseY + 0.66, -1.25); lg2.rotation.y = -0.6; lg2.scale.set(0.7, 1, 1);
-            for (const [fx, fz, sc, m] of [[-1.25, -1.25, 0.55, DM.flame], [-1.15, -1.3, 0.4, DM.flame2], [-1.33, -1.17, 0.38, DM.flame]]) {
-                const fl = new THREE.Mesh(DG.flame, m); fl.position.set(fx, baseY + 0.95, fz); fl.scale.setScalar(sc); fl.userData.s = sc; scene.add(fl); hearthFlames.push(fl);
+            const lg1 = add(DG.log, DM.log, hx, baseY + 0.64, hz); lg1.rotation.y = 0.5; lg1.scale.set(0.7, 1, 1);
+            const lg2 = add(DG.log, DM.log, hx, baseY + 0.66, hz); lg2.rotation.y = -0.6; lg2.scale.set(0.7, 1, 1);
+            for (const [fx, fz, sc, m] of [[hx, hz, 0.55, DM.flame], [hx + 0.1, hz - 0.05, 0.4, DM.flame2], [hx - 0.08, hz + 0.08, 0.38, DM.flame]]) {
+                const fl = new THREE.Mesh(DG.flame, m); fl.position.set(fx, baseY + 0.95, fz); fl.scale.setScalar(sc); fl.userData.s = sc; FGRP.add(fl); hearthFlames.push(fl);
             }
-            add(new THREE.BoxGeometry(0.9, 0.1, 0.9), DM.stone, -1.35, baseY + 2.08, -1.35).castShadow = false;   // repisa que sale de la chimenea
-            // --- Chimenea por dentro: pilar de ladrillo ahumado, cuerpo escalonado sobre la repisa, reloj, velas, grúa con olla y herramientas ---
-            const brickDraw = (g, w, h, rowH, bw) => {
-                g.fillStyle = '#34322e'; g.fillRect(0, 0, w, h);
-                for (let r = 0; r < Math.round(h / rowH); r++) for (let x = -bw; x < w + bw; x += bw) {
+            add(new THREE.BoxGeometry(0.9, 0.1, 0.9), DM.stone, hx - 0.1, baseY + 2.08, hz - 0.1).castShadow = false;   // repisa que sale de la chimenea
+            const brickDraw = (g, cw, ch, rowH, bw) => {
+                g.fillStyle = '#34322e'; g.fillRect(0, 0, cw, ch);
+                for (let r = 0; r < Math.round(ch / rowH); r++) for (let x = -bw; x < cw + bw; x += bw) {
                     const sh = 84 + Math.floor(Math.random() * 36), wm = Math.floor(Math.random() * 12);
                     g.fillStyle = `rgb(${sh + wm},${sh - 2},${sh - 8})`; g.fillRect(x + (r % 2) * bw / 2 + 1, r * rowH + 1, bw - 2, rowH - 2);
                     g.fillStyle = 'rgba(255,255,255,0.07)'; g.fillRect(x + (r % 2) * bw / 2 + 1, r * rowH + 1, bw - 2, 1);
                 }
             };
             const tBrick = ctex(64, 64, (g) => brickDraw(g, 64, 64, 16, 32), 1, 1);
-            const brickMat = (w, h, tint) => { const t = tBrick.clone(); t.needsUpdate = true; t.repeat.set(w, h); return new THREE.MeshLambertMaterial({ map: t, color: tint || 0xffffff }); };
-            const sootTex = (cx) => ctex(64, 96, (g) => {   // ladrillo con hollín que sube desde el fuego (cx: lado de la esquina donde arde)
+            const brickMat = (bw, bh, tint) => { const t = tBrick.clone(); t.needsUpdate = true; t.repeat.set(bw, bh); return new THREE.MeshLambertMaterial({ map: t, color: tint || 0xffffff }); };
+            const sootTex = (cx) => ctex(64, 96, (g) => {
                 brickDraw(g, 64, 96, 16, 32);
                 const gr = g.createRadialGradient(cx, 66, 0, cx, 66, 78);
                 gr.addColorStop(0, 'rgba(6,5,4,0.88)'); gr.addColorStop(0.55, 'rgba(6,5,4,0.5)'); gr.addColorStop(1, 'rgba(6,5,4,0)');
                 g.fillStyle = gr; g.fillRect(0, 0, 64, 96);
             });
             const faceE = new THREE.Mesh(new THREE.PlaneGeometry(1, 1.5), new THREE.MeshLambertMaterial({ map: sootTex(0), polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }));
-            faceE.position.set(-1.488, baseY + 1.25, -2.0); faceE.rotation.y = Math.PI / 2; scene.add(faceE);   // cara este del pilar
+            faceE.position.set(-1.488 - off, baseY + 1.25, -2.0 - off); faceE.rotation.y = Math.PI / 2; FGRP.add(faceE);
             const faceS = new THREE.Mesh(new THREE.PlaneGeometry(1, 1.5), new THREE.MeshLambertMaterial({ map: sootTex(64), polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }));
-            faceS.position.set(-2.0, baseY + 1.25, -1.488); scene.add(faceS);                                        // cara sur del pilar
+            faceS.position.set(-2.0 - off, baseY + 1.25, -1.488 - off); FGRP.add(faceS);
             const ironM = new THREE.MeshStandardMaterial({ color: 0x1f2022, metalness: 0.7, roughness: 0.5 });
             const cream = mat(0xf2e8cf), soot = mat(0x16130f);
-            add(new THREE.BoxGeometry(1.3, 0.5, 1.3), brickMat(1.3, 0.5), -1.85, baseY + 2.38, -1.85).castShadow = false;      // cuerpo de la chimenea, escalón 1
-            add(new THREE.BoxGeometry(1.15, 0.45, 1.15), brickMat(1.15, 0.45), -1.925, baseY + 2.855, -1.925).castShadow = false;   // escalón 2
-            add(new THREE.BoxGeometry(1.34, 0.05, 1.34), soot, -1.85, baseY + 2.135, -1.85).castShadow = false;                  // junta oscura sobre la repisa
-            // Hogar: delantal de piedra más ancho y repisa con filo de madera y ménsulas
-            const apron = add(new THREE.BoxGeometry(1.9, 0.06, 1.9), brickMat(1.9, 1.9, 0xb8b2a8), -1.15, baseY + 0.53, -1.15); apron.castShadow = false;
-            add(new THREE.BoxGeometry(0.1, 0.06, 0.9), darkWood, -0.95, baseY + 2.16, -1.35).castShadow = false;
-            add(new THREE.BoxGeometry(0.9, 0.06, 0.1), darkWood, -1.35, baseY + 2.16, -0.95).castShadow = false;
-            for (const [cx2, cz2] of [[-0.98, -1.72], [-1.72, -0.98], [-0.98, -0.98]]) add(new THREE.BoxGeometry(0.16, 0.22, 0.16), DM.stone, cx2, baseY + 1.92, cz2).castShadow = false;
-            // Reloj de latón con esfera, en el escalón 2
-            add(new THREE.BoxGeometry(0.1, 0.3, 0.22), brass, -1.27, baseY + 2.86, -1.9).castShadow = false;
-            const dial = new THREE.Mesh(new THREE.CylinderGeometry(0.075, 0.075, 0.012, 16), mat(0xf3ecd8)); dial.rotation.z = Math.PI / 2; dial.position.set(-1.215, baseY + 2.9, -1.9); scene.add(dial);
-            add(new THREE.BoxGeometry(0.01, 0.06, 0.012), soot, -1.208, baseY + 2.92, -1.9).castShadow = false;
-            add(new THREE.BoxGeometry(0.01, 0.012, 0.05), soot, -1.208, baseY + 2.9, -1.88).castShadow = false;
-            const pend = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 0.012, 10), brass); pend.rotation.z = Math.PI / 2; pend.position.set(-1.215, baseY + 2.77, -1.9); scene.add(pend);
-            // Sobre la repisa: dos velas, libros y un cuenco
-            for (const [vx, vz] of [[-1.08, -1.55], [-1.55, -1.08]]) {
+            add(new THREE.BoxGeometry(1.3, 0.5, 1.3), brickMat(1.3, 0.5), -1.85 - off, baseY + 2.38, -1.85 - off).castShadow = false;
+            add(new THREE.BoxGeometry(1.15, 0.45, 1.15), brickMat(1.15, 0.45), -1.925 - off, baseY + 2.855, -1.925 - off).castShadow = false;
+            add(new THREE.BoxGeometry(1.34, 0.05, 1.34), soot, -1.85 - off, baseY + 2.135, -1.85 - off).castShadow = false;
+            const apron = add(new THREE.BoxGeometry(1.9, 0.06, 1.9), brickMat(1.9, 1.9, 0xb8b2a8), hx + 0.1, baseY + 0.53, hz + 0.1); apron.castShadow = false;
+            add(new THREE.BoxGeometry(0.1, 0.06, 0.9), darkWood, hx + 0.3, baseY + 2.16, hz - 0.1).castShadow = false;
+            add(new THREE.BoxGeometry(0.9, 0.06, 0.1), darkWood, hx - 0.1, baseY + 2.16, hz + 0.3).castShadow = false;
+            for (const [cx2, cz2] of [[hx + 0.27, hz - 0.47], [hx - 0.47, hz + 0.27], [hx + 0.27, hz + 0.27]]) add(new THREE.BoxGeometry(0.16, 0.22, 0.16), DM.stone, cx2, baseY + 1.92, cz2).castShadow = false;
+            add(new THREE.BoxGeometry(0.1, 0.3, 0.22), brass, -1.27 - off, baseY + 2.86, -1.9 - off).castShadow = false;
+            const dial = new THREE.Mesh(new THREE.CylinderGeometry(0.075, 0.075, 0.012, 16), mat(0xf3ecd8)); dial.rotation.z = Math.PI / 2; dial.position.set(-1.215 - off, baseY + 2.9, -1.9 - off); FGRP.add(dial);
+            add(new THREE.BoxGeometry(0.01, 0.06, 0.012), soot, -1.208 - off, baseY + 2.92, -1.9 - off).castShadow = false;
+            add(new THREE.BoxGeometry(0.01, 0.012, 0.05), soot, -1.208 - off, baseY + 2.9, -1.88 - off).castShadow = false;
+            const pend = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 0.012, 10), brass); pend.rotation.z = Math.PI / 2; pend.position.set(-1.215 - off, baseY + 2.77, -1.9 - off); FGRP.add(pend);
+            for (const [vx, vz] of [[hx + 0.17, hz - 0.3], [hx - 0.3, hz + 0.17]]) {
                 add(new THREE.CylinderGeometry(0.055, 0.065, 0.03, 8), brass, vx, baseY + 2.145, vz).castShadow = false;
                 add(new THREE.CylinderGeometry(0.026, 0.026, 0.17, 8), cream, vx, baseY + 2.245, vz).castShadow = false;
-                const cf = new THREE.Mesh(DG.flame2, DM.flame2); cf.position.set(vx, baseY + 2.37, vz); cf.scale.setScalar(0.085); cf.userData.s = 0.085; scene.add(cf); hearthFlames.push(cf);
+                const cf = new THREE.Mesh(DG.flame2, DM.flame2); cf.position.set(vx, baseY + 2.37, vz); cf.scale.setScalar(0.085); cf.userData.s = 0.085; FGRP.add(cf); hearthFlames.push(cf);
             }
-            for (const [i, bc] of [0x6e1c1c, 0x2f4a3a, 0x7a5a2a].entries()) { const bk = add(new THREE.BoxGeometry(0.2, 0.04, 0.14), mat(bc), -1.08, baseY + 2.15 + i * 0.04, -1.2); bk.rotation.y = 0.15 * (i - 1); bk.castShadow = false; }
-            add(new THREE.CylinderGeometry(0.07, 0.045, 0.05, 10), mat(0x8a4b2d), -1.06, baseY + 2.155, -0.98).castShadow = false;
-            // Grúa de hierro con olla colgada sobre las llamas (el fuego sigue en su sitio)
-            add(new THREE.BoxGeometry(0.06, 1.35, 0.06), ironM, -0.62, baseY + 1.25, -1.75);
-            add(new THREE.BoxGeometry(0.05, 0.05, 0.9), ironM, -0.935, baseY + 1.9, -1.5).rotation.y = Math.atan2(-0.5, -0.63) + Math.PI / 2;
-            add(new THREE.BoxGeometry(0.04, 0.04, 0.5), ironM, -0.78, baseY + 1.62, -1.62).rotation.set(0.7, Math.atan2(-0.5, -0.63) + Math.PI / 2, 0);   // tornapunta
-            add(new THREE.CylinderGeometry(0.008, 0.008, 0.33, 4), ironM, -1.25, baseY + 1.735, -1.25).castShadow = false;
+            for (const [i, bc] of [0x6e1c1c, 0x2f4a3a, 0x7a5a2a].entries()) { const bk = add(new THREE.BoxGeometry(0.2, 0.04, 0.14), mat(bc), hx + 0.17, baseY + 2.15 + i * 0.04, hz + 0.05); bk.rotation.y = 0.15 * (i - 1); bk.castShadow = false; }
+            add(new THREE.CylinderGeometry(0.07, 0.045, 0.05, 10), mat(0x8a4b2d), hx + 0.19, baseY + 2.155, hz + 0.27).castShadow = false;
+            add(new THREE.BoxGeometry(0.06, 1.35, 0.06), ironM, -0.62 - off, baseY + 1.25, -1.75 - off);
+            add(new THREE.BoxGeometry(0.05, 0.05, 0.9), ironM, -0.935 - off, baseY + 1.9, -1.5 - off).rotation.y = Math.atan2(-0.5, -0.63) + Math.PI / 2;
+            add(new THREE.BoxGeometry(0.04, 0.04, 0.5), ironM, -0.78 - off, baseY + 1.62, -1.62 - off).rotation.set(0.7, Math.atan2(-0.5, -0.63) + Math.PI / 2, 0);
+            add(new THREE.CylinderGeometry(0.008, 0.008, 0.33, 4), ironM, hx, baseY + 1.735, hz).castShadow = false;
             const potM = new THREE.MeshLambertMaterial({ color: 0x1b1a18, side: THREE.DoubleSide });
-            const pot = new THREE.Mesh(new THREE.SphereGeometry(0.2, 12, 8, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2), potM); pot.position.set(-1.25, baseY + 1.55, -1.25); pot.castShadow = true; scene.add(pot);
-            const rim = new THREE.Mesh(new THREE.TorusGeometry(0.2, 0.015, 6, 14), ironM); rim.rotation.x = Math.PI / 2; rim.position.set(-1.25, baseY + 1.55, -1.25); scene.add(rim);
-            const stew = new THREE.Mesh(new THREE.CircleGeometry(0.188, 12), mat(0x4a2a14)); stew.rotation.x = -Math.PI / 2; stew.position.set(-1.25, baseY + 1.5, -1.25); scene.add(stew);
-            // Resplandor de brasas sobre el hogar (parpadea con las llamas)
+            const pot = new THREE.Mesh(new THREE.SphereGeometry(0.2, 12, 8, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2), potM); pot.position.set(hx, baseY + 1.55, hz); pot.castShadow = true; FGRP.add(pot);
+            const rim = new THREE.Mesh(new THREE.TorusGeometry(0.2, 0.015, 6, 14), ironM); rim.rotation.x = Math.PI / 2; rim.position.set(hx, baseY + 1.55, hz); FGRP.add(rim);
+            const stew = new THREE.Mesh(new THREE.CircleGeometry(0.188, 12), mat(0x4a2a14)); stew.rotation.x = -Math.PI / 2; stew.position.set(hx, baseY + 1.5, hz); FGRP.add(stew);
             const emberGlow = new THREE.Sprite(new THREE.SpriteMaterial({ map: fireGlowTexture, color: 0xff8a3a, transparent: true, opacity: 0.38, blending: THREE.AdditiveBlending, depthWrite: false }));
-            emberGlow.scale.set(1.7, 1.7, 1); emberGlow.position.set(-1.25, baseY + 0.95, -1.25); emberGlow.userData.s = 1.7; scene.add(emberGlow); hearthFlames.push(emberGlow);
-            // Herramientas del fuego apoyadas junto al pilar y cesta de leña junto al hogar
-            add(new THREE.CylinderGeometry(0.11, 0.12, 0.03, 8), ironM, -1.37, baseY + 0.535, -2.2).castShadow = false;
-            for (const [tz, th] of [[-2.1, 0.8], [-2.2, 0.72], [-2.3, 0.62]]) {
-                const tl = add(new THREE.CylinderGeometry(0.012, 0.012, th, 5), ironM, -1.4, baseY + 0.55 + th / 2, tz); tl.rotation.z = 0.1; tl.castShadow = false;
-                add(new THREE.BoxGeometry(0.05, 0.05, 0.05), ironM, -1.4 - 0.1 * th * 0.5 + 0.02, baseY + 0.55 + th, tz).castShadow = false;
+            emberGlow.scale.set(1.7, 1.7, 1); emberGlow.position.set(hx, baseY + 0.95, hz); emberGlow.userData.s = 1.7; FGRP.add(emberGlow); hearthFlames.push(emberGlow);
+            add(new THREE.CylinderGeometry(0.11, 0.12, 0.03, 8), ironM, -1.37 - off, baseY + 0.535, -2.2 - off).castShadow = false;
+            for (const [tz2, th2] of [[-2.1 - off, 0.8], [-2.2 - off, 0.72], [-2.3 - off, 0.62]]) {
+                const tl = add(new THREE.CylinderGeometry(0.012, 0.012, th2, 5), ironM, -1.4 - off, baseY + 0.55 + th2 / 2, tz2); tl.rotation.z = 0.1; tl.castShadow = false;
+                add(new THREE.BoxGeometry(0.05, 0.05, 0.05), ironM, -1.4 - off - 0.1 * th2 * 0.5 + 0.02, baseY + 0.55 + th2, tz2).castShadow = false;
             }
-            add(new THREE.BoxGeometry(0.1, 0.14, 0.02), ironM, -1.35, baseY + 0.62, -2.1).castShadow = false;   // pala
-            const basket = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.22, 0.34, 12, 1, true), new THREE.MeshLambertMaterial({ color: 0x8a6a3a, side: THREE.DoubleSide })); basket.position.set(-0.55, baseY + 0.67, -2.1); basket.castShadow = true; scene.add(basket);
+            add(new THREE.BoxGeometry(0.1, 0.14, 0.02), ironM, -1.35 - off, baseY + 0.62, -2.1 - off).castShadow = false;
+            const basket = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.22, 0.34, 12, 1, true), new THREE.MeshLambertMaterial({ color: 0x8a6a3a, side: THREE.DoubleSide })); basket.position.set(-0.55 - off, baseY + 0.67, -2.1 - off); basket.castShadow = true; FGRP.add(basket);
             const capM = [DM.log, mat(0xb48a55), mat(0xb48a55)];
             for (const [lx2, lz2, tilt] of [[-0.62, -2.08, 0.18], [-0.5, -2.14, -0.2], [-0.55, -2.02, 0.05], [-0.47, -2.05, -0.12], [-0.6, -2.18, 0.22]]) {
-                const lgb = new THREE.Mesh(new THREE.CylinderGeometry(0.065, 0.065, 0.55, 8), capM); lgb.position.set(lx2, baseY + 0.9, lz2); lgb.rotation.z = tilt; lgb.rotation.x = tilt * 0.6; lgb.castShadow = true; scene.add(lgb);
+                const lgb = new THREE.Mesh(new THREE.CylinderGeometry(0.065, 0.065, 0.55, 8), capM); lgb.position.set(lx2 - off, baseY + 0.9, lz2 - off); lgb.rotation.z = tilt; lgb.rotation.x = tilt * 0.6; lgb.castShadow = true; FGRP.add(lgb);
             }
 
             // Lámpara colgante y farolillos del porche (emisivos: no añaden luces nuevas)
             add(new THREE.CylinderGeometry(0.015, 0.015, 0.7, 4), DM.char, 0, baseY + 3.15, 0).castShadow = false;
             add(new THREE.BoxGeometry(0.3, 0.4, 0.3), DM.lantern, 0, baseY + 2.7, 0).castShadow = false;
             for (const sx of [-1.45, 1.45]) {
-                const l = add(DG.lantern, DM.lantern, sx, baseY + 3.1, 5.0); l.castShadow = false;
-                const g = new THREE.Sprite(DM.fireGlow); g.scale.set(2.2, 2.2, 1); g.position.set(sx, baseY + 3.1, 5.0);
-                scene.add(g);
+                const l = add(DG.lantern, DM.lantern, sx, baseY + 3.1, w + 2.0); l.castShadow = false;
+                const g = new THREE.Sprite(DM.fireGlow); g.scale.set(2.2, 2.2, 1); g.position.set(sx, baseY + 3.1, w + 2.0);
+                FGRP.add(g);
             }
 
             // Humo de la chimenea
@@ -2669,7 +2740,7 @@
             const smokeTex = new THREE.CanvasTexture(c);
             for (let i = 0; i < 7; i++) {
                 const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: smokeTex, transparent: true, depthWrite: false, opacity: 0 }));
-                scene.add(sp); smoke.push({ sp, t: i / 7 });
+                FGRP.add(sp); smoke.push({ sp, t: i / 7 });
             }
         }
 
@@ -3095,7 +3166,7 @@
 
         // ¿Esta celda está ocupada por una estructura (cabaña, sitio de historia, punto de interés)?
         function isExcluded(x, z) {
-            if (Math.max(Math.abs(x), Math.abs(z)) < 9) return true;
+            if (Math.max(Math.abs(x), Math.abs(z)) < 10) return true;
             if (nearAnySite(x, z, 12)) return true;
             if (lakeAt(x, z, 3)) return true;   // ni árboles ni rocas dentro o pegados a un lago
             for (let rx = Math.floor((x - 7) / REGION); rx <= Math.floor((x + 7) / REGION); rx++) {
@@ -3252,6 +3323,7 @@
             igniteFlare = Math.max(0, igniteFlare - delta * 1.6);
             const px = player.position.x, pz = player.position.z;
             for (const f of fires.values()) {
+                if (inTent && (Math.abs(f.x - PKX) > 25 || Math.abs(f.z - PKZ) > 25)) continue;
                 if (!f.lit) {   // las fogatas fijas del bosque se reavivan solas al escampar; las que colocas, con la acción
                     if (f.rainOut && !f.maxFuel && wxRain < 0.08) relightFire(f, false);
                     continue;
@@ -4354,7 +4426,7 @@
             return c.data[(ly * CS + (z & 15)) * CS + (x & 15)];
         }
         function isSolid(x, y, z) {
-            if (x === 0 && z === 3 && (y === 1 || y === 2) && door.state === 'closed') return true;
+            if (x === 0 && z === cabinW() && (y === 1 || y === 2) && door.state === 'closed') return true;
             const id = blockAt(x, y, z);
             return isSolidId(id);
         }
@@ -4628,7 +4700,10 @@
         // ============================================================
         const cabinExtGlows = [];   // resplandores de ventanas y faroles del camino: se encienden al oscurecer
         function buildCabinExterior() {
-            const grp = new THREE.Group(); scene.add(grp);
+            if (cabinExtGroup) scene.remove(cabinExtGroup);
+            cabinExtGlows.length = 0;
+            const grp = cabinExtGroup = new THREE.Group(); scene.add(grp);
+            const w = cabinW(), off = w - 3, big = w > 3;
             let sd = 11; const rn = () => (sd = (sd * 16807) % 2147483647) / 2147483647;   // azar fijo: la cabaña luce igual siempre
             const lam = (c) => new THREE.MeshLambertMaterial({ color: c });
             const M = {
@@ -4638,8 +4713,8 @@
                 green: lam(0x3a5a24), dry: lam(0x8a7a3a), petal: lam(0x7b3f56), petal2: lam(0xa05a3a)
             };
             const STONES_C = [0x5c5d58, 0x66665f, 0x52534e, 0x6f6e66, 0x4b4c48];
-            const bx = (par, w, h, d, m, x, y, z, ry, rz) => {
-                const me = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m);
+            const bx = (par, bw, bh, bd, m, x, y, z, ry, rz) => {
+                const me = new THREE.Mesh(new THREE.BoxGeometry(bw, bh, bd), m);
                 me.position.set(x, y, z); if (ry) me.rotation.y = ry; if (rz) me.rotation.z = rz;
                 me.castShadow = me.receiveShadow = true; par.add(me); return me;
             };
@@ -4659,64 +4734,68 @@
                     }
                 }
             });
-            const tMoss = ctex(128, 64, (g, w, h) => {   // musgo y hojarasca sobre el tejado
+            const tMoss = ctex(128, 64, (g, cw, ch) => {   // musgo y hojarasca sobre el tejado
                 for (let i = 0; i < 80; i++) {
                     g.globalAlpha = 0.35 + rn() * 0.45; g.fillStyle = ['#2f4a1f', '#3d5e26', '#24381a', '#4a3a22', '#5a4a2a'][Math.floor(rn() * 5)];
-                    const r = 3 + rn() * 9; g.beginPath(); g.ellipse(rn() * w, rn() * h, r * 1.4, r * 0.8, rn() * 3, 0, 7); g.fill();
+                    const r = 3 + rn() * 9; g.beginPath(); g.ellipse(rn() * cw, rn() * ch, r * 1.4, r * 0.8, rn() * 3, 0, 7); g.fill();
                 }
             });
             const ivyMat = new THREE.MeshLambertMaterial({ map: tIvy, alphaTest: 0.4, side: THREE.DoubleSide });
             const mossMat = new THREE.MeshLambertMaterial({ map: tMoss, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
             const addGlow = (x, y, z, size, base, col) => {
                 const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: fireGlowTexture, color: col || 0xffa24a, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, opacity: 0 }));
-                sp.scale.set(size, size, 1); sp.position.set(x, y, z); scene.add(sp); cabinExtGlows.push({ sp, base, ph: rn() * 6 });
+                sp.scale.set(size, size, 1); sp.position.set(x, y, z); grp.add(sp); cabinExtGlows.push({ sp, base, ph: rn() * 6 });
             };
 
             // 1) Ventanas: postigos con tablillas, dintel, repisa y jardinera con flores marchitas
-            for (const w of [{ x: -3, z: 0, nx: -1, nz: 0 }, { x: 3, z: 0, nx: 1, nz: 0 }, { x: 0, z: -3, nx: 0, nz: -1 }]) {
-                const o = new THREE.Group(); o.position.set(w.x + w.nx * 0.56, 2, w.z + w.nz * 0.56); o.rotation.y = Math.atan2(w.nx, w.nz); grp.add(o);
+            for (const win of [{ x: -w, z: 0, nx: -1, nz: 0 }, { x: w, z: 0, nx: 1, nz: 0 }, { x: 0, z: -w, nx: 0, nz: -1 }]) {
+                const o = new THREE.Group(); o.position.set(win.x + win.nx * 0.56, 2, win.z + win.nz * 0.56); o.rotation.y = Math.atan2(win.nx, win.nz); grp.add(o);
                 for (const sx of [-1, 1]) {
-                    const sh = new THREE.Group(); sh.position.set(sx * 0.74, 0, 0); if (w.nx === 1 && sx === 1) sh.rotation.z = 0.07; o.add(sh);
+                    const sh = new THREE.Group(); sh.position.set(sx * 0.74, 0, 0); if (win.nx === 1 && sx === 1) sh.rotation.z = 0.07; o.add(sh);
                     bx(sh, 0.46, 1.12, 0.06, M.wood, 0, 0, 0);
                     for (const y of [-0.38, 0, 0.38]) bx(sh, 0.4, 0.06, 0.03, M.slat, 0, y, 0.04);
                     for (const y of [-0.4, 0.4]) bx(o, 0.06, 0.1, 0.05, M.iron, sx * 0.51, y, 0.05);
                 }
-                bx(o, 1.3, 0.12, 0.1, M.wood2, 0, 0.6, 0.04);          // dintel
-                bx(o, 1.35, 0.08, 0.2, M.wood2, 0, -0.56, 0.1);        // repisa
-                bx(o, 1.05, 0.22, 0.3, M.wood, 0, -0.74, 0.17);        // jardinera
+                bx(o, 1.3, 0.12, 0.1, M.wood2, 0, 0.6, 0.04);
+                bx(o, 1.35, 0.08, 0.2, M.wood2, 0, -0.56, 0.1);
+                bx(o, 1.05, 0.22, 0.3, M.wood, 0, -0.74, 0.17);
                 bx(o, 0.95, 0.03, 0.22, M.soil, 0, -0.615, 0.17);
                 for (let i = 0; i < 7; i++) {
                     const hgt = 0.12 + rn() * 0.18, px = -0.42 + i * 0.14, lean = (rn() - 0.5) * 0.4;
                     const st = bx(o, 0.025, hgt, 0.025, i % 3 ? M.green : M.dry, px, -0.6 + hgt / 2, 0.17 + (rn() - 0.5) * 0.1, 0, lean); st.castShadow = false;
                     const hd = bx(o, 0.07, 0.07, 0.07, [M.petal, M.dry, M.petal2][i % 3], px + lean * -hgt * 0.5, -0.6 + hgt, st.position.z); hd.castShadow = false;
                 }
-                addGlow(w.x + w.nx * 1.0, 2, w.z + w.nz * 1.0, 2.8, 0.55);   // luz cálida que sale por el cristal
+                addGlow(win.x + win.nx * 1.0, 2, win.z + win.nz * 1.0, 2.8, 0.55);
             }
 
             // 2) Puerta y porche: dintel, umbral, felpudo, bases de los postes y vigas de troncos
-            bx(grp, 1.8, 0.16, 0.2, M.wood2, 0, 2.6, 3.6);
-            bx(grp, 1.15, 0.07, 0.55, M.stoneD, 0, 0.535, 3.78);
-            bx(grp, 1.0, 0.03, 0.62, M.mat, 0, 0.52, 4.55).castShadow = false;
-            bx(grp, 0.84, 0.035, 0.46, M.matB, 0, 0.518, 4.55).castShadow = false;
-            bx(grp, 0.76, 0.04, 0.38, M.mat, 0, 0.522, 4.55).castShadow = false;
-            for (const px of [-2, 2]) { bx(grp, 0.72, 0.16, 0.72, M.stoneD, px, 0.58, 5); bx(grp, 0.62, 0.12, 0.62, M.wood2, px, 3.44, 5); }
-            bx(grp, 7.1, 0.3, 0.3, M.log, 0, 3.62, 5.58);                       // viga frontal del porche
-            for (const sx of [-1, 1]) bx(grp, 0.3, 0.3, 9.1, M.log, sx * 4.58, 3.62, 0.05);   // vigas laterales del tejado
+            bx(grp, 1.8, 0.16, 0.2, M.wood2, 0, 2.6, w + 0.6);
+            bx(grp, 1.15, 0.07, 0.55, M.stoneD, 0, 0.535, w + 0.78);
+            bx(grp, 1.0, 0.03, 0.62, M.mat, 0, 0.52, w + 1.55).castShadow = false;
+            bx(grp, 0.84, 0.035, 0.46, M.matB, 0, 0.518, w + 1.55).castShadow = false;
+            bx(grp, 0.76, 0.04, 0.38, M.mat, 0, 0.522, w + 1.55).castShadow = false;
+            for (const px of [-2, 2]) { bx(grp, 0.72, 0.16, 0.72, M.stoneD, px, 0.58, w + 2); bx(grp, 0.62, 0.12, 0.62, M.wood2, px, 3.44, w + 2); }
+            bx(grp, 7.1, 0.3, 0.3, M.log, 0, 3.62, w + 2.58);                       // viga frontal del porche
+            for (const sx of [-1, 1]) bx(grp, 0.3, 0.3, w * 2 + 3.1, M.log, sx * (w + 1.58), 3.62, 0.05);   // vigas laterales del tejado
 
             // 3) Tejado: cabezas de vigas bajo los aleros, cumbrera y musgo sobre los escalones
-            for (let i = -4; i <= 4; i++) for (const sz of [-1, 1]) bx(grp, 0.2, 0.2, 0.34, M.log, i, 3.66, sz * 4.62).castShadow = false;
-            bx(grp, 9.3, 0.12, 0.62, M.wood, 0, 8.56, 0);
-            for (const sx of [-1, 1]) { bx(grp, 0.14, 0.5, 0.14, M.wood, sx * 4.62, 8.3, 0); bx(grp, 0.3, 0.1, 0.3, M.wood2, sx * 4.62, 8.6, 0); }
-            for (const [pw, pd, py, pz] of [[9, 2, 5.51, 3.5], [9, 2, 5.51, -3.5], [9, 1, 6.51, 2], [9, 1, 6.51, -2], [9, 1, 7.51, 1], [9, 1, 7.51, -1], [7, 1, 4.51, 5]]) {
+            for (let i = -(w + 1); i <= w + 1; i++) for (const sz of [-1, 1]) bx(grp, 0.2, 0.2, 0.34, M.log, i, 3.66, sz * (w + 1.62)).castShadow = false;
+            bx(grp, w * 2 + 3.3, 0.12, 0.62, M.wood, 0, 8.56 + off, 0);
+            for (const sx of [-1, 1]) { bx(grp, 0.14, 0.5, 0.14, M.wood, sx * (w + 1.62), 8.3 + off, 0); bx(grp, 0.3, 0.1, 0.3, M.wood2, sx * (w + 1.62), 8.6 + off, 0); }
+            const mossRows = big
+                ? [[11, 2, 5.51, 4], [11, 2, 5.51, -4], [11, 1, 6.51, 3], [11, 1, 6.51, -3], [11, 1, 7.51, 2], [11, 1, 7.51, -2], [11, 1, 8.51, 1], [11, 1, 8.51, -1], [7, 1, 4.51, 6]]
+                : [[9, 2, 5.51, 3.5], [9, 2, 5.51, -3.5], [9, 1, 6.51, 2], [9, 1, 6.51, -2], [9, 1, 7.51, 1], [9, 1, 7.51, -1], [7, 1, 4.51, 5]];
+            for (const [pw, pd, py, pz] of mossRows) {
                 const mp = new THREE.Mesh(new THREE.PlaneGeometry(pw, pd), mossMat); mp.rotation.x = -Math.PI / 2; mp.position.set(0, py, pz); grp.add(mp);
             }
 
-            // 4) Chimenea: faldón de plomo, cornisas y remate con la boca abierta (el humo sale por el hueco)
-            bx(grp, 1.24, 0.07, 1.24, M.iron, -2, 6.54, -2);
-            bx(grp, 1.12, 0.1, 1.12, M.stoneD, -2, 7.9, -2);
-            bx(grp, 1.16, 0.1, 1.16, M.stoneD, -2, 8.2, -2);
-            for (const [w, d, x, z] of [[1.3, 0.38, 0, -0.46], [1.3, 0.38, 0, 0.46], [0.38, 0.54, -0.46, 0], [0.38, 0.54, 0.46, 0]]) bx(grp, w, 0.14, d, M.stoneD, -2 + x, 8.57, -2 + z);
-            bx(grp, 0.54, 0.02, 0.54, M.iron, -2, 8.51, -2).castShadow = false;
+            // 4) Chimenea: faldón de plomo, cornisas y remate con la boca abierta
+            const chX = -(w - 1), chZ = -(w - 1);
+            bx(grp, 1.24, 0.07, 1.24, M.iron, chX, 6.54 + off, chZ);
+            bx(grp, 1.12, 0.1, 1.12, M.stoneD, chX, 7.9 + off, chZ);
+            bx(grp, 1.16, 0.1, 1.16, M.stoneD, chX, 8.2 + off, chZ);
+            for (const [bw, bd, x, z] of [[1.3, 0.38, 0, -0.46], [1.3, 0.38, 0, 0.46], [0.38, 0.54, -0.46, 0], [0.38, 0.54, 0.46, 0]]) bx(grp, bw, 0.14, bd, M.stoneD, chX + x, 8.57 + off, chZ + z);
+            bx(grp, 0.54, 0.02, 0.54, M.iron, chX, 8.51 + off, chZ).castShadow = false;
 
             // 5) Cimientos: piedras que sobresalen en la base de los muros (sin tocar la puerta)
             const stoneRow = (x0, z0, dx, dz, len, nx, nz) => {
@@ -4726,17 +4805,19 @@
                     st.castShadow = false; t += sl + 0.03;
                 }
             };
-            stoneRow(0, -3.5, 1, 0, 7.2, 0, -1);   // norte
-            stoneRow(-3.5, 0, 0, 1, 7.2, -1, 0);   // oeste
-            stoneRow(3.5, 0, 0, 1, 7.2, 1, 0);     // este
-            stoneRow(-3.0, 3.5, 1, 0, 1.0, 0, 1);  // sur, a ambos lados del porche
-            stoneRow(3.0, 3.5, 1, 0, 1.0, 0, 1);
-            for (const [cx, cz] of [[-3.6, -3.6], [3.6, -3.6], [-3.6, 3.6], [3.6, 3.6]]) bx(grp, 0.5, 0.46, 0.5, lam(0x5c5d58), cx, 0.71, cz).castShadow = false;
+            const sOff = w + 0.5, sLen = w * 2 + 1.2, frontLen = big ? 2.0 : 1.0, frontCenter = w + 0.5 - frontLen / 2;
+            stoneRow(0, -sOff, 1, 0, sLen, 0, -1);   // norte
+            stoneRow(-sOff, 0, 0, 1, sLen, -1, 0);   // oeste
+            stoneRow(sOff, 0, 0, 1, sLen, 1, 0);     // este
+            stoneRow(-frontCenter, sOff, 1, 0, frontLen, 0, 1);  // sur, a ambos lados del porche
+            stoneRow(frontCenter, sOff, 1, 0, frontLen, 0, 1);
+            for (const [cx, cz] of [[-w - 0.6, -w - 0.6], [w + 0.6, -w - 0.6], [-w - 0.6, w + 0.6], [w + 0.6, w + 0.6]]) bx(grp, 0.5, 0.46, 0.5, lam(0x5c5d58), cx, 0.71, cz).castShadow = false;
 
-            // 6) Enredaderas que cuelgan de los aleros (en las esquinas de la fachada, para no tapar la puerta)
+            // 6) Enredaderas que cuelgan de los aleros
+            const wallS = w + 0.52;
             for (const [x, z, nx, nz, len, wd] of [
-                [-3.52, -2.3, -1, 0, 2.5, 0.9], [-3.52, 2.1, -1, 0, 1.8, 0.8], [3.52, -2.0, 1, 0, 2.2, 0.9], [3.52, 2.4, 1, 0, 2.6, 0.8],
-                [-2.4, -3.52, 0, -1, 2.3, 0.9], [2.3, -3.52, 0, -1, 1.7, 0.8], [-3.25, 3.53, 0, 1, 2.0, 0.55], [3.25, 3.53, 0, 1, 2.4, 0.55]]) {
+                [-wallS, -2.3, -1, 0, 2.5, 0.9], [-wallS, 2.1, -1, 0, 1.8, 0.8], [wallS, -2.0, 1, 0, 2.2, 0.9], [wallS, 2.4, 1, 0, 2.6, 0.8],
+                [-2.4, -wallS, 0, -1, 2.3, 0.9], [2.3, -wallS, 0, -1, 1.7, 0.8], [-w - 0.25, wallS + 0.01, 0, 1, 2.0, 0.55], [w + 0.25, wallS + 0.01, 0, 1, 2.4, 0.55]]) {
                 const v = new THREE.Mesh(new THREE.PlaneGeometry(wd, len), ivyMat);
                 v.position.set(x, 3.45 - len / 2, z); v.rotation.y = Math.atan2(nx, nz); grp.add(v);
             }
@@ -4745,23 +4826,23 @@
             const logMat = [lam(0x4a2e18), M.capEnd, M.capEnd], logGeo = new THREE.CylinderGeometry(0.11, 0.11, 0.9, 8);
             for (const [row, n, y] of [[0, 7, 0.62], [1, 6, 0.82], [2, 5, 1.02]]) for (let i = 0; i < n; i++) {
                 const l = new THREE.Mesh(logGeo, logMat); l.rotation.z = Math.PI / 2; l.rotation.y = (rn() - 0.5) * 0.12;
-                l.position.set(4.0 + (rn() - 0.5) * 0.06, y, 0.95 + i * 0.23 + row * 0.115); l.castShadow = l.receiveShadow = true; grp.add(l);
+                l.position.set(w + 1.0 + (rn() - 0.5) * 0.06, y, 0.95 + i * 0.23 + row * 0.115); l.castShadow = l.receiveShadow = true; grp.add(l);
             }
-            const blk = new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.34, 0.42, 10), [M.log, M.capEnd, M.capEnd]); blk.position.set(-4.3, 0.71, 2.6); blk.castShadow = blk.receiveShadow = true; grp.add(blk);
-            const axeH = bx(grp, 0.05, 0.6, 0.05, M.slat, -4.3, 1.1, 2.6, 0, 0.35);
-            bx(grp, 0.2, 0.13, 0.04, M.iron, -4.38, 1.2, 2.6, 0, 0.35);
-            const barrel = new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.27, 0.72, 10), M.wood2); barrel.position.set(3.15, 0.86, 4.35); barrel.castShadow = barrel.receiveShadow = true; grp.add(barrel);
-            for (const hy of [0.65, 1.07]) { const hp = new THREE.Mesh(new THREE.CylinderGeometry(0.315, 0.315, 0.04, 10), M.iron); hp.position.set(3.15, hy, 4.35); grp.add(hp); }
-            bx(grp, 0.55, 0.55, 0.55, M.wood2, 3.3, 0.78, 5.15, 0.3);
-            bx(grp, 0.6, 0.06, 0.6, M.wood, 3.3, 1.08, 5.15, 0.3);
-            for (const [px, pz] of [[-3.0, 4.6], [-3.3, 5.0]]) {   // macetas con plantas secas
+            const blk = new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.34, 0.42, 10), [M.log, M.capEnd, M.capEnd]); blk.position.set(-w - 1.3, 0.71, 2.6); blk.castShadow = blk.receiveShadow = true; grp.add(blk);
+            bx(grp, 0.05, 0.6, 0.05, M.slat, -w - 1.3, 1.1, 2.6, 0, 0.35);
+            bx(grp, 0.2, 0.13, 0.04, M.iron, -w - 1.38, 1.2, 2.6, 0, 0.35);
+            const barrel = new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.27, 0.72, 10), M.wood2); barrel.position.set(w + 0.15, 0.86, w + 1.35); barrel.castShadow = barrel.receiveShadow = true; grp.add(barrel);
+            for (const hy of [0.65, 1.07]) { const hp = new THREE.Mesh(new THREE.CylinderGeometry(0.315, 0.315, 0.04, 10), M.iron); hp.position.set(w + 0.15, hy, w + 1.35); grp.add(hp); }
+            bx(grp, 0.55, 0.55, 0.55, M.wood2, w + 0.3, 0.78, w + 2.15, 0.3);
+            bx(grp, 0.6, 0.06, 0.6, M.wood, w + 0.3, 1.08, w + 2.15, 0.3);
+            for (const [px, pz] of [[-w, w + 1.6], [-w - 0.3, w + 2.0]]) {   // macetas con plantas secas
                 const pot = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.14, 0.3, 8), M.clay); pot.position.set(px, 0.65, pz); pot.castShadow = true; grp.add(pot);
                 for (let i = 0; i < 4; i++) bx(grp, 0.03, 0.3 + rn() * 0.2, 0.03, M.dry, px + (rn() - 0.5) * 0.15, 1.0, pz + (rn() - 0.5) * 0.15, 0, (rn() - 0.5) * 0.7).castShadow = false;
             }
 
             // 8) Dos postes con farol al comienzo del camino (el brillo se enciende al oscurecer)
             for (const sx of [-1, 1]) {
-                const px = sx * 1.9, pz = 8.6;
+                const px = sx * 1.9, pz = w + 5.6;
                 bx(grp, 0.14, 1.9, 0.14, M.wood, px, 1.45, pz);
                 bx(grp, 0.4, 0.06, 0.4, M.wood2, px, 2.4, pz).castShadow = false;
                 const lt = new THREE.Mesh(DG.lantern, DM.lantern); lt.position.set(px, 2.58, pz); grp.add(lt);
@@ -4782,6 +4863,28 @@
         function updateCabinExterior() {
             const dark = 1 - Math.min(1, Math.max(0, sunLight.intensity) / 0.9);
             for (const g of cabinExtGlows) g.sp.material.opacity = g.base * (0.08 + 0.92 * dark) * (1 + 0.07 * Math.sin(time * 6 + g.ph));
+        }
+
+        function updateCabinMetrics() {
+            const w = cabinW(), bound = w + 0.4;
+            CABIN_BOUNDS.minX = -bound; CABIN_BOUNDS.maxX = bound;
+            CABIN_BOUNDS.minZ = -bound; CABIN_BOUNDS.maxZ = bound;
+            if (typeof CABIN_WINDOWS !== 'undefined' && Array.isArray(CABIN_WINDOWS)) {
+                CABIN_WINDOWS[0].x = -w; CABIN_WINDOWS[1].x = w; CABIN_WINDOWS[2].z = -w;
+            }
+            if (typeof scratchMesh !== 'undefined' && scratchMesh) {
+                scratchMesh.position.set(0, 2.0, w + 0.515);
+            }
+        }
+        function rebuildCabinStructures(useMp) {
+            const next = !!useMp;
+            if (next === mpCabin && cabinFixGroup && doorPivot && cabinExtGroup) return;
+            mpCabin = next;
+            updateCabinMetrics();
+            buildCabinFixtures();
+            buildDoor();
+            buildCabinExterior();
+            updateStoryProps();
         }
 
         buildCabinFixtures();
@@ -4862,9 +4965,9 @@
             hoof1.visible = daysPlayed >= 3; hoof2.visible = daysPlayed >= 7;
             if (!scratchMesh.visible || scratchSeen || !started || gameEnded || finalNight || sleepCine.active || scare.active) return;
             const px = player.position.x, pz = player.position.z;
-            if (pz < 3.6 || Math.hypot(px, pz - 3.5) > 16) return;
+            if (pz < cabinW() + 0.6 || Math.hypot(px, pz - (cabinW() + 0.5)) > 16) return;
             camera.getWorldDirection(_rd);
-            _v.set(0 - camera.position.x, 2.9 - camera.position.y, 3.5 - camera.position.z).normalize();
+            _v.set(0 - camera.position.x, 2.9 - camera.position.y, (cabinW() + 0.5) - camera.position.z).normalize();
             if (_rd.dot(_v) < 0.55) return;
             scratchSeen = true;
             playSound('scratch', 1); glitchPulse = Math.max(glitchPulse, 0.6); miniScare(0.45);
@@ -5227,7 +5330,7 @@
         ITEMS.rod = ['🎣', 'Caña de pescar']; ITEMS.bucket = ['🪣', 'Balde']; ITEMS.wbucket = ['💧', 'Balde de agua'];
         ITEMS.fish = ['🐟', 'Pescado crudo']; ITEMS.cfish = ['🐠', 'Pescado asado']; ITEMS.stove = ['♨️', 'Estufa'];
         ITEMS.barrel = ['🛢️', 'Barril de agua']; ITEMS.anvil = ['⚒️', 'Yunque']; ITEMS.rack = ['🪢', 'Secadero']; ITEMS.jerky = ['🥓', 'Carne seca'];
-        ITEMS.guitar = ['🎸', 'Guitarra']; ITEMS.radio = ['📻', 'Radio']; ITEMS.shelf = ['📚', 'Estante de libros'];
+        ITEMS.guitar = ['🎸', 'Guitarra']; ITEMS.radio = ['📻', 'Radio']; ITEMS.shelf = ['📚', 'Estante de libros']; ITEMS.wooddoor = ['🚪', 'Puerta de madera'];
         ITEMS.planks[0] = '🪚';   // texto alternativo (toasts); en los paneles se usa el icono dibujado de abajo
         // Iconos de píxeles 16x16 (se ven nítidos en la mochila, el crafteo y el cofre)
         const ICON_IMG = {};
@@ -5481,6 +5584,16 @@
                 p('#5a2c6a', 3, 6, 2, 3); p('#2c6a6a', 6, 6, 2, 3); p('#8a2c2c', 8, 7, 2, 2); p('#8a6a2c', 11, 6, 2, 3);
                 p('#2c4a8a', 4, 10, 2, 3); p('#2c6a3a', 7, 10, 2, 3); p('#5a2c6a', 10, 11, 2, 2);
             });
+            ICON_IMG.wooddoor = mk((p) => {   // puerta de madera con marco oscuro, travesaños, bisagras y picaporte
+                p('rgba(0,0,0,0.28)', 3, 15, 10, 1);
+                p('#3a2010', 3, 1, 10, 14);
+                p('#6e411f', 4, 2, 8, 12);
+                p('#9a5f32', 5, 2, 6, 12);
+                for (const x of [6, 9]) p('#7c4923', x, 2, 1, 12);
+                p('#543016', 5, 4, 6, 2); p('#543016', 5, 10, 6, 2);
+                p('#7a8088', 4, 4, 2, 1); p('#7a8088', 4, 11, 2, 1);
+                p('#e0b84a', 10, 8, 1, 2); p('#fff0a8', 10, 8, 1, 1);
+            });
         })();
         const icon = (k) => ICON_IMG[k] ? `<i class="ico" style="background-image:url(${ICON_IMG[k]})"></i>` : ITEMS[k][0];
         // Comida: `food` = puntos de la barra que recupera (0-100). El hongo crudo a veces sienta mal.
@@ -5489,7 +5602,7 @@
         const HUNGER_DECAY = 0.2, HUNGER_LOW = 30, STARVE_DRAIN = 1.0;   // 100 → 0 en ~8 min · con 0 la cordura se desploma
         let hungerWarned = false, starveWarned = false;
         let bagOpen = false;   // la fila de mochila solo se ve al pulsar el icono 🎒 (o la tecla B)
-        const PLACEABLE = { planks: B.PLANKS, stone: B.COBBLE, torch: 'torch', fire: 'fire', bench: 'bench', stove: 'stove', barrel: 'barrel', anvil: 'anvil', rack: 'rack', radio: 'radio', shelf: 'shelf', lantern: 'lantern', bell: 'bell', chest: 'chest', bonfire: 'bonfire', ladder: 'ladder', stonebrick: B.STONE, hay: B.HAY, fence: 'fence', ironfence: 'ironfence', bed: 'bed', bedroll: 'bedroll', tent: 'tent', waypoint: 'waypoint', smooth: B.SMOOTH, adobe: B.ADOBE, varnish: B.VARNISH, woolblock: B.WOOLB, ironblock: B.IRONB };
+        const PLACEABLE = { planks: B.PLANKS, stone: B.COBBLE, torch: 'torch', fire: 'fire', bench: 'bench', stove: 'stove', barrel: 'barrel', anvil: 'anvil', rack: 'rack', radio: 'radio', shelf: 'shelf', lantern: 'lantern', bell: 'bell', chest: 'chest', bonfire: 'bonfire', ladder: 'ladder', stonebrick: B.STONE, hay: B.HAY, fence: 'fence', ironfence: 'ironfence', wooddoor: 'wooddoor', bed: 'bed', bedroll: 'bedroll', tent: 'tent', waypoint: 'waypoint', smooth: B.SMOOTH, adobe: B.ADOBE, varnish: B.VARNISH, woolblock: B.WOOLB, ironblock: B.IRONB };
         const TOOLS = new Set(['axe', 'pick', 'hoe', 'lighter', 'knife', 'ironknife', 'spear', 'rod']);
         const TOOL_USES = { axe: 70, pick: 50, hoe: 40, lighter: 30, knife: 45, ironknife: 80, spear: 35, rod: 40 };   // las herramientas se desgastan y se rompen
         const CATS = [['all', 'Todo'], ['basic', 'Básicos'], ['light', 'Luz y fuego'], ['tools', 'Herramientas'], ['build', 'Construcción']];
@@ -5519,6 +5632,8 @@
             { out: 'fence',      n: 3, need: { planks: 2, stick: 2 },  cat: 'build', desc: 'Valla de madera: cierra huertos y caminos y se une a las vallas vecinas. Bloquea el paso.' },
             { out: 'fence',      n: 6, need: { planks: 3, stick: 3 },  cat: 'build', station: true, desc: 'Con la mesa rinden 6 vallas en vez de 3.' },
             { out: 'ironfence',  n: 4, need: { iron: 1, stick: 3 },    cat: 'build', station: true, desc: 'Valla de hierro: fina, oscura y con puntas. Bloquea el paso.' },
+            { out: 'wooddoor',   n: 1, need: { planks: 6, stick: 2 },  cat: 'build', desc: 'Puerta de madera: colócala en tus construcciones y ábrela o ciérrala con E. Cerrada bloquea el paso.' },
+            { out: 'wooddoor',   n: 2, need: { planks: 8, iron: 1 },   cat: 'build', station: true, desc: 'Con la mesa y hierro fabricas 2 puertas de madera reforzada.' },
             { out: 'torch',      n: 6, need: { stick: 1, resin: 1 },   cat: 'light', desc: 'Antorchas de resina: no gastan troncos · arden 45 s.' },
             { out: 'fire',       n: 1, need: { log: 2, resin: 2 },     cat: 'light', station: true, desc: `Fogata con resina: más barata que la normal · arde ${FIRE_BURN} s.` },
             { out: 'lantern',    n: 2, need: { iron: 1, stick: 1, torch: 1 }, cat: 'light', station: true, desc: 'Dos faroles con un poco de hierro · arden 120 s.' },
@@ -5557,7 +5672,7 @@
         const LOGS = new Set([B.OAK_LOG, B.BIRCH_LOG, B.DEAD_LOG, B.RED_LOG]);
         const LEAVES = new Set([B.OAK_LEAF, B.PINE_LEAF, B.AUTUMN_LEAF, B.BIRCH_LEAF, B.WILLOW_LEAF]);
         const STONES = new Set([B.STONE, B.COBBLE, B.MOSSY, B.GRAVE]);
-        const inventory = { planks: 3, pages: 0, tent: 0, waypoint: 0, cotton: 0, log: 0, stick: 0, stone: 0, torch: 0, fire: 0, axe: 0, pick: 0, bench: 0, lantern: 0, bell: 0, chest: 0, bonfire: 0, ladder: 0, stonebrick: 0, hay: 0, apple: 0, berry: 0, seed: 0, mushroom: 0, hoe: 0, lighter: 0, fiber: 0, resin: 0, iron: 0, fence: 0, ironfence: 0, smooth: 0, adobe: 0, varnish: 0, woolblock: 0, ironblock: 0, verity: 0, meat: 0, cooked: 0, leather: 0, bone: 0, feather: 0, stew: 0, broth: 0, charm: 0, wool: 0, knife: 0, ironknife: 0, spear: 0, bed: 0, bedroll: 0, tseed: 0, tomato: 0, rod: 0, bucket: 0, wbucket: 0, fish: 0, cfish: 0, stove: 0, barrel: 0, anvil: 0, rack: 0, jerky: 0, guitar: 0, radio: 0, shelf: 0 };
+        const inventory = { planks: 3, pages: 0, tent: 0, waypoint: 0, cotton: 0, log: 0, stick: 0, stone: 0, torch: 0, fire: 0, axe: 0, pick: 0, bench: 0, lantern: 0, bell: 0, chest: 0, bonfire: 0, ladder: 0, stonebrick: 0, hay: 0, apple: 0, berry: 0, seed: 0, mushroom: 0, hoe: 0, lighter: 0, fiber: 0, resin: 0, iron: 0, fence: 0, ironfence: 0, wooddoor: 0, smooth: 0, adobe: 0, varnish: 0, woolblock: 0, ironblock: 0, verity: 0, meat: 0, cooked: 0, leather: 0, bone: 0, feather: 0, stew: 0, broth: 0, charm: 0, wool: 0, knife: 0, ironknife: 0, spear: 0, bed: 0, bedroll: 0, tseed: 0, tomato: 0, rod: 0, bucket: 0, wbucket: 0, fish: 0, cfish: 0, stove: 0, barrel: 0, anvil: 0, rack: 0, jerky: 0, guitar: 0, radio: 0, shelf: 0 };
         const durab = { axe: 0, pick: 0, hoe: 0, lighter: 0, knife: 0, ironknife: 0, spear: 0, rod: 0 };
         const discovered = new Set();
         const SLOT_COUNT = 6;                          // barra rápida (teclas 1-6)
@@ -6799,8 +6914,10 @@
         let yaw = 0, pitch = 0, mining = false;
         let moveInput = { x: 0, y: 0 };
         let jumpRequested = false;
-        let started = false, paused = false, gameEnded = false, wasLocked = false, chatOpen = false;
+        let started = false, paused = false, settingsOpen = false, gameEnded = false, wasLocked = false, chatOpen = false;
         let time = 0, bobPhase = 0, stepTimer = 0, glitchPulse = 0;
+        let lastInputMs = performance.now(), pauseNeedsRender = true, shadowForceNext = true;
+        function markUserActive() { lastInputMs = performance.now(); if (paused) pauseNeedsRender = true; }
 
         function checkSafeZone() {
             if (inTent) return true;   // la casa de acampar es un refugio
@@ -6824,9 +6941,9 @@
         }
 
         renderer.domElement.addEventListener('click', () => {
-            initAudio();
+            initAudio(); markUserActive();
             if (started && fsKeepLocked && !isAnyFullscreen()) enterGameFullscreen();
-            if (started && !gameEnded && !IS_MOBILE && !document.pointerLockElement) tryLock();
+            if (started && !gameEnded && !settingsOpen && !IS_MOBILE && !document.pointerLockElement) tryLock();
         });
 
         document.addEventListener('pointerlockchange', () => {
@@ -6834,22 +6951,28 @@
             if (locked) {
                 wasLocked = true;
                 paused = false;
+                settingsOpen = false;
                 setDisplay(ui.pause, 'none');
-            } else if (wasLocked && started && !gameEnded && !craftOpen && !guideOpen && !chestOpen && !questOpen && !shopOpen && !pickerOpen && !chatOpen && !mpChatOpen) {
+                if ($('ingame-settings-modal')) setDisplay($('ingame-settings-modal'), 'none');
+                markUserActive();
+            } else if (wasLocked && started && !gameEnded && !settingsOpen && !craftOpen && !guideOpen && !chestOpen && !questOpen && !shopOpen && !pickerOpen && !chatOpen && !mpChatOpen) {
                 paused = true;
+                pauseNeedsRender = true;
                 clearInputs();
                 setDisplay(ui.pause, 'flex');
             }
         });
 
-        ui.pause.addEventListener('click', () => {
-            initAudio();
+        ui.pause.addEventListener('click', (e) => {
+            if (e.target && e.target.closest && e.target.closest('button')) return;
+            initAudio(); markUserActive();
             if (fsKeepLocked && !isAnyFullscreen()) enterGameFullscreen();
             tryLock();
         });
 
         document.addEventListener('mousemove', (e) => {
             if (document.pointerLockElement !== document.body || paused) return;
+            markUserActive();
             const mx = Math.max(-200, Math.min(200, e.movementX));
             const my = Math.max(-200, Math.min(200, e.movementY));
             yaw -= mx * 0.0025 * OPT.sens;
@@ -6870,6 +6993,7 @@
         }
 
         document.addEventListener('keydown', (e) => {
+            markUserActive();
             if (mpChatOpen) {
                 if (e.code === 'Escape') { e.preventDefault(); toggleMpChat(false); }
                 else if (e.code === 'Enter' && e.target && e.target.id === 'mp-chat-input') { e.preventDefault(); sendMpChatFromInput(); }
@@ -6880,6 +7004,7 @@
             if (e.target && e.target.id === 'guide-q') { if (e.code === 'Escape') e.target.blur(); return; }   // escribiendo en el buscador del Utilitario
             if (e.code === 'Escape' && started && !gameEnded) {
                 e.preventDefault();
+                if (settingsOpen) { closeInGameSettings(); return; }
                 if (shopOpen) { closeShop(); return; }
                 if (questOpen) { toggleQuest(false); return; }
                 if (guideOpen) { toggleGuide(false); return; }
@@ -6889,8 +7014,8 @@
                 if (bagOpen) { toggleBag(); return; }
                 if (ui.note.style.display === 'block') { hideNote(); return; }
                 if (!IS_MOBILE) {
-                    if (paused) { paused = false; setDisplay(ui.pause, 'none'); tryLock(); }
-                    else { paused = true; clearInputs(); setDisplay(ui.pause, 'flex'); if (document.pointerLockElement && document.exitPointerLock) document.exitPointerLock(); }
+                    if (paused) { paused = false; pauseNeedsRender = true; setDisplay(ui.pause, 'none'); tryLock(); }
+                    else { paused = true; pauseNeedsRender = true; clearInputs(); setDisplay(ui.pause, 'flex'); if (document.pointerLockElement && document.exitPointerLock) document.exitPointerLock(); }
                 }
                 return;
             }
@@ -6918,7 +7043,7 @@
         function bindButton(id, fn) {
             $(id).addEventListener('pointerdown', (e) => {
                 e.preventDefault();
-                initAudio();
+                initAudio(); markUserActive();
                 if (started && !paused && !gameEnded) fn();
             });
         }
@@ -6930,7 +7055,16 @@
         bindButton('btn-camera', () => triggerCameraFlash());
         bindButton('btn-craft', () => toggleCraft());
         bindButton('btn-quest', () => toggleQuest());
-        bindButton('btn-save', () => requestSave(true));
+        $('btn-settings').addEventListener('pointerdown', (e) => {
+            e.preventDefault(); e.stopPropagation();
+            initAudio(); markUserActive();
+            if (started && !gameEnded) openInGameSettings();
+        });
+        if ($('hud-settings-btn')) $('hud-settings-btn').addEventListener('click', (e) => {
+            e.preventDefault(); e.stopPropagation();
+            initAudio(); markUserActive();
+            if (started && !gameEnded) openInGameSettings();
+        });
         bindButton('btn-chat', () => { if (netInRoom()) toggleMpChat(); });
 
         // --- Interacción con la puerta (raycast) ---
@@ -6963,7 +7097,7 @@
         const activePtrs = new Set(), ptrOrigin = new Map();
         let touchCount = 0;
         const claim = { stickT: 0, lookT: 0, stickType: '', lookType: '' };
-        window.addEventListener('pointerdown', (e) => { activePtrs.add(e.pointerId); ptrOrigin.set(e.pointerId, e.target); }, true);
+        window.addEventListener('pointerdown', (e) => { markUserActive(); activePtrs.add(e.pointerId); ptrOrigin.set(e.pointerId, e.target); }, true);
         const ptrGone = (e) => { activePtrs.delete(e.pointerId); ptrOrigin.delete(e.pointerId); };
         window.addEventListener('pointerup', ptrGone, true);
         window.addEventListener('pointercancel', ptrGone, true);
@@ -7016,8 +7150,8 @@
         }
         // Movimiento y fin de dedo a nivel de ventana: funcionan aunque el navegador suelte la captura del elemento
         window.addEventListener('pointermove', (e) => {
-            if (e.pointerId === stickId) { claim.stickT = performance.now(); stickMove(e); }
-            else if (e.pointerId === lookId) { claim.lookT = performance.now(); lookMove(e); }
+            if (e.pointerId === stickId) { markUserActive(); claim.stickT = performance.now(); stickMove(e); }
+            else if (e.pointerId === lookId) { markUserActive(); claim.lookT = performance.now(); lookMove(e); }
             else if (e.pointerType === 'touch' && e.buttons && inGame()) {
                 // dedo huérfano (algo limpió las entradas con el dedo puesto): se vuelve a enganchar solo, sin levantarlo
                 const org = ptrOrigin.get(e.pointerId);
@@ -7049,12 +7183,13 @@
 
         // --- Ratón: clic = romper (mantener), clic derecho = colocar, rueda = cambiar objeto ---
         document.addEventListener('mousedown', (e) => {
+            markUserActive();
             if (document.pointerLockElement !== document.body || paused || gameEnded) return;
             if (e.button === 0) mining = true; else if (e.button === 2) placeSelected();
         });
         document.addEventListener('mouseup', (e) => { if (e.button === 0) mining = false; });
         document.addEventListener('contextmenu', (e) => e.preventDefault());
-        document.addEventListener('wheel', (e) => { if (started && !paused && !gameEnded) cycleSlot(Math.sign(e.deltaY)); }, { passive: true });
+        document.addEventListener('wheel', (e) => { markUserActive(); if (started && !paused && !gameEnded) cycleSlot(Math.sign(e.deltaY)); }, { passive: true });
 
         // ============================================================
         // 10. CÁMARA CON FLASH
@@ -8750,7 +8885,8 @@
         }
 
         function monsterInsideCabin() {
-            return Math.abs(monster.position.x) < 3.3 && Math.abs(monster.position.z) < 3.3;
+            const lim = cabinW() + 0.3;
+            return Math.abs(monster.position.x) < lim && Math.abs(monster.position.z) < lim;
         }
 
         // ¿Hay línea de visión a la altura del tronco (y 1-2) entre dos puntos? Los árboles y la cabaña la cortan.
@@ -8875,7 +9011,7 @@
         // door: golpea unas veces (no cede) · window: se asoma por una ventana · circle: la rodea · knock: golpea una pared · watch: se queda mirando.
         // En la ventana: si le sostienes la mirada a los ojos más de 3 s, entra y te hace un jumpscare; si lo ignoras, se aburre y se va.
         const CABIN_WINDOWS = [{ x: -3, z: 0, nx: -1, nz: 0 }, { x: 3, z: 0, nx: 1, nz: 0 }, { x: 0, z: -3, nx: 0, nz: -1 }];
-        const PEEK_HIP = 6.4;      // distancia del centro de la cabaña a la cadera cuando se asoma (la cabeza queda pegada al cristal)
+        const PEEK_HIP = () => cabinW() + 3.4;      // distancia del centro de la cabaña a la cadera cuando se asoma (la cabeza queda pegada al cristal)
         const GAZE_LIMIT = 3.0;             // segundos de contacto visual para que entre
         const siege = { mode: '', phase: '', t: 0, bangs: 0, bangT: 0, win: null, last: '', lastWin: -1, gaze: 0, dir: 1, warned: false, held: false, knock: 0, rush: 0, stuck: 0, heartT: 0, spot: null };
 
@@ -8892,26 +9028,27 @@
         }
         function beginSiege(mode) {
             siege.mode = mode; siege.phase = 'walk'; siege.stuck = 0; siege.gaze = 0;
+            const cw = cabinW();
             if (mode === 'door') { siege.bangs = 4 + Math.floor(Math.random() * 3); siege.bangT = 0; }
             else if (mode === 'window') {
                 const opts = CABIN_WINDOWS.map((w, i) => i).filter(i => i !== siege.lastWin);
                 const i = opts[Math.floor(Math.random() * opts.length)], w = CABIN_WINDOWS[i];
                 siege.win = w; siege.lastWin = i; siege.t = 9 + Math.random() * 5;
-                siege.spot = { x: w.nx * PEEK_HIP, z: w.nz * PEEK_HIP };
+                siege.spot = { x: w.nx * PEEK_HIP(), z: w.nz * PEEK_HIP() };
             } else if (mode === 'circle') { siege.dir = Math.random() < 0.5 ? -1 : 1; siege.t = 6 + Math.random() * 4; }
             else if (mode === 'knock') {
                 const w = CABIN_WINDOWS[Math.floor(Math.random() * CABIN_WINDOWS.length)];
                 siege.win = w; siege.knock = 0; siege.bangT = 0.4; siege.scratch = Math.random() < 0.55;   // a veces araña la pared en lugar de golpearla
-                siege.spot = { x: w.nx * 4.5 + (w.nz ? (Math.random() - 0.5) * 3 : 0), z: w.nz * 4.5 + (w.nx ? (Math.random() - 0.5) * 3 : 0) };
+                siege.spot = { x: w.nx * (cw + 1.5) + (w.nz ? (Math.random() - 0.5) * 3 : 0), z: w.nz * (cw + 1.5) + (w.nx ? (Math.random() - 0.5) * 3 : 0) };
             } else if (mode === 'watch') {
-                const a = Math.random() * Math.PI * 2;
-                siege.spot = { x: Math.sin(a) * 7.2, z: Math.cos(a) * 7.2 }; siege.t = 4 + Math.random() * 3;
+                const a = Math.random() * Math.PI * 2, r = cw + 4.2;
+                siege.spot = { x: Math.sin(a) * r, z: Math.cos(a) * r }; siege.t = 4 + Math.random() * 3;
             }
         }
         function endSiegeMode() { siege.last = siege.mode; siege.mode = ''; siege.phase = ''; siege.gaze = 0; if (monster.rig) monster.rig.eyeBoost = 0; }
         // Para rodear la cabaña sin atravesarla: si no hay línea recta, sale a un anillo y avanza por él
         function siegeWaypoint(mx, mz, tx, tz) {
-            const R = 7.4, r = Math.hypot(mx, mz) || 1;
+            const R = cabinW() + 4.4, r = Math.hypot(mx, mz) || 1;
             if (hasLOS(mx, mz, tx, tz)) return { x: tx, z: tz };
             if (r < R - 0.8) return { x: mx / r * R, z: mz / r * R };
             const a = Math.atan2(mx, mz), d = wrapPi(Math.atan2(tx, tz) - a);
@@ -8962,10 +9099,11 @@
 
             switch (siege.mode) {
                 case 'door': {
-                    const rem = go(0, 4.15, 4.6);
+                    const cw = cabinW();
+                    const rem = go(0, cw + 1.15, 4.6);
                     if (moved) mode = 'chase';
                     if (rem < 1.1) {
-                        turnMonster(Math.atan2(0 - mx, 3 - mz), delta, 10);
+                        turnMonster(Math.atan2(0 - mx, cw - mz), delta, 10);
                         mode = 'bang';
                         hitDoor(delta);   // con tablas no cede
                         siege.bangT -= delta;
@@ -9007,8 +9145,8 @@
                     break;
                 }
                 case 'circle': {
-                    const a = Math.atan2(mx, mz) + siege.dir * 0.35;
-                    go(Math.sin(a) * 7.2, Math.cos(a) * 7.2, 2.6);
+                    const a = Math.atan2(mx, mz) + siege.dir * 0.35, r = cabinW() + 4.2;
+                    go(Math.sin(a) * r, Math.cos(a) * r, 2.6);
                     siege.t -= delta;
                     if (siege.t <= 0) endSiegeMode();
                     break;
@@ -9609,15 +9747,16 @@
             let banging = false;
 
             if (playerInside && !monsterInsideCabin()) {
+                const wz = cabinW() + 1.1, wzOut = cabinW() + 1.6;
                 if (door.state === 'closed') {
                     monsterAtDoor = false;
-                    tx = 0; tz = 4.1;
-                    banging = Math.hypot(mx, mz - 4.1) < 1.3;
+                    tx = 0; tz = wz;
+                    banging = Math.hypot(mx, mz - wz) < 1.3;
                 } else {
                     // Puerta abierta o rota: se alinea frente al umbral y lo cruza en línea recta
-                    if (!monsterAtDoor && Math.hypot(mx, mz - 4.6) < 0.7) monsterAtDoor = true;
+                    if (!monsterAtDoor && Math.hypot(mx, mz - wzOut) < 0.7) monsterAtDoor = true;
                     if (monsterAtDoor) { tx = 0; tz = 1.0; }
-                    else { tx = 0; tz = 4.6; }
+                    else { tx = 0; tz = wzOut; }
                 }
             } else {
                 monsterAtDoor = false;
@@ -9930,6 +10069,77 @@
             }
         }
         function refreshFenceAround(cx, cy, cz) { for (const [dx, dz] of [[0, 0], [1, 0], [-1, 0], [0, 1], [0, -1]]) refreshFence(fenceAt(cx + dx, cy, cz + dz)); }
+        // Puerta colocable: marco de 2 bloques de alto con hoja abatible; cerrada coloca B.INVIS en ambas casillas
+        const WDOOR_G = {
+            post: new THREE.BoxGeometry(0.09, 2.0, 0.22),
+            lintel: new THREE.BoxGeometry(1.0, 0.08, 0.22),
+            leaf: new THREE.BoxGeometry(0.84, 1.92, 0.09),
+            rail: new THREE.BoxGeometry(0.82, 0.11, 0.11),
+            hinge: new THREE.BoxGeometry(0.22, 0.06, 0.115),
+            knob: new THREE.BoxGeometry(0.06, 0.06, 0.18),
+            hit: new THREE.BoxGeometry(1.0, 2.0, 0.45)
+        };
+        function buildWoodDoorProp() {
+            const g = new THREE.Group(), wood = BLOCK_TYPES[4].mat;
+            for (const sx of [-0.455, 0.455]) {
+                const post = new THREE.Mesh(WDOOR_G.post, DM.log);
+                post.position.set(sx, 1.0, 0); post.castShadow = post.receiveShadow = true;
+                g.add(post);
+            }
+            const lintel = new THREE.Mesh(WDOOR_G.lintel, DM.log);
+            lintel.position.set(0, 1.96, 0); lintel.castShadow = lintel.receiveShadow = true;
+            g.add(lintel);
+
+            const doorPivot = new THREE.Group();
+            doorPivot.position.set(-0.41, 0.98, 0);
+            const leaf = new THREE.Mesh(WDOOR_G.leaf, wood);
+            leaf.position.set(0.41, 0, 0); leaf.castShadow = leaf.receiveShadow = true;
+            doorPivot.add(leaf);
+            for (const hy of [-0.52, 0.48]) {
+                const rail = new THREE.Mesh(WDOOR_G.rail, DM.log);
+                rail.position.set(0.41, hy, 0);
+                doorPivot.add(rail);
+                const hg = new THREE.Mesh(WDOOR_G.hinge, PGM.steel);
+                hg.position.set(0.11, hy, 0);
+                doorPivot.add(hg);
+            }
+            const knob = new THREE.Mesh(WDOOR_G.knob, PGM.brass);
+            knob.position.set(0.73, -0.05, 0);
+            doorPivot.add(knob);
+            g.add(doorPivot);
+
+            const doorHit = new THREE.Mesh(WDOOR_G.hit, new THREE.MeshBasicMaterial({ visible: false }));
+            doorHit.position.set(0, 1.0, 0);
+            g.add(doorHit);
+            return { group: g, doorPivot, doorHit };
+        }
+        function toggleWoodDoor(p, fromRemote) {
+            if (!p || !p.isWoodDoor) return;
+            if (!fromRemote && p.open) {
+                const px = player.position.x, py = player.position.y, pz = player.position.z;
+                if (Math.abs(px - p.cx) < 0.78 && Math.abs(pz - p.cz) < 0.78 && py - player.height < p.cy + 1.5 && py > p.cy - 0.5) {
+                    toast('APÁRTATE DEL UMBRAL PARA CERRAR LA PUERTA'); return;
+                }
+                if (monster.body.visible && Math.abs(monster.position.x - p.cx) < 0.85 && Math.abs(monster.position.z - p.cz) < 0.85) {
+                    toast('ALGO IMPIDE CERRAR LA PUERTA'); return;
+                }
+            }
+            p.open = !p.open;
+            const prevSuppressBlk = typeof netSuppressBlockSync !== 'undefined' ? netSuppressBlockSync : false;
+            if (typeof netSuppressBlockSync !== 'undefined') netSuppressBlockSync = true;
+            try {
+                const colId = p.open ? 0 : B.INVIS;
+                setBlock(p.cx, p.cy, p.cz, colId);
+                setBlock(p.cx, p.cy + 1, p.cz, colId);
+            } finally {
+                if (typeof netSuppressBlockSync !== 'undefined') netSuppressBlockSync = prevSuppressBlk;
+            }
+            playSound(p.open ? 'doorOpen' : 'creak', 0.75);
+            if (!fromRemote) {
+                handKick = 0.5;
+                if (typeof netSendPropDoor === 'function') netSendPropDoor(p);
+            }
+        }
         // Camas colocables: la cama de lana ocupa 2 casillas (cabecero hacia -z); el saco de dormir, una sola y sin colisión
         const BED_M = { dark: new THREE.MeshLambertMaterial({ color: 0x4a2e18 }), sheet: new THREE.MeshLambertMaterial({ color: 0xe9dfcf }), pillow: new THREE.MeshLambertMaterial({ color: 0xf3efe6 }),
                         red: new THREE.MeshLambertMaterial({ color: 0x8c2626 }), redD: new THREE.MeshLambertMaterial({ color: 0x5a1414 }), roll: new THREE.MeshLambertMaterial({ color: 0x56633f }), strap: new THREE.MeshLambertMaterial({ color: 0xd7b98a }) };
@@ -9956,7 +10166,7 @@
             const bx = p.mesh.position.x, bz = p.mesh.position.z;
             if (isNight) {
                 if (dayTime < SLEEP_FROM_T) { toast(`AÚN NO TIENES SUEÑO · DUERME DESDE LAS ${SLEEP_FROM_HOUR}:00`); return; }
-                if (!(Math.abs(bx) < 6 && Math.abs(bz) < 6) && !fireBlocks(bx, bz) && !inTent) { toast('AQUÍ NO ES SEGURO · DUERME EN LA CABAÑA O JUNTO A UNA LLAMA ENCENDIDA'); return; }
+                if (!(Math.abs(bx) < 7 && Math.abs(bz) < 7) && !fireBlocks(bx, bz) && !inTent) { toast('AQUÍ NO ES SEGURO · DUERME EN LA CABAÑA O JUNTO A UNA LLAMA ENCENDIDA'); return; }
                 if (monster.body.visible && Math.hypot(monster.position.x - player.position.x, monster.position.z - player.position.z) < 10) { toast('NO PUEDES DORMIR: ALGO RONDA CERCA'); return; }
                 respawnAtBed(p);
                 startSleep(new THREE.Vector3(bx, p.mesh.position.y + p.lieY, bz - 0.45));
@@ -10463,6 +10673,15 @@
             } else if (type === 'fence' || type === 'ironfence') {
                 mesh = buildFence(type === 'ironfence');
                 p = { isFence: true, cx: Math.round(x), cy: Math.round(y + 0.5), cz: Math.round(z) };
+            } else if (type === 'wooddoor') {
+                const wd = buildWoodDoorProp();
+                mesh = wd.group;
+                const snapYaw = Math.round(yaw / (Math.PI / 2)) * (Math.PI / 2);
+                mesh.rotation.y = snapYaw;
+                const isOpen = !!(opt && opt.open);
+                const openAng = isOpen ? -1.65 : 0;
+                wd.doorPivot.rotation.y = openAng;
+                p = { isWoodDoor: true, open: isOpen, angle: openAng, doorPivot: wd.doorPivot, doorHit: wd.doorHit, cx: Math.round(x), cy: Math.round(y + 0.5), cz: Math.round(z) };
             } else if (type === 'ladder') {   // escalera de pared: dos largueros y peldaños pegados a la cara del bloque (opt.wx/wz = dirección de la pared)
                 const wx = opt ? opt.wx : 0, wz = opt ? opt.wz : 1;
                 mesh = new THREE.Group();
@@ -10503,6 +10722,10 @@
                     setBlock(prop.cx, prop.cy, prop.cz, B.INVIS); setBlock(prop.cx, prop.cy + 1, prop.cz, B.INVIS);
                     refreshFenceAround(prop.cx, prop.cy, prop.cz);
                 }
+                if (prop.isWoodDoor) {
+                    const colId = prop.open ? 0 : B.INVIS;
+                    setBlock(prop.cx, prop.cy, prop.cz, colId); setBlock(prop.cx, prop.cy + 1, prop.cz, colId);
+                }
             } finally {
                 if (typeof netSuppressBlockSync !== 'undefined') netSuppressBlockSync = prevSuppressBlk;
             }
@@ -10533,6 +10756,7 @@
             try {
                 removeProp(p);
                 if (p.isFence) { setBlock(p.cx, p.cy, p.cz, 0); setBlock(p.cx, p.cy + 1, p.cz, 0); refreshFenceAround(p.cx, p.cy, p.cz); }
+                if (p.isWoodDoor) { setBlock(p.cx, p.cy, p.cz, 0); setBlock(p.cx, p.cy + 1, p.cz, 0); }
                 if (p.isBed && p.big) { setBlock(p.cx, p.cy, p.cz, 0); setBlock(p.cx, p.cy, p.cz + 1, 0); }
                 if (p.isTent) tentSolid(p, 0);
             } finally {
@@ -10722,7 +10946,9 @@
             const dh = raycaster.intersectObject(doorHit, false)[0];
             if (dh && dh.distance < 5.5 && dh.distance < (best ? best.d : 9)) best = { type: 'door', d: dh.distance };
             const bh = bedMesh ? raycaster.intersectObject(bedMesh, false)[0] : null;
-            if (bh && bh.distance < 3.6 && bh.distance < (best ? best.d : 9)) best = { type: 'bed', d: bh.distance };
+            if (bh && bh.distance < 3.6 && bh.distance < (best ? best.d : 9)) best = { type: 'bed', bed: 1, d: bh.distance };
+            const bh2 = bedMesh2 ? raycaster.intersectObject(bedMesh2, false)[0] : null;
+            if (bh2 && bh2.distance < 3.6 && bh2.distance < (best ? best.d : 9)) best = { type: 'bed', bed: 2, d: bh2.distance };
             if (verity.state === 'follow' || verity.state === 'placed') {   // Verity: apúntale y pulsa E para agarrarla
                 const dx = verity.pos.x - camera.position.x, dy = verity.pos.y - camera.position.y, dz = verity.pos.z - camera.position.z, d = Math.hypot(dx, dy, dz);
                 if (d < 3.8 && d > 0.05) {
@@ -10780,13 +11006,18 @@
             }
             // Radio de acción amplio: cerca de la puerta y mirando más o menos hacia ella también cuenta (aunque el rayo pase al lado)
             if (!best || (best.type === 'block' && !breakable(best))) {
-                const ddx = -camera.position.x, ddy = 1.55 - camera.position.y, ddz = 3.4 - camera.position.z, dd = Math.hypot(ddx, ddy, ddz);
+                const ddx = -camera.position.x, ddy = 1.55 - camera.position.y, ddz = (cabinW() + 0.4) - camera.position.z, dd = Math.hypot(ddx, ddy, ddz);
                 if (dd > 1.0 && dd < DOOR_REACH && (ddx * _rd.x + ddy * _rd.y + ddz * _rd.z) / dd > 0.88) best = { type: 'door', d: dd };
             }
             for (const p of props) {
                 if (p.type === 'plot') continue;   // las parcelas se manejan con el bloque de debajo, no roban la mira
                 if (p.type === 'ladder' && selected === 'ladder') continue;
                 if (p.isFence && (selected === 'fence' || selected === 'ironfence')) continue;   // con una valla en la mano la mira atraviesa las vallas para seguir colocando   // con una escalera en la mano la mira apunta a la pared, para poder seguir colocando
+                if (p.isWoodDoor && p.doorHit) {
+                    const dh2 = raycaster.intersectObject(p.doorHit, false)[0];
+                    if (dh2 && dh2.distance < 4.4 && dh2.distance < (best ? best.d : 9)) best = { type: 'prop', prop: p, d: dh2.distance };
+                    continue;
+                }
                 _v.set(p.x - camera.position.x, p.y + 0.35 - camera.position.y, p.z - camera.position.z);
                 const d = _v.length();
                 if (d < (p.isTent ? 5.2 : 4) && d < (best ? best.d : 9) + 0.5 && _v.dot(_rd) / d > (p.type === 'ladder' ? 0.99 : p.isTent ? 0.88 : 0.97)) best = { type: 'prop', prop: p, d };
@@ -10815,7 +11046,8 @@
         }
         function breakable(f) {   // la cabaña, el porche, el tejado y los muros de los Backrooms no se rompen (salvo lo que el jugador haya puesto)
             if (isBackroomChunk(f.x >> 4, f.z >> 4) && !isPlayerBlock(f.x, f.y, f.z) && f.id >= B.BR_WALL && f.id <= B.BR_EXIT) return false;
-            return f.y >= 1 && !pocketShell(f.x, f.y, f.z) && (isPlayerBlock(f.x, f.y, f.z) || !(Math.abs(f.x) <= 4 && f.z >= -4 && f.z <= 6 && f.y <= 9));
+            const w = cabinW();
+            return f.y >= 1 && !pocketShell(f.x, f.y, f.z) && (isPlayerBlock(f.x, f.y, f.z) || !(Math.abs(f.x) <= w + 1 && f.z >= -(w + 1) && f.z <= w + 3 && f.y <= 10));
         }
         function focusPrompt() {
             const f = focus;
@@ -10864,6 +11096,7 @@
                 if (f.prop.isWaypoint) return f.prop.lv > 0 || Object.keys(f.prop.dep).length ? `${A}: configurar «${f.prop.name}» (nivel ${f.prop.lv}/5)` : `${A}: configurar «${f.prop.name}» · ${P}: recoger`;
                 if (f.prop.isTent) return `${A}: entrar en la casa de acampar · ${P}: recoger`;
                 if (f.prop.isBed) return `${A}: ${isNight ? 'dormir' : 'descansar un rato'} · ${P}: recoger`;
+                if (f.prop.isWoodDoor) return `${A}: ${f.prop.open ? 'cerrar' : 'abrir'} puerta · ${P}: recoger`;
                 if (!fr) return `${A}: recoger ${nm}`;
                 if (canLightF(fr)) return holdingFlame() ? `${A}: encender ${nm} con ${holdingLighter() ? 'el mechero' : 'la antorcha'} · ${P}: recoger` : `${nm.toUpperCase()} APAGADA · NECESITAS UNA ANTORCHA O UN MECHERO PARA ENCENDERLA · ${P}: recoger`;
                 return fr.out ? `${A}: recoger restos de ${nm}` : `${A}: recoger ${nm} · arde ${Math.ceil(fr.fuel)} s`;
@@ -10914,7 +11147,10 @@
             o = o || {}; const bed = o.pose === 'bed';
             S.active = true; S.phase = 'wake'; S.t = 0; S.wakeT = o.dur || (bed ? 3.6 : 2.8);
             S.yaw0 = yaw; S.pitch0 = pitch; S.blink = !bed; S.big = o.big || null; S.small = o.small || null; S.msg = o.msg || null;
-            if (bed) { S.lie.set(bedMesh.position.x, bedMesh.position.y + 0.52, bedMesh.position.z - 0.45); S.wp = LIE_PITCH; S.wyaw = LIE_YAW; S.wroll = 0.03; }
+            if (bed) {
+                const wb = (netInRoom() && !netIsHost() && bedMesh2) ? bedMesh2 : bedMesh;
+                S.lie.set(wb.position.x, wb.position.y + 0.52, wb.position.z - 0.45); S.wp = LIE_PITCH; S.wyaw = LIE_YAW; S.wroll = 0.03;
+            }
             else { S.lie.set(player.position.x, player.position.y - 0.75, player.position.z); S.wp = -0.85; S.wyaw = S.yaw0 + 0.35; S.wroll = 0.1; }
             clearInputs(); closePicker(true); closeChest(true); if (craftOpen) toggleCraft(false); if (guideOpen) toggleGuide(false); if (questOpen) { questOpen = false; setDisplay(questPanel, 'none'); } if (shopOpen) closeShop(true);
             mining = false; hand.visible = false; flashlight.intensity = 0; flashlightFill.intensity = 0; setDisplay(ui.prompt, 'none');
@@ -11171,14 +11407,15 @@
                         toast('NO PUEDES DORMIR: ALGO RONDA LA CABAÑA'); return;
                     }
                     setRespawn(0, 2.6, 0, 'LA CABAÑA');
-                    startSleep();
+                    const targetBed = (f.bed === 2 && bedMesh2) ? bedMesh2 : bedMesh;
+                    startSleep(targetBed ? new THREE.Vector3(targetBed.position.x, targetBed.position.y + 0.52, targetBed.position.z - 0.45) : undefined);
                     return;
                 }
                 dayTime = Math.min(DAY_DURATION - 10, dayTime + 40);
                 player.sanity = 100; setRespawn(0, 2.6, 0, 'LA CABAÑA');
                 playSound('creak'); toast('DESCANSASTE · CORDURA RESTAURADA');
             } else if (f.type === 'prop') {
-                if (f.prop.type === 'bench') toggleCraft(true); else if (f.prop.isStove) openStove(f.prop); else if (f.prop.isBarrel) useBarrel(f.prop); else if (f.prop.isAnvil) useAnvil(f.prop); else if (f.prop.isRack) useRack(f.prop); else if (f.prop.isRadio) useRadio(f.prop); else if (f.prop.isShelf) useShelf(f.prop); else if (f.prop.type === 'chest') openChest(f.prop); else if (f.prop.isBed) useBed(f.prop); else if (f.prop.isTent) enterTent(f.prop); else if (f.prop.isWaypoint) openChest(f.prop); else if (canLightF(f.prop.f)) lightWithTorch(f.prop.f); else pickUpProp(f.prop);
+                if (f.prop.type === 'bench') toggleCraft(true); else if (f.prop.isStove) openStove(f.prop); else if (f.prop.isBarrel) useBarrel(f.prop); else if (f.prop.isAnvil) useAnvil(f.prop); else if (f.prop.isRack) useRack(f.prop); else if (f.prop.isRadio) useRadio(f.prop); else if (f.prop.isShelf) useShelf(f.prop); else if (f.prop.type === 'chest') openChest(f.prop); else if (f.prop.isBed) useBed(f.prop); else if (f.prop.isWoodDoor) toggleWoodDoor(f.prop); else if (f.prop.isTent) enterTent(f.prop); else if (f.prop.isWaypoint) openChest(f.prop); else if (canLightF(f.prop.f)) lightWithTorch(f.prop.f); else pickUpProp(f.prop);
             } else if (f.id === B.CRATE) {
                 const pool = ['stick', 'stick', 'planks', 'log', 'torch', 'stone', 'apple', 'berry', 'tseed'];
                 const a = pool[Math.floor(Math.random() * pool.length)], b = pool[Math.floor(Math.random() * pool.length)];
@@ -11195,13 +11432,19 @@
             if (!f || f.type !== 'block') return { ok: false, msg: 'APUNTA A UN BLOQUE' };
             const { px, py, pz } = f, solidKind = typeof PLACEABLE[k] === 'number';
             const there = blockAt(px, py, pz);
-            if (py < 1 || py >= CH + Y0 - 2 || isSolidId(there) || (px === 0 && pz === 3 && py <= 2)) return { ok: false, msg: '' };
+            if (py < 1 || py >= CH + Y0 - 2 || isSolidId(there) || (px === 0 && pz === cabinW() && py <= 2)) return { ok: false, msg: '' };
+            if (props.some(q => q.isWoodDoor && q.cx === px && q.cz === pz && (q.cy === py || q.cy + 1 === py))) return { ok: false, msg: '' };
             if (monster.body.visible && Math.hypot(monster.position.x - px, monster.position.z - pz) < 1.2) return { ok: false, msg: '' };
             if (k === 'ladder') {   // solo en la cara lateral de un bloque (no en suelo ni techo) y sin repetir en la misma casilla/pared
                 if (f.y !== py) return { ok: false, msg: 'PÉGALA A UNA PARED' };
                 const wx = f.x - px, wz = f.z - pz;
                 if (props.some(q => q.type === 'ladder' && q.cy === py && Math.round(q.x) === px && Math.round(q.z) === pz && q.wx === wx && q.wz === wz)) return { ok: false, msg: '' };
                 return { ok: true, solidKind: false };
+            }
+            if (k === 'wooddoor') {
+                if (isSolid(px, py + 1, pz)) return { ok: false, msg: 'NECESITA 2 BLOQUES DE ALTURA LIBRES' };
+                if (!isSolid(px, py - 1, pz)) return { ok: false, msg: 'NECESITA SUELO' };
+                if (props.some(q => Math.hypot(q.x - px, q.z - pz) < 0.85 && Math.abs(q.y - (py - 0.5)) < 1.6)) return { ok: false, msg: '' };
             }
             if (k === 'bed') {   // ocupa la casilla apuntada y la siguiente hacia +z
                 if (isSolid(px, py, pz + 1) || isSolid(px, py + 1, pz + 1) || props.some(q => Math.hypot(q.x - px, q.z - (pz + 1)) < 0.9 && Math.abs(q.y - (py - 0.5)) < 0.6)) return { ok: false, msg: 'NO CABE: NECESITA 2 CASILLAS LIBRES' };
@@ -11221,7 +11464,7 @@
                         props.some(q => Math.hypot(q.x - (px + dx), q.z - (pz + dz)) < 0.7 && Math.abs(q.y - (py - 0.5)) < 0.6)) return { ok: false, msg: 'NECESITA UN CLARO PLANO DE 3x3' };
                 }
             }
-            if (k === 'fence' || k === 'ironfence' || k === 'bed') {   // no se puede poner una valla o cama encima de ti (quedarías atrapado)
+            if (k === 'fence' || k === 'ironfence' || k === 'bed' || k === 'wooddoor') {   // no se puede poner una valla, puerta o cama encima de ti (quedarías atrapado)
                 const pp = player.position;
                 if (Math.abs(pp.x - px) < 0.8 && Math.abs(pp.z - pz) < 0.8 && py + 1.5 > pp.y - player.height && py - 0.5 < pp.y) return { ok: false, msg: 'TE ESTORBAS' };
             }
@@ -11283,7 +11526,7 @@
             }
             const id = f.id;
             if (!((id >= B.GRASS_DARK && id <= B.GRASS_PLAINS) || id === B.DIRT)) { toast('SOLO SE LABRA TIERRA Y CÉSPED'); return; }
-            if ((px === 0 && pz === 3 && py <= 2) || props.some(q => q.type !== 'ladder' && Math.abs(q.x - px) < 0.6 && Math.abs(q.z - pz) < 0.6 && Math.abs(q.y - (py - 0.5)) < 0.7)) { toast('HAY ALGO AHÍ'); return; }
+            if ((px === 0 && pz === cabinW() && py <= 2) || props.some(q => q.type !== 'ladder' && Math.abs(q.x - px) < 0.6 && Math.abs(q.z - pz) < 0.6 && Math.abs(q.y - (py - 0.5)) < 0.7)) { toast('HAY ALGO AHÍ'); return; }
             if (isPlantId(blockAt(px, py, pz))) setBlock(px, py, pz, 0);   // arranca hierba/flores que estorben
             addProp('plot', px, py - 0.5, pz);
             spawnBurst(px, py - 0.4, pz, 0x4a2f1a, 9, 1.6, 2);
@@ -11384,7 +11627,7 @@
             }
             const f = focus;
             if (f && f.type === 'door') { barricadeDoor(); return; }
-            if (f && f.type === 'prop' && (f.prop.type === 'bench' || f.prop.type === 'chest' || f.prop.isStove || f.prop.isBarrel || f.prop.isAnvil || f.prop.isRack || f.prop.isRadio || f.prop.isShelf || f.prop.isFence || f.prop.isBed || f.prop.isTent || f.prop.isWaypoint || deadFire(f.prop.f))) { pickUpProp(f.prop); return; }   // clic dcho./PONER sobre la mesa o el cofre: recogerlos
+            if (f && f.type === 'prop' && (f.prop.type === 'bench' || f.prop.type === 'chest' || f.prop.isStove || f.prop.isBarrel || f.prop.isAnvil || f.prop.isRack || f.prop.isRadio || f.prop.isShelf || f.prop.isFence || f.prop.isWoodDoor || f.prop.isBed || f.prop.isTent || f.prop.isWaypoint || deadFire(f.prop.f))) { pickUpProp(f.prop); return; }   // clic dcho./PONER sobre la mesa o el cofre: recogerlos
             const k = selected;
             if (!PLACEABLE[k] || inventory[k] <= 0) { toast('ELIGE UN OBJETO COLOCABLE'); return; }
             const chk = placeCheck(f, k);
@@ -11405,6 +11648,7 @@
             if (k === 'fire') toast(`LA CRIATURA NO SE ACERCA · QUÉDATE A MENOS DE ${Math.floor(PLACED_FIRE_SAFE - 1.4)} BLOQUES DE LA FOGATA · ${FIRE_BURN} s`);
             else if (k === 'torch') toast(`ANTORCHA: LA FRENA UN POCO · ${TORCH_BURN} s`);
             else if (k === 'lantern') toast(`FAROL: LUZ Y CORDURA · ${LANTERN_BURN} s`);
+            else if (k === 'wooddoor') toast(`PUERTA COLOCADA: ${IS_MOBILE ? 'ACCIÓN' : 'E'} PARA ABRIR O CERRAR`);
             else if (k === 'bell') toast('CAMPANA COLOCADA: SONARÁ SI ALGO SE ACERCA');
             else if (k === 'ladder') toast(IS_MOBILE ? 'ESCALERA: ACÉRCATE Y USA ADELANTE O SALTO PARA TREPAR' : 'ESCALERA: ACÉRCATE Y PULSA W O ESPACIO PARA TREPAR');
             else if (k === 'bench') toast('MESA DE TRABAJO: E PARA CRAFTEAR · CLIC DCHO. PARA RECOGERLA');
@@ -11764,9 +12008,13 @@
             stepLife(FIREFLIES, delta, calm && isNight);
         }
         // Suelo mojado: con la lluvia el terreno y las plantas se oscurecen poco a poco (y se secan al parar)
-        let wetNow = 0;
+        let wetNow = 0, lastWetApplied = -1;
         function updateWet(delta) {
-            wetNow += (Math.min(1, wxRain * 1.3) - wetNow) * Math.min(1, delta * 0.35);
+            const target = Math.min(1, wxRain * 1.3);
+            if (Math.abs(target - wetNow) < 0.001 && Math.abs(lastWetApplied - wetNow) < 0.002) return;
+            wetNow += (target - wetNow) * Math.min(1, delta * 0.35);
+            if (Math.abs(lastWetApplied - wetNow) < 0.002) return;
+            lastWetApplied = wetNow;
             const v = 1 - 0.17 * wetNow;
             solidMat.color.setRGB(v, v, v); plantMat.color.setRGB(Math.min(1, v + 0.03), Math.min(1, v + 0.03), v);
         }
@@ -12694,7 +12942,7 @@
             mesh.visible = false; scene.add(mesh);
             PARTS.push({ mesh, vx: 0, vy: 0, vz: 0, life: 0, max: 1 });
         }
-        let partIdx = 0;
+        let partIdx = 0, activeParts = 0;
         function blockColor(id) {   // color medio de la casilla del bloque, aclarado (las texturas son muy oscuras)
             const t = BLOCK_FACES[id];
             if (!t) return 0x999999;
@@ -12711,16 +12959,21 @@
                 p.mesh.material.color.set(color);
                 p.mesh.scale.setScalar(1); p.mesh.visible = true;
             }
+            activeParts = PN;
         }
         function updateParticles(delta) {
+            if (!activeParts) return;
+            let rem = 0;
             for (const p of PARTS) {
                 if (p.life <= 0) continue;
                 p.life -= delta;
                 if (p.life <= 0) { p.mesh.visible = false; continue; }
+                rem++;
                 p.vy -= 9 * delta;
                 p.mesh.position.x += p.vx * delta; p.mesh.position.y += p.vy * delta; p.mesh.position.z += p.vz * delta;
                 p.mesh.scale.setScalar(Math.max(0.05, p.life / p.max));
             }
+            activeParts = rem;
         }
 
         // Mano en primera persona: un brazo (manga, muñeca y puño) que sostiene el objeto del hueco activo. Cuelga de la cámara,
@@ -12968,7 +13221,7 @@
         const ghostFill = new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), new THREE.MeshBasicMaterial({ color: 0x66ff88, transparent: true, opacity: 0.28, depthWrite: false, fog: false }));
         const ghostEdge = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(1, 1, 1)), new THREE.LineBasicMaterial({ color: 0x66ff88, fog: false }));
         ghost.add(ghostFill, ghostEdge); ghost.visible = false; scene.add(ghost);
-        const GHOST_SIZE = { waypoint: [0.55, 1.7, 0.55], tent: [3, 1.8, 3], chest: [0.95, 0.68, 0.66], bonfire: [1.9, 0.9, 1.9], fire: [1.1, 0.5, 1.1], torch: [0.2, 0.8, 0.2], bench: [1.2, 0.9, 0.8], stove: [0.85, 1.0, 0.62], barrel: [0.75, 0.9, 0.75], anvil: [1.1, 0.6, 0.45], rack: [1.6, 1.4, 0.3], radio: [0.6, 0.4, 0.25], shelf: [1.0, 1.75, 0.38], lantern: [0.5, 1.2, 0.3], bell: [0.6, 1.2, 0.2], fence: [0.3, 1.4, 0.3], ironfence: [0.3, 1.4, 0.3], bed: [1.3, 0.6, 2.1], bedroll: [0.9, 0.25, 1.9] };
+        const GHOST_SIZE = { waypoint: [0.55, 1.7, 0.55], tent: [3, 1.8, 3], chest: [0.95, 0.68, 0.66], bonfire: [1.9, 0.9, 1.9], fire: [1.1, 0.5, 1.1], torch: [0.2, 0.8, 0.2], bench: [1.2, 0.9, 0.8], stove: [0.85, 1.0, 0.62], barrel: [0.75, 0.9, 0.75], anvil: [1.1, 0.6, 0.45], rack: [1.6, 1.4, 0.3], radio: [0.6, 0.4, 0.25], shelf: [1.0, 1.75, 0.38], lantern: [0.5, 1.2, 0.3], bell: [0.6, 1.2, 0.2], fence: [0.3, 1.4, 0.3], ironfence: [0.3, 1.4, 0.3], wooddoor: [0.98, 2.0, 0.24], bed: [1.3, 0.6, 2.1], bedroll: [0.9, 0.25, 1.9] };
         let ghostOk = null;
         function updatePreview() {
             const k = selected;
@@ -12976,7 +13229,7 @@
             const chk = placeCheck(focus, k), sz = GHOST_SIZE[k] || [1, 1, 1], { px, py, pz } = focus;
             ghost.scale.set(sz[0] * 1.01, sz[1] * 1.01, sz[2] * 1.01);
             ghost.position.set(px, GHOST_SIZE[k] ? py - 0.5 + sz[1] / 2 : py, pz);
-            ghost.rotation.y = (k === 'bench' || k === 'bell' || k === 'chest' || k === 'stove' || k === 'anvil' || k === 'rack' || k === 'radio' || k === 'shelf') ? yaw : 0;
+            ghost.rotation.y = (k === 'bench' || k === 'bell' || k === 'chest' || k === 'stove' || k === 'anvil' || k === 'rack' || k === 'radio' || k === 'shelf') ? yaw : (k === 'wooddoor' ? Math.round(yaw / (Math.PI / 2)) * (Math.PI / 2) : 0);
             if (k === 'ladder') { const wx = focus.x - px, wz = focus.z - pz; ghost.scale.set(wx ? 0.14 : 0.64, 1.01, wz ? 0.14 : 0.64); ghost.position.set(px + wx * 0.43, py, pz + wz * 0.43); }
             if (ghostOk !== chk.ok) {
                 ghostOk = chk.ok;
@@ -13023,12 +13276,26 @@
         // Props: "pop" elástico al colocarlos y campana que se balancea
         let bellToastT = 0;
         function updateProps(delta) {
+            const px = player.position.x, pz = player.position.z;
             for (const p of props) {
-                if (p.benchGlow) p.benchGlow.scale.setScalar(1.15 + Math.sin(time * 2.4 + p.x) * 0.1);
+                if (p.benchGlow && !inTent && Math.abs(p.x - px) < 42 && Math.abs(p.z - pz) < 42) {
+                    p.benchGlow.scale.setScalar(1.15 + Math.sin(time * 2.4 + p.x) * 0.1);
+                }
                 if (p.isStove) updateStove(p, delta);
                 if (p.isBarrel) updateBarrel(p, delta);
                 if (p.isRack) updateRack(p, delta);
                 if (p.isRadio) updateRadio(p, delta);
+                if (p.isWoodDoor && p.doorPivot) {
+                    const tgt = p.open ? -1.65 : 0;
+                    if (Math.abs(tgt - p.angle) > 0.001) {
+                        p.angle += (tgt - p.angle) * Math.min(1, delta * 12);
+                        p.doorPivot.rotation.y = p.angle;
+                        shadowForceNext = true;
+                    } else if (p.angle !== tgt) {
+                        p.angle = tgt;
+                        p.doorPivot.rotation.y = tgt;
+                    }
+                }
                 if (p.type === 'plot') {   // tierra regada: más oscura y crece más rápido
                     if (p.wet > 0) p.wet -= delta;
                     const w = p.wet > 0;
@@ -13452,12 +13719,27 @@
             flashlightFill.position.copy(player.position).addScaledVector(_dir, 1.3);
             flashlightFill.intensity = fl > 0 ? 1.85 * (fl / FLASHLIGHT_INTENSITY) : 0;
 
-            // Interacción con la puerta
-            updateFocus();
-            activeDoor = !!focus && focus.type === 'door';
-            updateMining(delta); updateDecay(); updateIllusion(delta); flushDirty();
-            updateCrafting(delta); updateProps(delta); updateFishing(delta); animateWater(); updateLakeFish(delta); updateBeacon(); updateBells(delta); updateParticles(delta); updateHand(delta); updatePreview(); updateFov(delta); updateTraces(delta); updateActionButtons();
-            const fp = focusPrompt();
+            // Interacción con el entorno (se omiten raycasts y vistas previas cuando hay un menú modal abierto)
+            const uiModalOpen = craftOpen || guideOpen || chestOpen || questOpen || shopOpen || pickerOpen || settingsOpen;
+            if (!uiModalOpen) {
+                updateFocus();
+                activeDoor = !!focus && focus.type === 'door';
+                updateMining(delta);
+            } else {
+                activeDoor = false;
+                mining = false;
+            }
+            updateDecay(); updateIllusion(delta); flushDirty();
+            updateCrafting(delta); updateProps(delta); updateFishing(delta);
+            if (!inBr && !inTent) {
+                animateWater(); updateLakeFish(delta); updateBeacon(); updateBells(delta);
+            }
+            updateParticles(delta); updateHand(delta);
+            if (!uiModalOpen) updatePreview();
+            else if (typeof previewMesh !== 'undefined' && previewMesh.visible) previewMesh.visible = false;
+            updateFov(delta); updateTraces(delta);
+            if (!uiModalOpen) updateActionButtons();
+            const fp = uiModalOpen ? '' : focusPrompt();
             if (promptOverrideTimer > 0) {
                 promptOverrideTimer -= delta;
                 setDisplay(ui.prompt, 'block');
@@ -13500,9 +13782,10 @@
         }
 
         function animateSmoke() {
+            const ch = -(cabinW() - 1), cy = mpCabin ? 10.2 : 9.2;
             for (const k of smoke) {
                 const p = (time * 0.14 + k.t) % 1;
-                k.sp.position.set(-2 + p * 2.2 + Math.sin(time * 0.6 + k.t * 9) * 0.25, 9.2 + p * 5, -2 + p * 0.8);
+                k.sp.position.set(ch + p * 2.2 + Math.sin(time * 0.6 + k.t * 9) * 0.25, cy + p * 5, ch + p * 0.8);
                 k.sp.scale.setScalar(1.2 + p * 3.2);
                 k.sp.material.opacity = Math.sin(p * Math.PI) * 0.4;
             }
@@ -13614,6 +13897,7 @@
             inTent = false; tentFrom = null; pocketInit = false; tentFx.state = 'idle'; tentFadeEl.style.opacity = 0; tentLight.intensity = 0;
             tentUpg.level = 0; tentUpg.dep = {}; buildPocketDecor();
             endIllusion(); ill.timer = ILL_FIRST;
+            rebuildCabinStructures(netInRoom());
             clearAllChunks();                 // el bosque se regenera igual, con las tablas de nuevo en su sitio
             streamChunks(0, 0, 1e9);
 
@@ -13748,6 +14032,7 @@
             if (p.isRadio) o.mode = p.mode;
             if (p.type === 'plot') { o.crop = p.crop; o.grow = p.grow; o.wet = p.wet || 0; o.stage = p.stage; }
             if (p.isWaypoint) o.w = { name: p.name, lv: p.lv, dep: p.dep, stare: p.stare, fenceN: p.fenceN, fenceTier: p.fenceTier, fenceCells: p.fenceCells, terrain: p.terrain };
+            if (p.isWoodDoor) o.open = !!p.open;
             return o;
         }
         function collectSave() {
@@ -13761,6 +14046,7 @@
             sv.chapter = chapter; sv.nextPage = nextPage; sv.reveal = Array.from(PAGE_REVEAL_DAYS); sv.finalNight = finalNight; sv.finalChase = finalChase; sv.hinted = [...hintedPages]; sv.scratch = scratchSeen; sv.notes = [...collectedNotes]; sv.brGraceT = brGraceT; sv.brLevel = brLevel; sv.backroomsEscaped = backroomsEscaped;
             sv.planks = [...collectedPlanks]; sv.chests = [...lootedChests];
             sv.door = { state: door.state, planks: door.planks, damage: door.damage };
+            sv.mpCabin = !!mpCabin;
             sv.tentUpg = { level: tentUpg.level, dep: tentUpg.dep }; sv.pocketInit = pocketInit;
             const ed = [];
             for (const [key, m] of edits) { const a = []; for (const [idx, id] of m) a.push(idx, id); if (a.length) ed.push([key, a]); }   // bloques puestos o rotos, por chunk: [índice, id, índice, id…]
@@ -13779,8 +14065,9 @@
         function writeSlot(i, thumb) {
             const sv = collectSave();
             const meta = buildMetaFromSave(sv, thumb);
-            if (!lsSet(slotKey(i), JSON.stringify(sv))) return false;
-            if (!lsSet(metaKey(i), JSON.stringify(meta))) return false;
+            const svJson = JSON.stringify(sv), metaJson = JSON.stringify(meta);
+            if (!lsSet(slotKey(i), svJson)) return false;
+            if (!lsSet(metaKey(i), metaJson)) return false;
             lsSet('cabana_last', String(i)); lastSlotUsed = i;
             return true;
         }
@@ -13811,10 +14098,11 @@
             }
             const sv = collectSave();
             const meta = buildMetaFromSave(sv, thumb);
-            const okOnline = lsSet(onlineHostKey(code), JSON.stringify(sv)) && lsSet(onlineHostMetaKey(code), JSON.stringify(meta));
+            const svJson = JSON.stringify(sv), metaJson = JSON.stringify(meta);
+            const okOnline = lsSet(onlineHostKey(code), svJson) && lsSet(onlineHostMetaKey(code), metaJson);
             if (activeSlot >= 0) {
-                lsSet(slotKey(activeSlot), JSON.stringify(sv));
-                lsSet(metaKey(activeSlot), JSON.stringify(meta));
+                lsSet(slotKey(activeSlot), svJson);
+                lsSet(metaKey(activeSlot), metaJson);
                 lsSet('cabana_last', String(activeSlot)); lastSlotUsed = activeSlot;
             }
             return okOnline;
@@ -13828,6 +14116,25 @@
         const saveInd = (() => { const e = document.createElement('div'); e.id = 'save-ind'; e.textContent = '💾 Guardando…'; document.body.appendChild(e); return e; })();
         let saveIndT = 0;
         function canSaveNow() { return started && !gameEnded && !scare.active && !sleepCine.active && tentFx.state === 'idle' && storageOK; }
+        function ensureActiveSlotForExit() {
+            if (activeSlot >= 0) return activeSlot;
+            for (let i = 0; i < SLOTS_N; i++) if (!readMeta(i)) { activeSlot = i; return i; }
+            activeSlot = lastSlotUsed >= 0 && lastSlotUsed < SLOTS_N ? lastSlotUsed : 0;
+            return activeSlot;
+        }
+        function saveProgressNow(withThumb) {
+            if (!storageOK) return false;
+            if (!started || gameEnded) return false;
+            let thumb = lastThumb;
+            if (withThumb || !lastThumb) {
+                try { thumb = makeThumb(); lastThumb = thumb; } catch (e) { thumb = lastThumb; }
+            }
+            try {
+                if (netInRoom()) return saveOnlineProgress(thumb, !netIsHost());
+                const slot = ensureActiveSlotForExit();
+                return writeSlot(slot, thumb);
+            } catch (e) { return false; }
+        }
         function requestSave(manual) {   // se guarda tras dibujar el siguiente fotograma (para la miniatura)
             if (!storageOK) { if (manual) toast('⚠ ESTE NAVEGADOR NO PERMITE GUARDAR PARTIDAS'); return false; }
             if (!canSaveNow()) { if (manual) toast('AHORA NO SE PUEDE GUARDAR'); return false; }
@@ -13842,7 +14149,10 @@
         function flushSave() {
             const ps = pendingSave; pendingSave = null;
             if (!ps || !canSaveNow()) return;
-            let thumb = null; try { thumb = makeThumb(); lastThumb = thumb; } catch (e) { thumb = lastThumb; }
+            let thumb = lastThumb;
+            if (ps.manual || !lastThumb) {
+                try { thumb = makeThumb(); lastThumb = thumb; } catch (e) { thumb = lastThumb; }
+            }
             let ok = false;
             try {
                 if (ps.online) {
@@ -13874,7 +14184,7 @@
         }
         function restoreProp(o) {
             const prevYaw = yaw; yaw = o.ry || 0;   // los muebles se orientan con el yaw de quien los coloca
-            let p; try { p = addProp(o.t, o.x, o.y, o.z, o.opt); } finally { yaw = prevYaw; }
+            let p; try { p = addProp(o.t, o.x, o.y, o.z, Object.assign({}, o.opt || {}, { open: !!o.open })); } finally { yaw = prevYaw; }
             if (o.f && p.f) Object.assign(p.f, o.f);
             if (o.store) { p.store = o.store; p.dur = o.dur || {}; }
             if (o.st && p.isStove) p.st = o.st;
@@ -13916,6 +14226,7 @@
                 let [px, py, pz] = sv.pos;
                 player.sanity = sv.sanity; player.hunger = sv.hunger; flashlightOn = sv.flash !== false;
                 yaw = sv.yaw || 0; pitch = sv.pitch || 0;
+                if (sv.mpCabin || netInRoom()) rebuildCabinStructures(true);
                 // mundo con los bloques guardados
                 clearAllChunks(); streamChunks(px, pz, 1e9);
                 if (sv.tent) { const q = findOpenSpot(sv.tent.x, sv.tent.z, sv.tent.yaw || 0); px = q[0]; pz = q[1]; py = 2.6; }
@@ -14061,7 +14372,7 @@
                 Object.entries(POWER_MODES).forEach(([k, p]) => { const o = document.createElement('option'); o.value = k; o.textContent = p.label; powSel.append(o); });
                 powSel.value = OPT.power;
                 powSel.onchange = () => { initAudio(); applyAudioOpt(); playSound('click', 0.6); OPT.power = powSel.value; saveOpts(); applyPowerProfile(); };
-                row('⚡ Ahorro de energía (Batería)', 'Reduce el consumo de batería sin perder jugabilidad ni fluidez de controles.', powSel);
+                row('⚡ Optimización de energía', 'Mantiene los mismos gráficos y resolución optimizando sistemas inactivos y red.', powSel);
                 const vol = el('input'); vol.type = 'range'; vol.min = 0; vol.max = 100; vol.value = Math.round(OPT.vol * 100);
                 vol.oninput = () => { OPT.vol = vol.value / 100; applyAudioOpt(); saveOpts(); }; vol.onchange = () => { initAudio(); applyAudioOpt(); playSound('click', 0.8); };
                 row('Volumen general', 'Música, ambiente y efectos.', vol);
@@ -14182,6 +14493,10 @@
         function netSendPropRemove(p) {
             if (!started || netRemoteSync || !netInRoom() || !netOnline || !p || !p.nid) return;
             netOnline.sendGameEvent('prop_rm', { nid: p.nid });
+        }
+        function netSendPropDoor(p) {
+            if (!started || netRemoteSync || !netInRoom() || !netOnline || !p || !p.nid) return;
+            netOnline.sendGameEvent('prop_door', { nid: p.nid, open: !!p.open });
         }
         function netSendDoor() {
             if (!started || netRemoteSync || !netInRoom() || !netOnline) return;
@@ -14592,7 +14907,7 @@
             for (const [key, m] of edits) { const a = []; for (const [idx, id] of m) a.push(idx, id); if (a.length) ed.push([key, a]); }
             return {
                 dayTime, daysPlayed, chapter, TOTAL_PAGES, nextPage, weather, wx: [wxCloud, wxRain, wxFog],
-                diff: difficultyMode,
+                diff: difficultyMode, mpCabin: !!mpCabin,
                 finalNight, finalChase, brLevel, backroomsEscaped,
                 planks: [...collectedPlanks],
                 chests: [...lootedChests],
@@ -14609,6 +14924,9 @@
             netRemoteSync = true;
             try {
                 if (s.diff && DIFF_MODES[s.diff]) setDifficulty(s.diff, true);
+                const wantMpCabin = s.mpCabin !== undefined ? !!s.mpCabin : netInRoom();
+                const cabinChanged = wantMpCabin !== mpCabin;
+                if (cabinChanged) rebuildCabinStructures(wantMpCabin);
                 chapter = s.chapter || 1;
                 TOTAL_PAGES = s.TOTAL_PAGES || CH1_PAGES;
                 nextPage = s.nextPage || 0;
@@ -14630,6 +14948,8 @@
                 if (Array.isArray(s.edits)) {
                     edits.clear(); dirty.clear();
                     for (const [key, a] of s.edits) { const m = new Map(); for (let i = 0; i + 1 < a.length; i += 2) m.set(a[i], a[i + 1]); edits.set(key, m); }
+                    clearAllChunks(); streamChunks(player.position.x, player.position.z, 1e9);
+                } else if (cabinChanged) {
                     clearAllChunks(); streamChunks(player.position.x, player.position.z, 1e9);
                 }
                 if (Array.isArray(s.props)) {
@@ -14719,7 +15039,7 @@
                             const o = data.o;
                             const prevYaw = yaw; yaw = o.ry || 0;
                             let p;
-                            try { p = addProp(o.t, o.x, o.y, o.z, Object.assign({}, o.opt || {}, { nid: data.nid })); }
+                            try { p = addProp(o.t, o.x, o.y, o.z, Object.assign({}, o.opt || {}, { nid: data.nid, open: !!o.open })); }
                             finally { yaw = prevYaw; }
                             if (p && data.nid) p.nid = data.nid;
                         }
@@ -14732,10 +15052,19 @@
                         const p = props.find((q) => q.nid === data.nid);
                         if (p) {
                             if (p.isFence) { setBlock(p.cx, p.cy, p.cz, 0); setBlock(p.cx, p.cy + 1, p.cz, 0); refreshFenceAround(p.cx, p.cy, p.cz); }
+                            if (p.isWoodDoor) { setBlock(p.cx, p.cy, p.cz, 0); setBlock(p.cx, p.cy + 1, p.cz, 0); }
                             if (p.isBed && p.big) { setBlock(p.cx, p.cy, p.cz, 0); setBlock(p.cx, p.cy, p.cz + 1, 0); }
                             if (p.isTent) tentSolid(p, 0);
                             removeProp(p);
                         }
+                    } finally { netRemoteSync = false; }
+                    return;
+                }
+                if (evt === 'prop_door' && data.nid) {
+                    netRemoteSync = true;
+                    try {
+                        const p = props.find((q) => q.nid === data.nid);
+                        if (p && p.isWoodDoor && p.open !== !!data.open) toggleWoodDoor(p, true);
                     } finally { netRemoteSync = false; }
                     return;
                 }
@@ -15049,21 +15378,131 @@
         }
         updateMpHud();
 
-        // ---- Pausa (escritorio) ----
-        $('pz-save').addEventListener('click', (e) => { e.stopPropagation(); requestSave(true); });
-        $('pz-menu').addEventListener('click', (e) => {
-            e.stopPropagation();
+        // ---- Configuración dentro del juego y pausa ----
+        function renderInGameSettings() {
+            const b = $('igs-body');
+            if (!b) return;
+            b.innerHTML = '';
+            const row = (label, note, ctrl) => {
+                const r = el('div', 'opt-row');
+                const l = el('div', '', `<label>${label}</label>${note ? `<small>${note}</small>` : ''}`);
+                r.append(l, ctrl);
+                b.append(r);
+            };
+            const diffSel = el('select', 'diff-select');
+            Object.entries(DIFF_MODES).forEach(([k, d]) => { const o = document.createElement('option'); o.value = k; o.textContent = d.label; diffSel.append(o); });
+            diffSel.value = OPT.diff;
+            diffSel.onchange = () => { initAudio(); applyAudioOpt(); playSound('click', 0.6); setDifficulty(diffSel.value); };
+            row('Dificultad del Errante', 'Ajusta dinámicamente la velocidad del Errante.', diffSel);
+
+            const powSel = el('select', 'diff-select');
+            Object.entries(POWER_MODES).forEach(([k, p]) => { const o = document.createElement('option'); o.value = k; o.textContent = p.label; powSel.append(o); });
+            powSel.value = OPT.power;
+            powSel.onchange = () => { initAudio(); applyAudioOpt(); playSound('click', 0.6); OPT.power = powSel.value; saveOpts(); applyPowerProfile(); };
+            row('⚡ Optimización de energía', 'Mantiene exactamente la misma resolución y gráficos, optimizando sistemas inactivos e intervalos.', powSel);
+
+            const vol = el('input'); vol.type = 'range'; vol.min = 0; vol.max = 100; vol.value = Math.round(OPT.vol * 100);
+            vol.oninput = () => { OPT.vol = vol.value / 100; applyAudioOpt(); saveOpts(); };
+            vol.onchange = () => { initAudio(); applyAudioOpt(); playSound('click', 0.8); };
+            row('Volumen general', 'Música, ambiente y efectos.', vol);
+
+            if (!IS_MOBILE) {
+                const sens = el('input'); sens.type = 'range'; sens.min = 30; sens.max = 250; sens.value = Math.round(OPT.sens * 100);
+                sens.oninput = () => { OPT.sens = sens.value / 100; saveOpts(); };
+                row('Sensibilidad del ratón', 'Velocidad al mirar a tu alrededor.', sens);
+            }
+
+            const voice = el('input'); voice.type = 'checkbox'; voice.checked = OPT.voice;
+            voice.onchange = () => { OPT.voice = voice.checked; saveOpts(); };
+            row('Voz de las criaturas', 'El Vigía susurra con voz del navegador.', voice);
+
+            if (document.fullscreenEnabled || document.documentElement.webkitRequestFullscreen || (window.parent && window.parent !== window)) {
+                const fs = el('button', 'sbtn', isAnyFullscreen() ? '⛶ Salir de pantalla completa' : '⛶ Pantalla completa');
+                fs.id = 'igs-fs-btn';
+                fs.onclick = (e) => {
+                    e.stopPropagation();
+                    if (isAnyFullscreen()) {
+                        fsManualOff = true;
+                        exitGameFullscreen();
+                        fs.textContent = '⛶ Pantalla completa';
+                    } else {
+                        enterGameFullscreen();
+                        fs.textContent = '⛶ Salir de pantalla completa';
+                    }
+                };
+                row('Pantalla completa', 'Se mantiene activa mientras juegas.', fs);
+            }
+
+            const st = $('igs-status');
+            if (st) {
+                st.textContent = netInRoom()
+                    ? `🌐 Partida en línea (Sala ${netSnap.roomCode}) · al salir se guardan todos tus avances.`
+                    : (activeSlot >= 0 ? `💾 Ranura activa: Partida ${activeSlot + 1} · al salir se guardan tus avances.` : '💾 Se asignará una ranura libre automáticamente al guardar y salir.');
+            }
+        }
+        function openInGameSettings() {
+            if (!started || gameEnded) return;
+            if (craftOpen) toggleCraft(false);
+            if (guideOpen) toggleGuide(false);
+            if (chestOpen) closeChest(true);
+            if (questOpen) toggleQuest(false);
+            if (shopOpen) closeShop(true);
+            if (pickerOpen) closePicker(true);
+            settingsOpen = true;
+            paused = true;
+            pauseNeedsRender = true;
+            clearInputs();
+            setDisplay(ui.pause, 'none');
+            if (document.pointerLockElement && document.exitPointerLock) document.exitPointerLock();
+            renderInGameSettings();
+            setDisplay($('ingame-settings-modal'), 'flex');
+            syncAudioPower();
+        }
+        function closeInGameSettings() {
+            if (!settingsOpen) return;
+            settingsOpen = false;
+            paused = false;
+            pauseNeedsRender = true;
+            setDisplay($('ingame-settings-modal'), 'none');
+            markUserActive();
+            syncAudioPower();
+            if (fsKeepLocked && !isAnyFullscreen()) enterGameFullscreen();
+            if (!IS_MOBILE && started && !gameEnded) tryLock();
+        }
+        function saveAndExitToMenu() {
+            const ok = saveProgressNow(true);
+            fsKeepLocked = false;
             exitGameFullscreen();
-            if (requestSave(true)) setTimeout(() => location.reload(), 500);
-            else if ((activeSlot < 0 && !netInRoom()) || !storageOK) location.reload();
+            if (netOnline && netInRoom()) {
+                try { netOnline.leaveRoom(); } catch (e) {}
+            }
+            toast(ok ? '💾 PROGRESO GUARDADO · SALIENDO...' : 'SALIENDO AL MENÚ...');
+            setTimeout(() => location.reload(), 65);
+        }
+
+        $('igs-close').addEventListener('click', (e) => { e.stopPropagation(); closeInGameSettings(); });
+        $('igs-resume').addEventListener('click', (e) => { e.stopPropagation(); closeInGameSettings(); });
+        $('igs-exit').addEventListener('click', (e) => { e.stopPropagation(); saveAndExitToMenu(); });
+
+        $('pz-resume').addEventListener('click', (e) => {
+            e.stopPropagation();
+            initAudio(); markUserActive();
+            paused = false; pauseNeedsRender = true;
+            setDisplay(ui.pause, 'none');
+            if (fsKeepLocked && !isAnyFullscreen()) enterGameFullscreen();
+            tryLock();
         });
+        $('pz-opt').addEventListener('click', (e) => { e.stopPropagation(); openInGameSettings(); });
+        $('pz-menu').addEventListener('click', (e) => { e.stopPropagation(); saveAndExitToMenu(); });
+
         const pzInfo = $('pz-info');
         new MutationObserver(() => {
             if (ui.pause.style.display !== 'none') {
                 syncAudioPower();
+                pauseNeedsRender = true;
                 pzInfo.textContent = netInRoom()
-                    ? `En línea (Sala ${netSnap.roomCode}) · progreso guardado automáticamente.`
-                    : (activeSlot >= 0 ? `Partida activa: ${activeSlot + 1} · se guarda sola cada pocos minutos.` : 'Esta partida aún no tiene ranura: pulsa Guardar para asignarle una libre.');
+                    ? `En línea (Sala ${netSnap.roomCode}) · al salir y guardar se conserva tu avance.`
+                    : (activeSlot >= 0 ? `Partida activa: ${activeSlot + 1} · se guarda sola periódicamente.` : 'Esta partida aún no tiene ranura: se guardará al salir.');
             } else {
                 syncAudioPower();
             }
@@ -15074,9 +15513,13 @@
 
         const clock = new THREE.Clock();
 
-        // Resolución dinámica y perfil de energía: menos píxeles, menos sombras y limitación de FPS inteligente = mucha más batería
+        // Optimización de energía sin reducir gráficos ni resolución:
+        // se mantiene la misma nitidez en todo momento y se optimizan sistemas inactivos, red y fotogramas en reposo.
         let curPR = Math.min(window.devicePixelRatio || 1, IS_MOBILE ? powerCfg().mobPR : powerCfg().deskPR);
-        let frameAcc = 0, frameN = 0, prCool = 5, lastFrameMs = 0, shadowFrameN = 0;
+        let lastFrameMs = 0, shadowFrameN = 0;
+        let lastShX = 1e9, lastShZ = 1e9, lastShYaw = 1e9, lastShPitch = 1e9;
+        const lastNetMove = { x: 1e9, y: 1e9, z: 1e9, yaw: 1e9, pitch: 1e9, fl: null, sel: '', inTent: null, br: -1, at: 0 };
+        const lastNetMob = { mv: null, x: 1e9, y: 1e9, z: 1e9, ry: 1e9, ms: '', stun: null, wx: '', dp: -1, ch: -1, at: 0 };
         function applyPowerProfile() {
             const p = powerCfg();
             const maxPR = Math.min(window.devicePixelRatio || 1, IS_MOBILE ? p.mobPR : p.deskPR);
@@ -15084,33 +15527,33 @@
             fitPR = 0; // fuerza actualización en fitScreen()
             renderer.shadowMap.type = p.softShadow ? THREE.PCFSoftShadowMap : THREE.PCFShadowMap;
             flashlight.castShadow = p.flashShadow;
+            shadowForceNext = true;
+            pauseNeedsRender = true;
             renderer.shadowMap.needsUpdate = true;
             fitScreen();
         }
-        function adaptResolution(delta) {
-            if (!IS_MOBILE || !started || paused) return;
-            const maxPR = Math.min(window.devicePixelRatio || 1, powerCfg().mobPR);
-            frameAcc += delta; frameN++; prCool -= delta;
-            if (frameN < 45) return;
-            const avg = frameAcc / frameN; frameAcc = 0; frameN = 0;
-            if (prCool > 0) return;
-            let next = curPR;
-            if (avg > 0.036) next = Math.max(0.75, curPR - 0.15);
-            else if (avg < 0.022 && curPR < maxPR) next = Math.min(maxPR, curPR + 0.15);
-            if (next !== curPR) { curPR = Math.min(maxPR, next); renderer.setPixelRatio(curPR); prCool = 5; }
+        function adaptResolution() {
+            // Mantiene siempre la máxima resolución configurada sin degradar gráficos.
         }
 
         function animate(now) {
             requestAnimationFrame(animate);
             if (document.hidden) return;
             const pCfg = powerCfg();
-            const targetMs = !started ? pCfg.menuMs : (paused ? pCfg.pauseMs : pCfg.fpsMs);
             const tsNow = now || performance.now();
+            const uiModalOpen = craftOpen || guideOpen || chestOpen || questOpen || shopOpen || pickerOpen || settingsOpen;
+            const movingActive = !!(keys['KeyW'] || keys['KeyS'] || keys['KeyA'] || keys['KeyD'] || Math.abs(moveInput.x) > 0.05 || Math.abs(moveInput.y) > 0.05);
+            const isIdleNow = started && !paused && !gameEnded && !uiModalOpen && !movingActive && (tsNow - lastInputMs > 1600) && !scare.active && !sleepCine.active && !mining && monsterState !== 'chase' && !ch3Trap.active;
+
+            let targetMs = !started ? pCfg.menuMs : (paused ? pCfg.pauseMs : pCfg.fpsMs);
+            if (started && !paused) {
+                if (isIdleNow && pCfg.idleMs > 0) targetMs = Math.max(targetMs, pCfg.idleMs);
+                else if (uiModalOpen && pCfg.menuMs > targetMs) targetMs = Math.max(targetMs, pCfg.menuMs - 10);
+            }
             if (targetMs > 0 && lastFrameMs && (tsNow - lastFrameMs) < targetMs) return;
             lastFrameMs = tsNow;
 
             const delta = Math.min(clock.getDelta(), 0.1);
-            adaptResolution(delta);
             inputWatchdog();
 
             if (!started) {
@@ -15128,7 +15571,7 @@
                 time += delta;
                 if (!gameEnded) {
                     playSeconds += delta; autoT += delta;
-                    const autoEvery = netInRoom() ? 35 : 90;
+                    const autoEvery = netInRoom() ? 75 : 90;
                     if (autoT >= autoEvery && (activeSlot >= 0 || netInRoom())) { autoT = 0; requestSave(false); }
                 }
                 if (!gameEnded) {
@@ -15138,65 +15581,118 @@
                         updateChapter3FX(delta); updatePhysics(delta);
                         if (!inTent) {
                             if (!netInRoom() || netIsHost()) updateMonster(delta);
-                            updateAnimals(delta); updateVigia(delta); updateMerchants(delta);
-                        } else vigia.visible = false;
+                            if (!inBackrooms()) {
+                                updateAnimals(delta); updateVigia(delta); updateMerchants(delta);
+                            } else {
+                                vigia.visible = false;
+                            }
+                        } else {
+                            vigia.visible = false;
+                        }
                         updateVerity(delta);
                     }
                 } else clearCh3FX();
-                updateFollowers();
-                animatePickups(); updateDrops(delta); updateWake(delta); updateGuitar(delta); updateLife(delta); updateWet(delta); updateFallingLeaves(delta);
-                streamChunks(player.position.x, player.position.z, pCfg.streamBudget);
+                const inBrNow = inBackrooms();
+                if (!inBrNow && !inTent) {
+                    updateFollowers();
+                    updateLife(delta); updateWet(delta); updateFallingLeaves(delta);
+                } else {
+                    sunLight.castShadow = false;
+                    moonLight.castShadow = false;
+                    BUTTERFLIES.pts.visible = false;
+                    FIREFLIES.pts.visible = false;
+                    fallPts.visible = false;
+                }
+                animatePickups(); updateDrops(delta); updateWake(delta); updateGuitar(delta);
+                if (!inTent || Math.floor(player.position.x / CS) !== lastPcx || Math.floor(player.position.z / CS) !== lastPcz) {
+                    streamChunks(player.position.x, player.position.z, pCfg.streamBudget);
+                }
                 updateFires(delta);
             }
             if (started && netInRoom() && netOnline) {
-                updateRemotePlayers(delta);
+                if (!paused || netPeers.size > 0) updateRemotePlayers(delta);
                 netMoveTimer += delta;
-                if (netMoveTimer >= 0.065) {
+                const moveStep = OPT.power === 'eco' ? 0.1 : 0.085;
+                if (netMoveTimer >= moveStep) {
                     netMoveTimer = 0;
-                    netOnline.sendGameEvent('p:move', {
-                        x: Math.round(player.position.x * 100) / 100,
-                        y: Math.round(player.position.y * 100) / 100,
-                        z: Math.round(player.position.z * 100) / 100,
-                        yaw: Math.round(yaw * 1000) / 1000,
-                        pitch: Math.round(pitch * 1000) / 1000,
-                        fl: flashlightOn,
-                        sel: selected || '',
-                        inTent: !!inTent,
-                        br: inBackrooms() ? activeBrOrigin().level : 0
-                    });
+                    const qx = Math.round(player.position.x * 100) / 100;
+                    const qy = Math.round(player.position.y * 100) / 100;
+                    const qz = Math.round(player.position.z * 100) / 100;
+                    const qyaw = Math.round(yaw * 1000) / 1000;
+                    const qpitch = Math.round(pitch * 1000) / 1000;
+                    const qfl = !!flashlightOn;
+                    const qsel = selected || '';
+                    const qtent = !!inTent;
+                    const qbr = inBackrooms() ? activeBrOrigin().level : 0;
+                    const movedEnough = Math.abs(qx - lastNetMove.x) > 0.025 || Math.abs(qy - lastNetMove.y) > 0.025 || Math.abs(qz - lastNetMove.z) > 0.025
+                        || Math.abs(qyaw - lastNetMove.yaw) > 0.015 || Math.abs(qpitch - lastNetMove.pitch) > 0.015
+                        || qfl !== lastNetMove.fl || qsel !== lastNetMove.sel || qtent !== lastNetMove.inTent || qbr !== lastNetMove.br;
+                    const keepaliveDue = (tsNow - lastNetMove.at) >= 4000;
+                    if ((!paused && movedEnough) || keepaliveDue) {
+                        lastNetMove.x = qx; lastNetMove.y = qy; lastNetMove.z = qz;
+                        lastNetMove.yaw = qyaw; lastNetMove.pitch = qpitch;
+                        lastNetMove.fl = qfl; lastNetMove.sel = qsel;
+                        lastNetMove.inTent = qtent; lastNetMove.br = qbr;
+                        lastNetMove.at = tsNow;
+                        netOnline.sendGameEvent('p:move', {
+                            x: qx, y: qy, z: qz, yaw: qyaw, pitch: qpitch,
+                            fl: qfl, sel: qsel, inTent: qtent, br: qbr
+                        });
+                    }
                 }
                 netMetaTimer += delta;
-                if (netMetaTimer >= 0.8) {
+                if (netMetaTimer >= 2.0) {
                     netMetaTimer = 0;
                     netOnline.updateRoomMeta({ started: true, inTent: !!inTent, brLevel: inBackrooms() ? activeBrOrigin().level : 0 });
                 }
                 if (netIsHost()) {
                     netMobTimer += delta;
-                    if (netMobTimer >= 0.12) {
+                    const mobVis = !!monster.body.visible;
+                    const mobStep = mobVis ? 0.14 : 0.6;
+                    if (netMobTimer >= mobStep) {
                         netMobTimer = 0;
-                        netOnline.sendGameEvent('mob', {
-                            dt: Math.round(dayTime * 10) / 10,
-                            dp: daysPlayed,
-                            ch: chapter,
-                            wx: weather,
-                            mv: !!monster.body.visible,
-                            mx: Math.round(monster.position.x * 100) / 100,
-                            my: Math.round(monster.position.y * 100) / 100,
-                            mz: Math.round(monster.position.z * 100) / 100,
-                            mry: Math.round(monster.rotation.y * 100) / 100,
-                            ms: monsterState,
-                            mstun: !!monsterStunned
-                        });
+                        const mx = Math.round(monster.position.x * 100) / 100;
+                        const my = Math.round(monster.position.y * 100) / 100;
+                        const mz = Math.round(monster.position.z * 100) / 100;
+                        const mry = Math.round(monster.rotation.y * 100) / 100;
+                        const mstun = !!monsterStunned;
+                        const mobChanged = mobVis !== lastNetMob.mv || weather !== lastNetMob.wx || daysPlayed !== lastNetMob.dp || chapter !== lastNetMob.ch
+                            || (mobVis && (Math.abs(mx - lastNetMob.x) > 0.03 || Math.abs(my - lastNetMob.y) > 0.03 || Math.abs(mz - lastNetMob.z) > 0.03 || Math.abs(mry - lastNetMob.ry) > 0.03 || monsterState !== lastNetMob.ms || mstun !== lastNetMob.stun));
+                        const mobKeepalive = (tsNow - lastNetMob.at) >= (mobVis ? 1500 : 3000);
+                        if (mobChanged || mobKeepalive) {
+                            lastNetMob.mv = mobVis; lastNetMob.x = mx; lastNetMob.y = my; lastNetMob.z = mz;
+                            lastNetMob.ry = mry; lastNetMob.ms = monsterState; lastNetMob.stun = mstun;
+                            lastNetMob.wx = weather; lastNetMob.dp = daysPlayed; lastNetMob.ch = chapter;
+                            lastNetMob.at = tsNow;
+                            netOnline.sendGameEvent('mob', {
+                                dt: Math.round(dayTime * 10) / 10,
+                                dp: daysPlayed, ch: chapter, wx: weather,
+                                mv: mobVis, mx, my, mz, mry, ms: monsterState, mstun
+                            });
+                        }
                     }
                 }
             }
+            if (started && paused && !netInRoom()) {
+                if (pauseNeedsRender || pendingSave) {
+                    renderer.render(scene, camera);
+                    pauseNeedsRender = false;
+                    if (pendingSave) flushSave();
+                }
+                return;
+            }
             shadowFrameN++;
-            if (paused) {
-                // en pausa no recalcula sombras
-            } else if (!started) {
-                if (shadowFrameN % 4 === 0) renderer.shadowMap.needsUpdate = true;
-            } else if (shadowFrameN % pCfg.shadowEvery === 0) {
-                renderer.shadowMap.needsUpdate = true;
+            const anyShadowLight = sunLight.castShadow || moonLight.castShadow || (flashlight.castShadow && flashlightOn);
+            if (!paused && anyShadowLight) {
+                const movedOrCam = Math.abs(player.position.x - lastShX) > 0.05 || Math.abs(player.position.z - lastShZ) > 0.05
+                    || Math.abs(yaw - lastShYaw) > 0.02 || Math.abs(pitch - lastShPitch) > 0.02;
+                if (!started) {
+                    if (shadowFrameN % 5 === 0) renderer.shadowMap.needsUpdate = true;
+                } else if (shadowForceNext || (shadowFrameN % pCfg.shadowEvery === 0 && (movedOrCam || monster.body.visible || vigia.visible || netPeers.size > 0 || ch3TearT > 0 || shadowFrameN % (pCfg.shadowEvery * 4) === 0))) {
+                    renderer.shadowMap.needsUpdate = true;
+                    shadowForceNext = false;
+                    lastShX = player.position.x; lastShZ = player.position.z; lastShYaw = yaw; lastShPitch = pitch;
+                }
             }
             renderer.render(scene, camera);
             if (pendingSave) flushSave();   // la miniatura de la partida se toma justo tras dibujar el fotograma
@@ -15216,6 +15712,7 @@
                 fitW = w; fitH = h; fitPR = curPR;
                 renderer.setPixelRatio(curPR);
                 renderer.setSize(w, h, false);
+                pauseNeedsRender = true;
             }
             const portrait = h > w;
             document.body.classList.toggle('portrait', portrait);
@@ -15235,6 +15732,8 @@
             }
             const optFs = $('opt-fs-btn');
             if (optFs) optFs.textContent = isAnyFullscreen() ? '⛶ Salir de pantalla completa' : '⛶ Pantalla completa';
+            const igsFs = $('igs-fs-btn');
+            if (igsFs) igsFs.textContent = isAnyFullscreen() ? '⛶ Salir de pantalla completa' : '⛶ Pantalla completa';
         }
         document.addEventListener('fullscreenchange', onGameFullscreenChange);
         document.addEventListener('webkitfullscreenchange', onGameFullscreenChange);
@@ -15246,8 +15745,9 @@
             }
         });
         function handleOneClickFullscreen(e) {
+            markUserActive();
             const t = e && e.target;
-            if (t && t.closest && t.closest('#pz-menu, #opt-fs-btn, .gbtn, input, select, textarea')) return;
+            if (t && t.closest && t.closest('#pz-menu, #igs-exit, #opt-fs-btn, #igs-fs-btn, #igs-close, #hud-settings-btn, #btn-settings, .gbtn, input, select, textarea')) return;
             if (isAnyFullscreen()) return;
             if (started && fsKeepLocked) {
                 enterGameFullscreen();
